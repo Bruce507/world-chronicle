@@ -447,6 +447,7 @@
       if (window.AtlasAudio) window.AtlasAudio.sfx("page");
       this.api.map.wakeFX();
       this.syncUI();
+      if (window.AtlasWargame) window.AtlasWargame.syncUI();
     },
 
     closeCompare() {
@@ -462,6 +463,7 @@
         btn.classList.remove("is-on");
       }
       if (this.api && this.api.map) this.api.map.wakeFX();
+      if (window.AtlasWargame) window.AtlasWargame.syncUI();
     },
 
     swapCompare() {

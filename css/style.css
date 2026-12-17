@@ -2679,7 +2679,7 @@ body.sheet-half #map-empty, body.sheet-full #map-empty { display: none; }
 .fav-actions .fav-tools { margin-top: 8px; }
 
 /* ═══════════ M2: 时代对比 / 导览条 / 搜索高亮 ═══════════ */
-#compare-bar, #tour-bar {
+#compare-bar, #tour-bar, #war-scope-bar {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -2697,9 +2697,16 @@ body.sheet-half #map-empty, body.sheet-full #map-empty { display: none; }
   font-size: 11px;
   white-space: nowrap;
 }
-#compare-bar { top: 12px; }
+#compare-bar, #war-scope-bar { top: 12px; }
 #tour-bar { bottom: 14px; gap: 10px; }
-#compare-bar[hidden], #compare-handle[hidden], #tour-bar[hidden] { display: none !important; }
+#compare-bar[hidden], #compare-handle[hidden], #tour-bar[hidden], #war-scope-bar[hidden] { display: none !important; }
+#war-scope-label { font-weight: 600; color: var(--ink); }
+#war-doctrine-tag { font-size: 10px; color: var(--ink-2); padding: 1px 7px; border-radius: 999px; background: rgba(146, 104, 42, 0.12); }
+#war-global-btn {
+  padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+  border: 1px solid rgba(168, 62, 44, 0.45); color: var(--verm); background: rgba(255, 252, 246, 0.9);
+}
+#war-global-btn.is-on { background: var(--verm); border-color: var(--verm); color: #fff; }
 #cmp-year {
   font: inherit;
   color: var(--ink);
@@ -2751,8 +2758,8 @@ body.sheet-half #map-empty, body.sheet-full #map-empty { display: none; }
   padding: 0 1px;
 }
 @media (max-width: 720px) {
-  #compare-bar { top: 8px; gap: 5px; padding: 4px 8px; font-size: 10px; }
-  #cmp-cur { display: none; }
+  #compare-bar, #war-scope-bar { top: 8px; gap: 5px; padding: 4px 8px; font-size: 10px; }
+  #cmp-cur, #war-doctrine-tag { display: none; }
   #tour-bar { bottom: 44px; padding: 4px 9px; gap: 6px; font-size: 10px; }
   #tour-title { max-width: 132px; }
 }

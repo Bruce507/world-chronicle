@@ -891,6 +891,7 @@
       if (window.MapTheatre) window.MapTheatre.draw(ctx, this, ts);
       if (this.toggles.events) this._drawPins(ctx, ts);
       if (window.AtlasNarrative) window.AtlasNarrative.drawFXFront(ctx, this, ts);
+      if (window.AtlasWargame) window.AtlasWargame.drawOverlay(ctx, this, ts);
     }
 
     _drawHighlight(ctx, ts) {
@@ -1385,13 +1386,13 @@
       el.addEventListener("wheel", (e) => {
         // Overlays inside the stage (side panel, theatre card, zoom buttons)
         // keep their own wheel/scroll behaviour; never zoom the map under them.
-        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar")) return;
+        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar, #war-scope-bar")) return;
         e.preventDefault();
         const r = this.canvas.getBoundingClientRect();
         this.zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top);
       }, { passive: false });
       el.addEventListener("dblclick", (e) => {
-        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar")) return;
+        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar, #war-scope-bar")) return;
         const r = this.canvas.getBoundingClientRect();
         this.smoothZoomAt(1.7, e.clientX - r.left, e.clientY - r.top, 240);
       });
@@ -1486,7 +1487,8 @@
 
       // hover detection
       const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
-      const hit = nHit ? nHit.ev : this._eventAt(p.x, p.y);
+      const wHit = window.AtlasWargame && window.AtlasWargame.hitTest(p.x, p.y);
+      const hit = nHit ? nHit.ev : wHit ? wHit.ev : this._eventAt(p.x, p.y);
       if (hit !== this.hovered) {
         this.hovered = hit;
         this.canvas.style.cursor = hit ? "pointer" : "grab";
@@ -1512,6 +1514,8 @@
           const p = this._local(e);
           const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
           if (nHit && window.AtlasNarrative.activateHit(nHit)) return;
+          const wHit = window.AtlasWargame && window.AtlasWargame.hitTest(p.x, p.y);
+          if (wHit && window.AtlasWargame.activateHit(wHit)) return;
           const hit = this._eventAt(p.x, p.y, this.coarse ? 26 : 18);
           if (hit) {
             if (this.opts.onEventClick) this.opts.onEventClick(hit);

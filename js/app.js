@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261217c";
+  const ASSET_V = "20261217d";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -599,7 +599,11 @@
         closeSearch, setPanel, schedulePanel, stopPlay, L, fmtYear, fmtRange, evTitle, routeText, catName, rgName, countryName, countryKey,
       });
     }
-    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
+    if (window.AtlasWargame) {
+      window.AtlasWargame.setVersion(ASSET_V);
+      window.AtlasWargame.init({ map, state, A, byId, openEvent, triggerEvent, evTitle, L, fmtYear });
+    }
+    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
       shareCardBlob: (ev) => renderShareCard(eventCardSpec(ev || state.selected)),
       cardBlob: (kind, arg) => renderShareCard(kind === "country" ? countryCardSpec(arg || state.country) : kind === "route" ? routeCardSpec(arg || routeById(state.route)) : eventCardSpec(arg || state.selected)) };
     renderPanel(true);
@@ -624,7 +628,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261217c";
+    const v = "?v=20261217d";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -643,7 +647,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261217c")
+    detailsP = fetch("data/event_details.json?v=20261217d")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -660,7 +664,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261217c")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261217d")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -680,7 +684,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261217c")
+    fetch("data/world.geo.json?v=20261217d")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -797,6 +801,7 @@
     if (window.StateChanges) window.StateChanges.setLang(lang);
     if (window.AtlasAudio) window.AtlasAudio.setLang(lang);
     if (window.AtlasNarrative) window.AtlasNarrative.syncUI();
+    if (window.AtlasWargame) window.AtlasWargame.syncUI();
     if (state.selected) fillTheatreCard(state.selected);
     lastPanelKey = "";
     renderPanel(true);
@@ -2568,6 +2573,7 @@
 
   function closeTheatre() {
     if (window.AtlasAudio) window.AtlasAudio.stopSpeak();
+    if (window.AtlasWargame) window.AtlasWargame.onClear();
     if (window.MapTheatre) window.MapTheatre.clear();
     el["theatre-card"].hidden = true;
     document.getElementById("map-stage").classList.remove("theatre-open");
@@ -3820,6 +3826,7 @@
       if (!el["tl-jump"].hidden) { closeYearJump(); return; }
       if (!el["layers-pop"].hidden) { el["layers-pop"].hidden = true; el["layers-btn"].classList.remove("is-on"); return; }
       if (!el["event-modal"].hidden) { closeEvent(); return; }
+      if (window.AtlasWargame && window.AtlasWargame.globalMode) { window.AtlasWargame.setGlobalMode(false); return; }
       if (!el["theatre-card"].hidden) { closeTheatre(); return; }
       if (!el["about-modal"].hidden) { closeAbout(); return; }
       if (window.AtlasNarrative && window.AtlasNarrative.tour.active) { window.AtlasNarrative.stopTour(); return; }

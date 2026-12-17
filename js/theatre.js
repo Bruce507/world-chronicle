@@ -280,6 +280,7 @@
       this.variant = (window.VariantScenes && window.VariantScenes.has(ev.id)) ? ev.id : null;
       const hasPlate = !!(window.AtlasPlates && window.AtlasPlates.has(ev.id));
       if (hasPlate) window.AtlasPlates.preload(ev.id, () => { if (this.map) this.map.wakeFX(); });
+      if (window.AtlasWargame) window.AtlasWargame.onPlayEvent(ev);
       this.countryMode = false;
       this.sides = data.sides || this.defaultSides(ev);
       this.fronts = (data.fronts || []).map((f) => f.pts ? Object.assign({}, f, { pts: unwrapPts(f.pts) }) : f);
@@ -336,6 +337,7 @@
       this.hero = null;
       this.variant = null;
       this.countryMode = true;
+      if (window.AtlasWargame) window.AtlasWargame.onClear();
       this.sides = [];
       this.fronts = [];
       this.battles = [];
@@ -658,39 +660,47 @@
       ctx.globalCompositeOperation = "source-over";
       ctx.setLineDash([]);
 
+      const wg = window.AtlasWargame;
+      const isWar = !!(wg && this.ev && (this.ev.k === "war" || this.ev.k === "naval") && this.mode !== "atomic");
+      const wgGlobal = !!(isWar && wg.globalMode);
+      const wgCamp = !!(isWar && wg.hasCampaign(this.ev));
+
       // The unified stage sits under every scene: a soft paper wash, a
       // vignette and a torn ink edge — no rectangular card.
-      this.drawStage(ctx, map, p);
+      if (!wgGlobal) this.drawStage(ctx, map, p);
 
       const hasPlate = !!(this.ev && window.AtlasPlates && window.AtlasPlates.has(this.ev.id));
       if (this.hero || this.variant || hasPlate) {
         const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
-        if (hasGeo) {
+        if (hasGeo && !wgGlobal) {
           this.drawSideTints(ctx, map, p);
           this.drawRoutes(ctx, map, p);
           this.drawFronts(ctx, map, p);
-          this.drawBattles(ctx, map, p);
+          if (!wgCamp) this.drawBattles(ctx, map, p);
           this.drawUnits(ctx, map, p);
           this.drawEnd(ctx, map, p);
         }
         const st = hasPlate ? this.stagePos(map) : null;
-        const plated = !!(st && window.AtlasPlates.drawMap(ctx, this.ev.id, st.x, st.y, st.r * (hasGeo ? 0.78 : 0.90), p, this.reduceMotion || !!this.still));
-        if (!plated) {
-          if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
-          else if (this.variant) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
+        const plated = !!(st && !wgGlobal && window.AtlasPlates.drawMap(ctx, this.ev.id, st.x, st.y, st.r * (hasGeo ? 0.78 : 0.90), p, this.reduceMotion || !!this.still));
+        if (!plated && !wgGlobal) {
+          if (this.hero && !wgCamp) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
+          else if (this.hero && wgCamp) { ctx.save(); ctx.globalAlpha *= 0.32; this.drawHeroScene(ctx, map, p, 0.52); ctx.restore(); }
+          else if (this.variant && !wgCamp) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
         }
       } else {
-        this.drawSideTints(ctx, map, p);
+        if (!wgGlobal) this.drawSideTints(ctx, map, p);
         const specialWar = this.mode === "war" && (this.style === "greek-naval" || this.style === "cn-cavalry" || this.style === "cavalry");
-        if (!specialWar) {
-          this.drawRoutes(ctx, map, p);
-          this.drawFronts(ctx, map, p);
-          this.drawBattles(ctx, map, p);
-          if (this.mode !== "founding" && this.mode !== "craft" && this.mode !== "city" && this.mode !== "monument" && this.mode !== "revolution") this.drawUnits(ctx, map, p);
-        } else if (this.style === "greek-naval") {
-          this.drawNavalScene(ctx, map, p);
-        } else {
-          this.drawCavalryScene(ctx, map, p);
+        if (!wgGlobal && !wgCamp) {
+          if (!specialWar) {
+            this.drawRoutes(ctx, map, p);
+            this.drawFronts(ctx, map, p);
+            this.drawBattles(ctx, map, p);
+            if (this.mode !== "founding" && this.mode !== "craft" && this.mode !== "city" && this.mode !== "monument" && this.mode !== "revolution") this.drawUnits(ctx, map, p);
+          } else if (this.style === "greek-naval") {
+            this.drawNavalScene(ctx, map, p);
+          } else {
+            this.drawCavalryScene(ctx, map, p);
+          }
         }
         if (this.mode === "atomic") this.drawAtomic(ctx, map, p);
         else if (this.mode === "founding") this.drawFounding(ctx, map, p);
@@ -701,10 +711,13 @@
         else if (this.mode === "disaster") { this.drawDisaster(ctx, map, p); this.drawDisasterEmblem(ctx, map, p); }
         if (this.mode === "trade" && !this.countryMode) this.drawPortBadge(ctx, map, p);
         else if (this.countryMode) this.drawCountryCompass(ctx, map, p);
-        if (this.mode === "war" || this.mode === "march") this.drawWarEmblem(ctx, map, p);
-        this.drawEnd(ctx, map, p);
+        if ((this.mode === "war" || this.mode === "march") && !wgCamp && !wgGlobal) this.drawWarEmblem(ctx, map, p);
+        if (!wgGlobal) this.drawEnd(ctx, map, p);
       }
-      this.drawLabels(ctx, map, p);
+      if (isWar) {
+        wg.drawTheatre(ctx, map, this.ev, p, this.reduceMotion || !!this.still);
+      }
+      if (!wgGlobal) this.drawLabels(ctx, map, p);
       if (this.active && !this.settled && !this.reduceMotion && this.phase !== "out") {
         this.drawProgressLine(ctx, map, p);
       }
