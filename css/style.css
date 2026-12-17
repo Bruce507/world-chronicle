@@ -532,10 +532,10 @@ svg { display: block; }
   border-bottom: 1px solid var(--line-soft);
 }
 #zoom-fill { display: none; }
-#zoom-fill .zf-label { display: none; }
+#zoom-fill .zf-label, #compare-btn .zf-label { display: none; }
 .sheet-expand { display: none; }
 #map-zoom button:last-child { border-bottom: 0; }
-#zoom-fill.is-on { color: var(--verm); background: #fffdf8; }
+#zoom-fill.is-on, #compare-btn.is-on { color: var(--verm); background: #fffdf8; }
 #tl-brush-btn.is-on { color: #fbf2df; background: var(--verm); border-color: var(--verm); }
 #track.is-brush { cursor: crosshair; }
 #track.is-brush #playhead i { box-shadow: 0 0 0 3px rgba(176,67,44,0.18); }
@@ -2336,8 +2336,8 @@ kbd {
   #hud-year .num { font-size: 40px; }
   #map-note { left: 18px; bottom: 14px; }
 #map-zoom { left: auto; right: 14px; bottom: 40px; transition: bottom 0.26s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.2s; }
-#map-zoom #zoom-fill { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 30px; padding: 0 6px; }
-#zoom-fill .zf-label { display: inline; font-size: 9.5px; letter-spacing: 0.04em; line-height: 1; }
+#map-zoom #zoom-fill, #map-zoom #compare-btn { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 30px; padding: 0 6px; }
+#zoom-fill .zf-label, #compare-btn .zf-label { display: inline; font-size: 9.5px; letter-spacing: 0.04em; line-height: 1; }
 .sheet-expand {
   display: none;
   position: absolute;
@@ -2677,3 +2677,87 @@ body.sheet-half #map-empty, body.sheet-full #map-empty { display: none; }
 .fav-actions .fav-confirm,
 .fav-actions .fav-tools-label { margin-top: 0; }
 .fav-actions .fav-tools { margin-top: 8px; }
+
+/* ═══════════ M2: 时代对比 / 导览条 / 搜索高亮 ═══════════ */
+#compare-bar, #tour-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 5px 11px;
+  border: 1px solid rgba(146, 104, 42, 0.55);
+  border-radius: 999px;
+  background: rgba(250, 245, 234, 0.96);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(45, 34, 20, 0.14);
+  font-size: 11px;
+  white-space: nowrap;
+}
+#compare-bar { top: 12px; }
+#tour-bar { bottom: 14px; gap: 10px; }
+#compare-bar[hidden], #compare-handle[hidden], #tour-bar[hidden] { display: none !important; }
+#cmp-year {
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 252, 246, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2px 8px;
+  height: 24px;
+}
+#cmp-cur, #tour-progress { font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#tour-title { max-width: 240px; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--ink); }
+.tour-btns { display: flex; align-items: center; gap: 4px; }
+#compare-bar button, #tour-bar button {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px;
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 252, 246, 0.85);
+}
+#compare-bar button:hover, #tour-bar button:hover { color: var(--verm); border-color: var(--verm); }
+#compare-handle {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 32px;
+  transform: translateX(-50%);
+  z-index: 15;
+  cursor: ew-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+#compare-handle span {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #f8f1e2;
+  color: #7c5218;
+  border: 1.5px solid #92682a;
+  box-shadow: 0 3px 12px rgba(40, 28, 12, 0.24);
+  font-size: 11px;
+  letter-spacing: -1px;
+}
+.sr-hl {
+  background: rgba(176, 130, 50, 0.22);
+  color: var(--verm-deep);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+@media (max-width: 720px) {
+  #compare-bar { top: 8px; gap: 5px; padding: 4px 8px; font-size: 10px; }
+  #cmp-cur { display: none; }
+  #tour-bar { bottom: 44px; padding: 4px 9px; gap: 6px; font-size: 10px; }
+  #tour-title { max-width: 132px; }
+}
+@media (min-width: 861px) {
+  #map-zoom { transition: right 0.32s cubic-bezier(0.22, 0.8, 0.24, 1), left 0.32s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  #map-stage.panel-open #map-zoom { right: 368px; }
+  [dir="rtl"] #map-stage.panel-open #map-zoom { right: auto; left: 368px; }
+}

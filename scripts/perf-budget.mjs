@@ -14,7 +14,7 @@ const gz = (p) => zlib.gzipSync(fs.readFileSync(p)).length;
 
 const FIRST_SCREEN = ["index.html", "css/style.css", "js/data_bundle.js", "js/scenes.js", "js/historical.js",
   "js/entities.js", "js/theatre.js", "js/audio.js", "js/statechanges.js", "js/map.js", "js/i18n_extra.js",
-  "js/app.js", "data/world.geo.json", "data/historical_entities.json", "data/state_changes.json"];
+  "js/narrative.js", "js/app.js", "data/world.geo.json", "data/historical_entities.json", "data/state_changes.json"];
 const LAZY = ["js/hero-scenes.js", "js/variant-scenes.js"];
 const PER_FILE = {
   "index.html": 10, "css/style.css": 20, "js/data_bundle.js": 235, "js/app.js": 72,

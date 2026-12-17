@@ -107,7 +107,7 @@
       this.selected = null;
       this.hovered = null;
       this.highlight = null;
-      this.toggles = { events: true, polities: true, links: true, labels: false, historicalLabels: true, allEvents: false };
+      this.toggles = { events: true, polities: true, links: true, sync: true, labels: false, historicalLabels: true, allEvents: false };
       this.dragging = false;
       this.moved = false;
       this.pointers = new Map();
@@ -137,6 +137,7 @@
       this._miniWorld = null;
       this._miniAt = 0;
       this._medallionHits = [];
+      this._pinLabels = [];
       this._fxWakeAt = performance.now();
       this._fxDirty = true;
       this._lastFxAt = 0;
@@ -881,12 +882,15 @@
       ctx.clearRect(0, 0, W, H);
       if (!this.geo) return;
 
+      if (window.AtlasNarrative) window.AtlasNarrative.beginFrame();
       if (this.highlight) this._drawHighlight(ctx, ts);
       if (this.toggles.polities) this._drawHalos(ctx, ts);
       if (window.StateChanges) window.StateChanges.draw(ctx, this, ts);
       if (this.toggles.links && !this.theatreActive) this._drawLinks(ctx, ts);
+      if (window.AtlasNarrative) window.AtlasNarrative.drawFXBack(ctx, this, ts);
       if (window.MapTheatre) window.MapTheatre.draw(ctx, this, ts);
       if (this.toggles.events) this._drawPins(ctx, ts);
+      if (window.AtlasNarrative) window.AtlasNarrative.drawFXFront(ctx, this, ts);
     }
 
     _drawHighlight(ctx, ts) {
@@ -1110,7 +1114,7 @@
         });
         return this._clustersCache;
       }
-      const radius = this.W < 600 ? 34 : 26;
+      const radius = Math.max(14, (this.W < 600 ? 34 : 26) / Math.pow(Math.max(1, this.view.zoom), 0.55));
       const clusters = [];
       for (const ev of list) {
         if (ev === sel) continue;
@@ -1143,6 +1147,7 @@
 
     _drawPins(ctx, ts) {
       this._medallionHits = [];
+      this._pinLabels = [];
       const clusters = this._clusters();
       if (!clusters.length) return;
       const hot = new Set(this.hotEvents(this.visibleEvents()));
@@ -1150,6 +1155,61 @@
         if (c.count > 1) this._drawCluster(ctx, ts, c);
         else this._drawPin(ctx, ts, c.members[0], hot);
       }
+      if (!this.theatreActive) this._drawPinLabels(ctx, clusters, hot);
+    }
+
+    _drawPinLabels(ctx, clusters, hot) {
+      const z = this.view.zoom;
+      if (z < 1.5 && this.W < 600) return;
+      const limit = z < 1.5 ? 4 : z < 2.6 ? 6 : 12;
+      const cands = [];
+      for (const c of clusters) {
+        if (c.count !== 1) continue;
+        const ev = c.members[0];
+        if (z < 1.5 && !(ev.f && hot.has(ev))) continue;
+        if (z < 2.6 && !(ev.f || hot.has(ev) || ev === this.selected || ev === this.hovered)) continue;
+        const p = this.project(ev.lon, ev.lat);
+        if (p.x < 16 || p.x > this.W - Math.max(20, this.reservedRight + 10) || p.y < 16 || p.y > this.H - 18) continue;
+        cands.push({ ev, p });
+      }
+      if (!cands.length) return;
+      const y = this.year;
+      cands.sort((a, b) => {
+        const sa = a.ev === this.selected ? 4 : a.ev === this.hovered ? 3 : a.ev.f ? 2 : hot.has(a.ev) ? 1 : 0;
+        const sb = b.ev === this.selected ? 4 : b.ev === this.hovered ? 3 : b.ev.f ? 2 : hot.has(b.ev) ? 1 : 0;
+        return (sb - sa) || (Math.abs(a.ev.y - y) - Math.abs(b.ev.y - y));
+      });
+      const placed = (this._medallionHits || []).map((h) => [h.x - h.r, h.y - h.r, h.x + h.r, h.y + h.r]);
+      ctx.save();
+      ctx.font = "500 9.5px " + (this.lang === "zh" ? "'PingFang SC','Noto Sans SC',sans-serif" : "Georgia,serif");
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const rightLim = this.W - Math.max(12, this.reservedRight + 6);
+      for (const item of cands) {
+        if (this._pinLabels.length >= limit) break;
+        const ev = item.ev, p = item.p;
+        const raw = this.lang === "zh" ? ev.t[0] : ((ev.tx && ev.tx[this.lang]) || ev.t[1]);
+        if (!raw) continue;
+        const text = raw.length > 16 ? raw.slice(0, 15) + "…" : raw;
+        const tw = ctx.measureText(text).width + 10;
+        const th = 16;
+        const bx = p.x + 9, by = p.y - th / 2;
+        if (bx + tw > rightLim) continue;
+        const box = [bx, by, bx + tw, by + th];
+        if (placed.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
+        placed.push(box);
+        this._pinLabels.push({ ev, box });
+        ctx.fillStyle = "rgba(250,246,238,0.92)";
+        if (ctx.roundRect) {
+          ctx.beginPath(); ctx.roundRect(bx, by, tw, th, 3); ctx.fill();
+        } else ctx.fillRect(bx, by, tw, th);
+        ctx.strokeStyle = "rgba(120,96,68,0.28)";
+        ctx.lineWidth = 0.7;
+        ctx.strokeRect(bx, by, tw, th);
+        ctx.fillStyle = "#2b2118";
+        ctx.fillText(text, bx + 5, by + th / 2 + 0.5);
+      }
+      ctx.restore();
     }
 
     _drawCluster(ctx, ts, c) {
@@ -1201,12 +1261,12 @@
         const isHov = ev === this.hovered;
         const cat = A.categories[ev.k] || { color: "#8a6a3f" };
         const alpha = past ? 1 : 0.38;
-        const baseR = ev.f ? 5.2 : 4.2;
+        const baseR = this.view.zoom < 1.5 ? (ev.f ? 5.4 : 3.4) : (ev.f ? 5.2 : 4.2);
 
         // broad halo
         ctx.beginPath();
         ctx.arc(p.x, p.y, (ev.f ? 12 : 9.5) * (isHov || isSel ? 1.35 : 1), 0, Math.PI * 2);
-        ctx.fillStyle = rgba(cat.color, 0.13 * alpha);
+        ctx.fillStyle = rgba(cat.color, ((this.view.zoom < 1.5 && !ev.f) ? 0.09 : 0.13) * alpha);
         ctx.fill();
 
         // pulse rings for near events
@@ -1325,13 +1385,13 @@
       el.addEventListener("wheel", (e) => {
         // Overlays inside the stage (side panel, theatre card, zoom buttons)
         // keep their own wheel/scroll behaviour; never zoom the map under them.
-        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint")) return;
+        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar")) return;
         e.preventDefault();
         const r = this.canvas.getBoundingClientRect();
         this.zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top);
       }, { passive: false });
       el.addEventListener("dblclick", (e) => {
-        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint")) return;
+        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint, #compare-bar, #compare-handle, #tour-bar")) return;
         const r = this.canvas.getBoundingClientRect();
         this.smoothZoomAt(1.7, e.clientX - r.left, e.clientY - r.top, 240);
       });
@@ -1425,7 +1485,8 @@
       }
 
       // hover detection
-      const hit = this._eventAt(p.x, p.y);
+      const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
+      const hit = nHit ? nHit.ev : this._eventAt(p.x, p.y);
       if (hit !== this.hovered) {
         this.hovered = hit;
         this.canvas.style.cursor = hit ? "pointer" : "grab";
@@ -1449,6 +1510,8 @@
         this._drawPicking();
         if (!this.moved) {
           const p = this._local(e);
+          const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
+          if (nHit && window.AtlasNarrative.activateHit(nHit)) return;
           const hit = this._eventAt(p.x, p.y, this.coarse ? 26 : 18);
           if (hit) {
             if (this.opts.onEventClick) this.opts.onEventClick(hit);

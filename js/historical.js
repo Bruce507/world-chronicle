@@ -17,6 +17,9 @@
     fadeStart: 0,
     _fadeRaf: 0,
     currentSnapshot: null,
+    compareYear: null,
+    compareSnap: null,
+    splitRatio: 0.5,
     map: null,
     lang: "zh",
 
@@ -39,6 +42,54 @@
       this.enabled = !!on;
       if (this.map) this.map.drawBase();
       window.dispatchEvent(new CustomEvent("historicalchange"));
+    },
+    snapshots() {
+      return (this.manifest || []).slice().sort((a, b) => a.year - b.year);
+    },
+    setCompareYear(year) {
+      const y = Number(year);
+      if (!isFinite(y)) return;
+      this.compareYear = y;
+      const s = this.nearest(y);
+      if (!s) {
+        this.compareSnap = null;
+        if (this.map) this.map.drawBase();
+        window.dispatchEvent(new CustomEvent("historicalchange"));
+        return;
+      }
+      if (this.cache[s.year]) {
+        this.compareSnap = this.cache[s.year];
+        if (this.map) this.map.drawBase();
+        window.dispatchEvent(new CustomEvent("historicalchange"));
+        return;
+      }
+      if (!this.loading[s.year]) {
+        this.loading[s.year] = true;
+        fetch(BASE + s.file + V)
+          .then((r) => { if (!r.ok) throw new Error("snapshot " + r.status); return r.json(); })
+          .then((fc) => {
+            this.cache[s.year] = fc;
+            this.loading[s.year] = false;
+            const want = this.compareYear != null ? this.nearest(this.compareYear) : null;
+            if (want && want.year === s.year) {
+              this.compareSnap = fc;
+              if (this.map) this.map.drawBase();
+            }
+          })
+          .catch((err) => { this.loading[s.year] = false; console.warn("Compare snapshot failed:", err.message); });
+      }
+      if (this.map) this.map.drawBase();
+      window.dispatchEvent(new CustomEvent("historicalchange"));
+    },
+    clearCompare() {
+      this.compareYear = null;
+      this.compareSnap = null;
+      if (this.map) this.map.drawBase();
+      window.dispatchEvent(new CustomEvent("historicalchange"));
+    },
+    setSplitRatio(r) {
+      this.splitRatio = clamp(Number(r) || 0.5, 0.12, 0.88);
+      if (this.map) this.map.drawBase();
     },
 
     nearest(year) {
@@ -66,6 +117,8 @@
       if (this.cache[s.year]) { this._set(this.cache[s.year]); return; }
       if (this.loading[s.year]) return;
       this.loading[s.year] = true;
+      // If a cached snapshot finishes loading for the main or comparison era,
+      // refresh the matching side cleanly.
       fetch(BASE + s.file + V)
         .then((r) => { if (!r.ok) throw new Error("snapshot " + r.status); return r.json(); })
         .then((fc) => {
@@ -73,6 +126,11 @@
           this.loading[s.year] = false;
           const want = this.nearest(this.map ? this.map.year : year);
           if (want && want.year === s.year) this._set(fc);
+          const wantCmp = this.compareYear != null ? this.nearest(this.compareYear) : null;
+          if (wantCmp && wantCmp.year === s.year) {
+            this.compareSnap = fc;
+            if (this.map) this.map.drawBase();
+          }
         })
         .catch((err) => { this.loading[s.year] = false; console.warn("Historical snapshot failed:", err.message); });
     },
@@ -158,6 +216,36 @@
     },
 
     draw(ctx, map) {
+      if (this.compareYear != null) {
+        const sx = Math.round(map.W * clamp(this.splitRatio, 0.12, 0.88));
+        ctx.save();
+        ctx.lineJoin = "round";
+        // Left curtain: comparison era
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, sx, map.H);
+        ctx.clip();
+        if (this.enabled && this.compareSnap) this._drawPolys(ctx, map, this.compareSnap, 1);
+        ctx.fillStyle = "rgba(64,88,96,0.04)";
+        ctx.fillRect(0, 0, sx, map.H);
+        ctx.restore();
+        // Right curtain: active timeline era
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, 0, map.W - sx, map.H);
+        ctx.clip();
+        if (this.enabled && this.current) this._drawPolys(ctx, map, this.current, 1);
+        ctx.restore();
+        // Crisp antique brass curtain divider
+        ctx.strokeStyle = "rgba(42,32,20,0.22)";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, map.H); ctx.stroke();
+        ctx.strokeStyle = "rgba(146,104,42,0.92)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, map.H); ctx.stroke();
+        ctx.restore();
+        return true;
+      }
       if (!this.enabled || !this.current) return false;
       const fc = this.current;
       if (!fc || !fc.features) return false;

@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261217a";
+  const ASSET_V = "20261217b";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -109,6 +109,9 @@
     tgEvents: { zh: "事件节点", en: "Event nodes" },
     tgPolities: { zh: "文明光晕", en: "Civilization halos" },
     tgLinks: { zh: "全球联动", en: "Global links" },
+    tgSync: { zh: "同时代弧线", en: "Contemporary arcs" },
+    tgSfx: { zh: "交互微音效", en: "Interface chimes" },
+    compare: { zh: "对照", en: "Compare" },
     tgStates: { zh: "国家兴亡", en: "State changes" },
     sound: { zh: "雅乐", en: "Ambience" },
     voice: { zh: "朗读", en: "Read aloud" },
@@ -190,7 +193,7 @@
     eventGroup: null,
     autoEvent: true,
     lastTrigger: 0,
-    toggles: { events: true, polities: false, links: true, labels: false, historicalLabels: true, allEvents: false, historical: true, stateChanges: true },
+    toggles: { events: true, polities: false, links: true, sync: true, labels: false, historicalLabels: true, allEvents: false, historical: true, stateChanges: true },
     panelOpen: true,
     catFilter: null,
     catFilterExpanded: false,
@@ -589,7 +592,13 @@
     }
 
     bindUI();
-    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
+    if (window.AtlasNarrative) {
+      window.AtlasNarrative.init({
+        map, state, A, ROUTES, byId, openEvent, openRouteById, applyYear, openCountry, triggerEvent,
+        closeSearch, setPanel, schedulePanel, stopPlay, L, fmtYear, fmtRange, evTitle, routeText, catName, rgName, countryName, countryKey,
+      });
+    }
+    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
       shareCardBlob: (ev) => renderShareCard(eventCardSpec(ev || state.selected)),
       cardBlob: (kind, arg) => renderShareCard(kind === "country" ? countryCardSpec(arg || state.country) : kind === "route" ? routeCardSpec(arg || routeById(state.route)) : eventCardSpec(arg || state.selected)) };
     renderPanel(true);
@@ -614,7 +623,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261217a";
+    const v = "?v=20261217b";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -633,7 +642,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261217a")
+    detailsP = fetch("data/event_details.json?v=20261217b")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -650,7 +659,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261217a")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261217b")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -670,7 +679,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261217a")
+    fetch("data/world.geo.json?v=20261217b")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -786,6 +795,7 @@
     if (window.MapTheatre) window.MapTheatre.setLang(lang);
     if (window.StateChanges) window.StateChanges.setLang(lang);
     if (window.AtlasAudio) window.AtlasAudio.setLang(lang);
+    if (window.AtlasNarrative) window.AtlasNarrative.syncUI();
     if (state.selected) fillTheatreCard(state.selected);
     lastPanelKey = "";
     renderPanel(true);
@@ -1441,6 +1451,8 @@
     clearTheatreSurface();
     const first = def.events.map((id) => byId[id]).filter(Boolean).sort((a, b) => a.y - b.y)[0];
     if (first && first.y !== state.year) applyYear(first.y, null, { force: true, silentEvent: true, noAuto: true });
+    if (first && map && (map.view.zoom > 2.4 || Math.abs(map.view.panX) > 40)) map.flyTo(first.lat, first.lon, Math.min(map.view.zoom, 1.8), 700);
+    if (window.AtlasAudio) window.AtlasAudio.sfx("page");
     setPanel(true);
     lastPanelKey = "";
     renderPanel(true);
@@ -1462,7 +1474,7 @@
     el["panel-kicker"].textContent = L("主题路线 · ", "THEMED ROUTE · ", "RUTA TEMÁTICA · ", "PARCOURS · ", "مسار · ") + evs.length;
     el["panel-title"].textContent = routeText(r.name);
     el["panel-sub"].textContent = routeText(r.desc);
-    let html = `<div class="panel-topbar"><button class="panel-back" data-route-close="1">‹ ${L("返回时代", "Back to the age", "Volver a la era", "Retour à l’âge", "العودة إلى العصر")}</button><button type="button" class="panel-tool" data-route-share="1">${L("分享卡片", "Share card", "Tarjeta para compartir", "Carte à partager", "بطاقة للمشاركة")}</button></div>`;
+    let html = `<div class="panel-topbar"><button class="panel-back" data-route-close="1">‹ ${L("返回时代", "Back to the age", "Volver a la era", "Retour à l’âge", "العودة إلى العصر")}</button><button type="button" class="panel-tool" data-route-tour="1">${L("开始导览", "Guided tour", "Visita guiada", "Visite guidée", "جولة موجّهة")}</button><button type="button" class="panel-tool" data-route-share="1">${L("分享卡片", "Share card", "Tarjeta para compartir", "Carte à partager", "بطاقة للمشاركة")}</button></div>`;
     html += `<div class="event-list">${eventList(evs, { now: false })}</div>`;
     html += `<div class="panel-note">${L("按时间顺序排列；点击节点可继续查看地图剧场与详情。", "In chronological order; click a node for its map theatre and dossier.", "En orden cronológico; haz clic para el teatro y la ficha.", "Par ordre chronologique ; cliquez pour le théâtre et la fiche.", "بترتيب زمني؛ انقر لمشهد الخريطة والملف.")}</div>`;
     el["panel-body"].innerHTML = html;
@@ -1964,6 +1976,7 @@
       updateMapEmpty();
 
       if (lastBandEra !== era.id) {
+        if (lastBandEra && window.AtlasAudio) window.AtlasAudio.sfx("era");
         lastBandEra = era.id;
         if (window.AtlasAudio) window.AtlasAudio.setEra(era.id);
         el["era-bands"].querySelectorAll(".era-band").forEach((b) => {
@@ -1976,6 +1989,7 @@
       }
       updateMapNote();
       updateReopenLabel();
+      if (window.AtlasNarrative) window.AtlasNarrative.syncUI();
       lastChromeYear = y;
     }
     const left = (state.pos * 100).toFixed(3) + "%";
@@ -2257,6 +2271,7 @@
   /* playback */
   function startPlay() {
     if (state.playing) return;
+    if (window.AtlasNarrative && window.AtlasNarrative.tour.active) window.AtlasNarrative.stopTour();
     if (state.pos >= 0.999) { state.pos = 0; applyYear(-12000, 0); }
     state.playing = true;
     lastPlayTs = performance.now();
@@ -2528,6 +2543,7 @@
     renderPanel(true);
     await ensureSceneAssets();
     if (state.selected !== ev) return;
+    if (window.AtlasAudio && !(opts && opts.auto)) window.AtlasAudio.sfx("node");
     if (window.MapTheatre) {
       window.MapTheatre.setLang(state.lang);
       window.MapTheatre.playEvent(ev);
@@ -2899,6 +2915,7 @@
     const pxH = Math.max(8, (b[3] - b[1]) * map.baseScale);
     const z = clamp(Math.min((map.W * 0.5) / pxW, (map.H * 0.55) / pxH) * 0.95, 1.5, 5.5);
     map.flyTo(f.properties.ly, f.properties.lx, z, 750);
+    if (window.AtlasAudio) window.AtlasAudio.sfx("page");
     if (window.MapTheatre) {
       window.MapTheatre.setLang(state.lang);
       window.MapTheatre.playCountry(f);
@@ -3105,33 +3122,51 @@
   function runSearch() {
     const q = el.search.value;
     if (!q.trim()) { el["search-results"].hidden = true; return; }
-    const res = searchIndex(q);
-    if (!res || (!res.evs.length && !res.pols.length && !res.ctry.length)) {
+    const res = window.AtlasNarrative ? window.AtlasNarrative.searchAll(q) : searchIndex(q);
+    const hasAny = res && (res.yearJump != null || (res.routes && res.routes.length) || res.evs.length || (res.entities && res.entities.length) || res.pols.length || res.ctry.length);
+    if (!hasAny) {
       el["search-results"].innerHTML = '<div class="sr-empty">' + L("没有找到匹配项", "Nothing found", "Sin resultados", "Aucun résultat", "لا نتائج") + "</div>";
       el["search-results"].hidden = false;
       return;
     }
+    const hl = (txt) => (window.AtlasNarrative ? window.AtlasNarrative.highlightMatch(txt, q) : txt);
     let html = "";
+    if (res.yearJump != null) {
+      html += '<div class="sr-group">' + L("直达年份", "Jump to year", "Ir al año", "Aller à l’année", "انتقل إلى سنة") + "</div>";
+      html += '<button class="sr-item" data-r-year="' + res.yearJump + '"><b>' + fmtYear(res.yearJump, state.lang, true) + '</b><small>' + eraName(A.eraOf(res.yearJump)) + "</small></button>";
+    }
+    if (res.routes && res.routes.length) {
+      html += '<div class="sr-group">' + L("探索路线", "Routes", "Rutas", "Parcours", "مسارات") + "</div>";
+      res.routes.forEach(({ route }) => {
+        html += '<button class="sr-item" data-r-route="' + route.id + '"><b>' + hl(routeText(route.name)) + '</b><small>' + route.events.length + "</small></button>";
+      });
+    }
     if (res.evs.length) {
       html += '<div class="sr-group">' + L("事件", "Events", "Eventos", "Événements", "الأحداث") + "</div>";
       res.evs.forEach(({ ev }) => {
         const cat = A.categories[ev.k] || { color: "#8a6a3f" };
-        html += '<button class="sr-item" data-r-ev="' + ev.id + '"><span class="sr-main"><b>' + evTitle(ev) + '</b><span class="sr-meta"><i class="cat-shape shape-' + catShape(ev.k) + '" style="background:' + cat.color + '"></i>' + catName(ev.k) + " · " + rgName(ev.rg) + "</span></span><small>" + fmtYear(ev.y, state.lang, true) + "</small></button>";
+        html += '<button class="sr-item" data-r-ev="' + ev.id + '"><span class="sr-main"><b>' + hl(evTitle(ev)) + '</b><span class="sr-meta"><i class="cat-shape shape-' + catShape(ev.k) + '" style="background:' + cat.color + '"></i>' + catName(ev.k) + " · " + rgName(ev.rg) + "</span></span><small>" + fmtYear(ev.y, state.lang, true) + "</small></button>";
       });
       if (res.evsAll.length > 6) {
         html += '<button class="sr-more" data-search-all="1">' + L("查看全部 " + res.evsAll.length + " 条", "See all " + res.evsAll.length, "Ver los " + res.evsAll.length, "Voir les " + res.evsAll.length, "عرض كل " + res.evsAll.length) + "</button>";
       }
     }
+    if (res.entities && res.entities.length) {
+      html += '<div class="sr-group">' + L("历史政权与文化", "Polities & cultures", "Entidades históricas", "Entités historiques", "كيانات وثقافات") + "</div>";
+      res.entities.forEach(({ e, name }) => {
+        html += '<button class="sr-item" data-r-ent="' + encodeURIComponent(e.id) + '"><b>' + hl(name) + "</b><small>" + fmtRange(e.from, e.to) + "</small></button>";
+      });
+    }
     if (res.pols.length) {
       html += '<div class="sr-group">' + L("文明", "Civilizations", "Civilizaciones", "Civilisations", "الحضارات") + "</div>";
       res.pols.forEach(({ p }) => {
-        html += '<button class="sr-item" data-r-pol="' + p.id + '"><b>' + nameOf(p.n) + "</b><small>" + fmtRange(p.y1, p.y2) + "</small></button>";
+        html += '<button class="sr-item" data-r-pol="' + p.id + '"><b>' + hl(nameOf(p.n)) + "</b><small>" + fmtRange(p.y1, p.y2) + "</small></button>";
       });
     }
     if (res.ctry.length) {
       html += '<div class="sr-group">' + L("国家", "Countries", "Países", "Pays", "الدول") + "</div>";
       res.ctry.forEach(({ f }) => {
-        html += '<button class="sr-item" data-r-ctry="' + countryKey(f) + '"><b>' + countryName(f) + "</b><small>" + (f.properties.cont || "") + "</small></button>";
+        html += '<button class="sr-item" data-r-ctry="' + countryKey(f) + '"><b>' + hl(countryName(f)) + "</b><small>" + (f.properties.cont || "") + "</small></button>";
       });
     }
     el["search-results"].innerHTML = html;
@@ -3140,7 +3175,26 @@
   }
 
   function pickSearch(target) {
-    if (target.dataset.rEv) {
+    if (target.dataset.rYear != null) {
+      const y = Number(target.dataset.rYear);
+      closeSearch();
+      if (isFinite(y)) { stopPlay(); applyYear(y, null, { force: true }); setPanel(true); schedulePanel(); }
+    } else if (target.dataset.rRoute) {
+      const rid = target.dataset.rRoute;
+      closeSearch();
+      openRouteById(rid);
+    } else if (target.dataset.rEnt) {
+      const eid = decodeURIComponent(target.dataset.rEnt);
+      const ent = window.HistoricalEntities && window.HistoricalEntities.list.find((x) => x.id === eid);
+      if (ent) {
+        closeSearch();
+        const mid = Math.round((clamp(ent.from, -12000, 2026) + clamp(ent.to, -12000, 2026)) / 2);
+        applyYear(mid, null, { force: true });
+        setPanel(true);
+        schedulePanel();
+        if (isFinite(ent.lat) && isFinite(ent.lon)) map.flyTo(ent.lat, ent.lon, 2.2, 750);
+      }
+    } else if (target.dataset.rEv) {
       const ev = byId[target.dataset.rEv];
       if (ev) { closeSearch(); triggerEvent(ev, "search"); }
     } else if (target.dataset.rCtry) {
@@ -3308,6 +3362,14 @@
     });
     const autoEv = document.getElementById("auto-event-toggle");
     if (autoEv) autoEv.addEventListener("change", () => { state.autoEvent = autoEv.checked; });
+    const sfxEl = document.getElementById("sfx-toggle");
+    if (sfxEl && window.AtlasAudio) {
+      sfxEl.checked = window.AtlasAudio.isSfxOn();
+      sfxEl.addEventListener("change", () => {
+        window.AtlasAudio.setSfx(sfxEl.checked);
+        if (sfxEl.checked) window.AtlasAudio.sfx("node");
+      });
+    }
     document.querySelectorAll("[data-toggle]").forEach((cb) => {
       cb.addEventListener("change", () => {
         state.toggles[cb.getAttribute("data-toggle")] = cb.checked;
@@ -3399,11 +3461,13 @@
     });
     el["tl-step-back"].addEventListener("click", () => {
       stopPlay();
+      if (window.AtlasAudio) window.AtlasAudio.sfx("tick");
       applyYear(state.year - 1, null, { force: true });
       renderPanel(true);
     });
     el["tl-step-fwd"].addEventListener("click", () => {
       stopPlay();
+      if (window.AtlasAudio) window.AtlasAudio.sfx("tick");
       applyYear(state.year + 1, null, { force: true });
       renderPanel(true);
     });
@@ -3522,7 +3586,7 @@
     el["search-results"].addEventListener("mousedown", (e) => {
       const all = e.target.closest("[data-search-all]");
       if (all) { e.preventDefault(); openSearchPanel(el.search.value); return; }
-      const item = e.target.closest("[data-r-ev],[data-r-pol],[data-r-ctry]");
+      const item = e.target.closest("[data-r-year],[data-r-route],[data-r-ent],[data-r-ev],[data-r-pol],[data-r-ctry]");
       if (item) { e.preventDefault(); pickSearch(item); }
     });
 
@@ -3545,6 +3609,12 @@
       if (countryShare && state.country) { shareCountryCard(state.country); return; }
       const routeShare = e.target.closest("[data-route-share]");
       if (routeShare && state.route) { const r = routeById(state.route); if (r) shareRouteCard(r); return; }
+      const routeTour = e.target.closest("[data-route-tour]");
+      if (routeTour && state.route && window.AtlasNarrative) {
+        if (window.AtlasNarrative.tour.active) window.AtlasNarrative.stopTour();
+        else window.AtlasNarrative.startTour(state.route);
+        return;
+      }
       const favClose = e.target.closest("[data-fav-close]");
       if (favClose) { state.favoritesOpen = false; lastPanelKey = ""; renderPanel(true); updateFavUI(); syncURL(true); return; }
       const modernToggle = e.target.closest("[data-modern-toggle]");
@@ -3604,6 +3674,7 @@
       if (randomBtn) { openRandomEvent(); return; }
       const routeClose = e.target.closest("[data-route-close]");
       if (routeClose) {
+        if (window.AtlasNarrative) window.AtlasNarrative.stopTour();
         state.route = null;
         lastPanelKey = "";
         renderPanel(true);
@@ -3750,13 +3821,15 @@
       if (!el["event-modal"].hidden) { closeEvent(); return; }
       if (!el["theatre-card"].hidden) { closeTheatre(); return; }
       if (!el["about-modal"].hidden) { closeAbout(); return; }
+      if (window.AtlasNarrative && window.AtlasNarrative.tour.active) { window.AtlasNarrative.stopTour(); return; }
+      if (window.HistoricalBorders && window.HistoricalBorders.compareYear != null && window.AtlasNarrative) { window.AtlasNarrative.closeCompare(); return; }
       if (!el["side-panel"].classList.contains("collapsed")) { setPanel(false); return; }
       if (!el["search-results"].hidden) { closeSearch(); return; }
       return;
     }
     if (typing) {
       if (e.key === "Enter" && !el["search-results"].hidden) {
-        const first = el["search-results"].querySelector("[data-r-ev],[data-r-pol],[data-r-ctry]");
+        const first = el["search-results"].querySelector("[data-r-year],[data-r-route],[data-r-ent],[data-r-ev],[data-r-pol],[data-r-ctry]");
         if (first) pickSearch(first);
       }
       return;

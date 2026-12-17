@@ -5,6 +5,8 @@
   let ctx = null, master = null, droneA = null, droneB = null, delay = null, feedback = null;
   let enabled = false, timer = 0, eraId = "global";
   let voiceLang = "zh";
+  let sfxEnabled = false, sfxGain = null, noiseBuf = null, lastTickAt = 0;
+  try { sfxEnabled = localStorage.getItem("world-atlas-sfx") === "1"; } catch (e) {}
 
   const SCALES = {
     prehistory: [110, 146.83, 164.81, 220, 246.94],
@@ -126,9 +128,101 @@
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
+  function ensureSfxContext() {
+    if (!sfxEnabled && !enabled) return false;
+    makeContext();
+    if (!ctx) return false;
+    if (!sfxGain) {
+      sfxGain = ctx.createGain();
+      sfxGain.gain.value = 0.42;
+      sfxGain.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+      ctx.resume().catch(() => {});
+    }
+    return true;
+  }
+
+  function sfx(kind) {
+    if (!sfxEnabled && !enabled) return;
+    try {
+      if (!ensureSfxContext()) return;
+      const now = ctx.currentTime;
+      const scale = SCALES[eraId] || SCALES.global;
+      if (kind === "tick") {
+        const ms = performance.now();
+        if (ms - lastTickAt < 90) return;
+        lastTickAt = ms;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(1150, now);
+        o.frequency.exponentialRampToValueAtTime(680, now + 0.018);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.045, now + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+        o.connect(g).connect(sfxGain);
+        o.start(now); o.stop(now + 0.024);
+      } else if (kind === "node") {
+        [scale[0] * 2, scale[2] * 2].forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = freq;
+          const t0 = now + i * 0.035;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.055 / (i + 1), t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+          o.connect(g).connect(sfxGain);
+          o.start(t0); o.stop(t0 + 0.26);
+        });
+      } else if (kind === "page") {
+        if (!noiseBuf) {
+          const len = Math.max(1, Math.floor(ctx.sampleRate * 0.07));
+          noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = noiseBuf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 1400;
+        bp.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.035, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.068);
+        src.connect(bp).connect(g).connect(sfxGain);
+        src.start(now); src.stop(now + 0.072);
+      } else if (kind === "era") {
+        [scale[0], scale[0] * 1.5].forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = freq;
+          const t0 = now + i * 0.045;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.05 / (i + 1), t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
+          o.connect(g).connect(sfxGain);
+          o.start(t0); o.stop(t0 + 0.42);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function setSfx(on) {
+    sfxEnabled = !!on;
+    try { localStorage.setItem("world-atlas-sfx", sfxEnabled ? "1" : "0"); } catch (e) {}
+    if (sfxEnabled) ensureSfxContext();
+    return sfxEnabled;
+  }
+
   window.AtlasAudio = {
-    toggle, setOn, setEra, speak, stopSpeak,
+    toggle, setOn, setEra, speak, stopSpeak, sfx, setSfx,
     isOn: () => enabled,
+    isSfxOn: () => sfxEnabled,
     setLang: (l) => { voiceLang = l; },
   };
 })();

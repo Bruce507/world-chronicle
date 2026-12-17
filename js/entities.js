@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   const BASE = "data/historical_entities.json";
-  const V = "?v=20261217a";
+  const V = "?v=20261217b";
 
   // A curated polity suppresses the rough snapshot labels that name the same
   // ground under an older or generic name (清 / 中国 / 中国军阀 while the
@@ -108,7 +108,24 @@
 
     draw(ctx, map) {
       if (!this.ready || !this.list.length) return false;
-      const year = map.year;
+      const hb = window.HistoricalBorders;
+      if (hb && hb.compareYear != null) {
+        const sx = Math.round(map.W * clamp(hb.splitRatio || 0.5, 0.12, 0.88));
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, sx, map.H); ctx.clip();
+        const leftOk = this._drawYear(ctx, map, hb.compareYear, false);
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath(); ctx.rect(sx, 0, map.W - sx, map.H); ctx.clip();
+        const rightOk = this._drawYear(ctx, map, map.year, true);
+        ctx.restore();
+        return leftOk || rightOk;
+      }
+      return this._drawYear(ctx, map, map.year, true);
+    },
+
+    _drawYear(ctx, map, year, recordLastLabels) {
+      if (!this.ready || !this.list.length) return false;
       const zoom = map.view.zoom;
       const modernOnly = year >= 1995;
       const narrow = map.W < 620;
@@ -238,8 +255,10 @@
         ctx.fillText(c.name, c.x, c.drawY);
       }
       ctx.restore();
-      this.lastLabels = chosen.filter((c) => c.drawY != null).map((c) => [c.name, Math.round(c.x), Math.round(c.drawY)]);
-      this.lastSkipped = chosen.filter((c) => c.drawY == null).map((c) => c.name);
+      if (recordLastLabels) {
+        this.lastLabels = chosen.filter((c) => c.drawY != null).map((c) => [c.name, Math.round(c.x), Math.round(c.drawY)]);
+        this.lastSkipped = chosen.filter((c) => c.drawY == null).map((c) => c.name);
+      }
       return rects.length > 0;
     },
   });
