@@ -13,6 +13,9 @@
     cache: {},
     loading: {},
     current: null,
+    prev: null,
+    fadeStart: 0,
+    _fadeRaf: 0,
     currentSnapshot: null,
     map: null,
     lang: "zh",
@@ -75,9 +78,25 @@
     },
 
     _set(fc) {
+      const prev = this.current;
       this.current = fc;
       this.currentSnapshot = fc.year;
-      if (this.map) this.map.drawBase();
+      if (prev && prev !== fc && !(this.map && this.map.reduceMotion)) {
+        this.prev = prev;
+        this.fadeStart = performance.now();
+        if (this._fadeRaf) cancelAnimationFrame(this._fadeRaf);
+        const step = () => {
+          if (!this.fadeStart || !this.map) return;
+          this.map.drawBase();
+          if (performance.now() - this.fadeStart < 360) this._fadeRaf = requestAnimationFrame(step);
+          else { this.prev = null; this.fadeStart = 0; this._fadeRaf = 0; this.map.drawBase(); }
+        };
+        this._fadeRaf = requestAnimationFrame(step);
+      } else {
+        this.prev = null;
+        this.fadeStart = 0;
+        if (this.map) this.map.drawBase();
+      }
       window.dispatchEvent(new CustomEvent("historicalchange"));
     },
 
@@ -117,15 +136,10 @@
       return null;
     },
 
-    draw(ctx, map) {
-      if (!this.enabled || !this.current) return false;
-      const fc = this.current;
-      if (!fc || !fc.features) return false;
+    _drawPolys(ctx, map, fc, fade) {
+      if (!fc || !fc.features) return;
       const zoom = map.view.zoom;
-      ctx.save();
-      ctx.lineJoin = "round";
-      // Fills first. Same subject color makes adjacent territories read as one polity.
-      const fillAlpha = zoom < 1.5 ? 0.25 : 0.33;
+      const fillAlpha = (zoom < 1.5 ? 0.25 : 0.33) * fade;
       for (const f of fc.features) {
         const p = f.properties || {};
         const col = p.color || "#9a7a55";
@@ -133,15 +147,29 @@
         ctx.fillStyle = hexA(col, fillAlpha);
         ctx.fill("evenodd");
       }
-      // A hairline border, tinted to the polity color so internal seams stay quiet.
       for (const f of fc.features) {
         const p = f.properties || {};
         const col = p.color || "#9a7a55";
         this._trace(ctx, map, f.geometry);
-        ctx.strokeStyle = hexA(col, 0.48);
+        ctx.strokeStyle = hexA(col, 0.48 * fade);
         ctx.lineWidth = zoom > 2 ? 0.8 : 0.55;
         ctx.stroke();
       }
+    },
+
+    draw(ctx, map) {
+      if (!this.enabled || !this.current) return false;
+      const fc = this.current;
+      if (!fc || !fc.features) return false;
+      ctx.save();
+      ctx.lineJoin = "round";
+      let t = 1;
+      if (this.prev && this.fadeStart) {
+        t = clamp((performance.now() - this.fadeStart) / 350, 0, 1);
+        if (t < 1) this._drawPolys(ctx, map, this.prev, 1 - t);
+        else { this.prev = null; this.fadeStart = 0; }
+      }
+      this._drawPolys(ctx, map, fc, t);
       // Labels, decluttered, largest first. Suppressed while a map theatre plays.
       const theatre = window.MapTheatre && window.MapTheatre.active;
       const useEntities = window.HistoricalEntities && window.HistoricalEntities.ready;

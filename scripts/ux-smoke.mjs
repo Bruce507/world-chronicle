@@ -36,7 +36,8 @@ async function openPage(browser, viewport) {
   return { ctx, page, errors };
 }
 
-const browser = await chromium.launch({ channel: "chrome" });
+const CHANNEL = process.env.PW_CHANNEL;
+const browser = await chromium.launch(CHANNEL === "chromium" ? {} : { channel: CHANNEL || "chrome" });
 try {
   const desktop = await openPage(browser, { width: 1440, height: 900 });
   const d = desktop.page;

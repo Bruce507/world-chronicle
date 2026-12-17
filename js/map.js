@@ -35,8 +35,15 @@
     for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0) / 4294967295;
   }
-  function fmtYearShort(y) {
-    if (y < 0) return "前" + (-y);
+  function fmtYearShort(y, lang) {
+    if (y < 0) {
+      const n = -y;
+      if (lang === "es") return n + " a.C.";
+      if (lang === "fr") return n + " av.J.-C.";
+      if (lang === "ar") return n + " ق.م";
+      if (lang === "en") return n + " BCE";
+      return "前" + n;
+    }
     return String(y);
   }
 
@@ -129,6 +136,10 @@
       this.mini = null;
       this._miniWorld = null;
       this._miniAt = 0;
+      this._medallionHits = [];
+      this._fxWakeAt = performance.now();
+      this._fxDirty = true;
+      this._lastFxAt = 0;
 
       this._initEvents();
       this._bindEvents();
@@ -185,18 +196,21 @@
     setYear(y) {
       this.year = clamp(Math.round(y), -12000, 2026);
       if (window.HistoricalBorders) window.HistoricalBorders.onYear(this.year);
+      this.wakeFX();
     }
-    setLang(l) { this.lang = l; this.drawBase(); }
-    setSelected(ev) { this.selected = ev; }
-    setHighlight(feature) { this.highlight = feature; }
+    setLang(l) { this.lang = l; this.wakeFX(); this.drawBase(); }
+    setSelected(ev) { this.selected = ev; this.wakeFX(); }
+    setHighlight(feature) { this.highlight = feature; this.wakeFX(); }
     setToggles(t) {
       this.toggles = t;
       if (window.HistoricalBorders && typeof t.historical === "boolean") window.HistoricalBorders.setEnabled(t.historical);
       if (!t.labels) { this._labels = []; }
+      this.wakeFX();
       this.drawBase();
     }
-    setPaused(p) { this.paused = p; }
-    setTheatreActive(on) { this.theatreActive = !!on; }
+    setPaused(p) { this.paused = p; if (!p) this.wakeFX(); }
+    setTheatreActive(on) { this.theatreActive = !!on; this.wakeFX(); }
+    wakeFX() { this._fxWakeAt = performance.now(); this._fxDirty = true; }
 
     _initEvents() {
       this.events = A.events.slice().sort((a, b) => a.y - b.y);
@@ -226,6 +240,7 @@
         this._pickCanvas.height = Math.round(this.H);
       }
       this._computeFit();
+      this.wakeFX();
       this.drawBase();
     }
 
@@ -429,6 +444,7 @@
       this.view.panX += dx || 0;
       this.view.panY += dy || 0;
       this.clampPan();
+      this.wakeFX();
       this.drawBase();
     }
 
@@ -453,7 +469,35 @@
       this.view.panY = sy - this.originY - ((sy - this.originY - this.view.panY) / s0) * s1;
       this.view.zoom = z1;
       this.clampPan();
+      this.wakeFX();
       this.drawBase();
+    }
+
+    smoothZoomAt(factor, sx, sy, dur) {
+      if (this.reduceMotion) { this.zoomAt(factor, sx, sy); return; }
+      const z0 = this.view.zoom;
+      const z1 = clamp(z0 * factor, 1, 9);
+      if (Math.abs(z1 - z0) < 0.001) return;
+      const s0 = this.baseScale * z0, s1 = this.baseScale * z1;
+      const startPanX = this.view.panX, startPanY = this.view.panY;
+      const endPanX = sx - this.originX - ((sx - this.originX - startPanX) / s0) * s1;
+      const endPanY = sy - this.originY - ((sy - this.originY - startPanY) / s0) * s1;
+      const t0 = performance.now(), d = dur || 220;
+      if (this._flyRaf) cancelAnimationFrame(this._flyRaf);
+      const step = (now) => {
+        const p = clamp((now - t0) / d, 0, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        this.view.zoom = z0 + (z1 - z0) * e;
+        this.view.panX = startPanX + (endPanX - startPanX) * e;
+        this.view.panY = startPanY + (endPanY - startPanY) * e;
+        this.clampPan();
+        this.wakeFX();
+        this._flying = p < 1;
+        this.drawBase();
+        if (p < 1) this._flyRaf = requestAnimationFrame(step);
+        else { this._flyRaf = null; this._drawPicking(); this._syncA11y(); }
+      };
+      this._flyRaf = requestAnimationFrame(step);
     }
 
     flyTo(lat, lon, zoom, dur) {
@@ -477,6 +521,7 @@
         self.view.panX = start.panX + (target.panX - start.panX) * e;
         self.view.panY = start.panY + (target.panY - start.panY) * e;
         self._flying = true;
+        self.wakeFX();
         self.drawBase();
         if (p < 1) self._flyRaf = requestAnimationFrame(step);
         else { self._flyRaf = null; self._flying = false; self.clampPan(); self.drawBase(); self._drawPicking(); }
@@ -511,6 +556,19 @@
 
       this._drawGraticule(ctx);
       this._drawOceanNames(ctx);
+      this._drawCompassRose(ctx);
+
+      // Coastal depth halo (antique chart bathymetry)
+      ctx.lineJoin = "round";
+      for (const [lw, col] of [[6.5, "rgba(116,154,152,0.14)"], [2.6, "rgba(104,142,140,0.20)"]]) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        for (const f of this.features) {
+          if (!this._inView(f)) continue;
+          this._trace(ctx, f);
+          ctx.stroke();
+        }
+      }
 
       // Land
       for (const f of this.features) {
@@ -586,8 +644,8 @@
         pair.b.style.left = p.x + "px";
         pair.b.style.top = p.y + "px";
         pair.b.style.display = (p.x < 0 || p.x > this.W || p.y < 0 || p.y > this.H) ? "none" : "block";
-        const name = this.lang === "zh" ? pair.ev.t[0] : pair.ev.t[1];
-        pair.b.setAttribute("aria-label", name + " · " + (pair.ev.y < 0 ? "前" + (-pair.ev.y) : pair.ev.y));
+        const name = this.lang === "zh" ? pair.ev.t[0] : ((pair.ev.tx && pair.ev.tx[this.lang]) || pair.ev.t[1]);
+        pair.b.setAttribute("aria-label", name + " · " + fmtYearShort(pair.ev.y, this.lang));
       }
     }
 
@@ -656,6 +714,29 @@
         }
         ctx.strokeStyle = lat === 0 ? "rgba(88,110,112,0.26)" : "rgba(88,110,112,0.13)";
         ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    _drawCompassRose(ctx) {
+      if (this.W < 720 || this.H < 440) return;
+      const x = 58, y = this.H - 66, r = 22;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = 0.24;
+      ctx.strokeStyle = "#4c6260";
+      ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.74, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 4);
+        const len = i % 2 === 0 ? r : r * 0.68;
+        ctx.beginPath(); ctx.moveTo(0, -len); ctx.lineTo(2.4, -3); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fillStyle = i === 0 ? "#8e3523" : "#4c6260"; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, -len); ctx.lineTo(-2.4, -3); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.strokeStyle = "#4c6260"; ctx.lineWidth = 0.5; ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -774,6 +855,19 @@
     _loop(ts) {
       this.fxRaf = requestAnimationFrame(this._loop);
       if (this.paused) return;
+      if (this.reduceMotion) {
+        if (!this._fxDirty && !this._flying) return;
+        this._fxDirty = false;
+        this._drawFX(ts);
+        return;
+      }
+      const busy = this.theatreActive || this._flying || this.dragging || this.highlight;
+      if (!busy && !this._fxDirty && ts - this._fxWakeAt > 4000) {
+        // Idle power-saving cadence (~12fps) when user is reading passively.
+        if (ts - this._lastFxAt < 83) return;
+      }
+      this._fxDirty = false;
+      this._lastFxAt = ts;
       this._drawFX(ts);
     }
 
@@ -934,6 +1028,7 @@
 
     setCatFilter(k) {
       this.catFilter = k || null;
+      this.wakeFX();
       this.drawBase();
     }
 
@@ -1047,6 +1142,7 @@
     }
 
     _drawPins(ctx, ts) {
+      this._medallionHits = [];
       const clusters = this._clusters();
       if (!clusters.length) return;
       const hot = new Set(this.hotEvents(this.visibleEvents()));
@@ -1163,7 +1259,7 @@
         // year chip
         const showYear = (past && this.view.zoom >= 1.65) || isHov || isSel || (ev.f && past && this.view.zoom >= 1.35);
         if (showYear) {
-          const label = fmtYearShort(ev.y);
+          const label = fmtYearShort(ev.y, this.lang);
           const fs = isSel || isHov ? 9.5 : 8.5;
           ctx.font = "500 " + fs + "px " + (this.lang === "zh" ? "'PingFang SC',sans-serif" : "Georgia,serif");
           ctx.textAlign = "center";
@@ -1184,6 +1280,7 @@
           const lift = Math.min(40, 24 + this.view.zoom * 5) * (this.W < 600 ? 0.85 : 1);
           const mx = p.x, my = p.y - lift;
           const discR = 21 * scale;
+          this._medallionHits.push({ ev, x: mx, y: my - discR * 0.25, r: discR * 0.92 });
           ctx.save();
           // staff
           ctx.strokeStyle = rgba(cat.color, 0.28 * alpha);
@@ -1234,8 +1331,9 @@
         this.zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top);
       }, { passive: false });
       el.addEventListener("dblclick", (e) => {
+        if (e.target.closest && e.target.closest("#side-panel, #panel-reopen, #theatre-card, #map-zoom, #hint")) return;
         const r = this.canvas.getBoundingClientRect();
-        this.zoomAt(1.7, e.clientX - r.left, e.clientY - r.top);
+        this.smoothZoomAt(1.7, e.clientX - r.left, e.clientY - r.top, 240);
       });
       // Keyboard model for the accessible map-node overlay.
       const host = document.getElementById("a11y-nodes");
@@ -1276,6 +1374,7 @@
       // retargets mouseup/click to the stage and their buttons never fire.
       const stage = this.canvas.parentElement;
       if (e.target !== this.canvas && e.target !== this.fxCanvas && e.target !== stage) return;
+      this.wakeFX();
       this.pointers.set(e.pointerId, this._local(e));
       try {
         if (this.canvas.parentElement.setPointerCapture) this.canvas.parentElement.setPointerCapture(e.pointerId);
@@ -1298,6 +1397,7 @@
     }
 
     _move(e) {
+      this.wakeFX();
       const p = this._local(e);
       if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, p);
 
@@ -1362,6 +1462,13 @@
 
     _eventAt(sx, sy, tol) {
       tol = tol || 16;
+      if (this._medallionHits && this._medallionHits.length) {
+        for (let i = this._medallionHits.length - 1; i >= 0; i--) {
+          const h = this._medallionHits[i];
+          const dx = h.x - sx, dy = h.y - sy;
+          if (dx * dx + dy * dy <= h.r * h.r) return h.ev;
+        }
+      }
       let best = null, bd = tol * tol;
       for (const c of this._clusters()) {
         const dx = c.x - sx, dy = c.y - sy;

@@ -80,8 +80,10 @@
         }
         // labels (limited, decluttered)
         if (shown < 6 || map.view.zoom >= 2.2) {
-          const name = this.lang === "zh" ? (x.name.zh || x.name.en) : x.name.en;
-          const text = name + (birth ? " · " + x.year + " " + (this.lang === "zh" ? "新生" : "born") : " · " + x.year + " " + (this.lang === "zh" ? "消亡" : "ended"));
+          const name = this.lang === "zh" ? (x.name.zh || x.name.en) : (x.name[this.lang] || x.name.en || x.name.zh);
+          const bornL = { zh: "新生", en: "born", es: "nace", fr: "naissance", ar: "قيام" }[this.lang] || "born";
+          const endL = { zh: "消亡", en: "ended", es: "cae", fr: "chute", ar: "زوال" }[this.lang] || "ended";
+          const text = name + " · " + x.year + " " + (birth ? bornL : endL);
           ctx.font = "500 9px " + (this.lang === "zh" ? "'PingFang SC',sans-serif" : "Georgia,serif");
           const w = ctx.measureText(text).width;
           const r = [pos.x - w / 2 - 4, pos.y - 30, pos.x + w / 2 + 4, pos.y - 17];
@@ -102,7 +104,8 @@
       if (list.length > 7) {
         const c = list.reduce((a, x) => { const q = map.project(x.lon, x.lat); a.x += q.x; a.y += q.y; return a; }, { x: 0, y: 0 });
         c.x /= list.length; c.y /= list.length;
-        const text = map.year + " · " + list.length + (this.lang === "zh" ? " 个国家新生/消亡" : " state changes");
+        const sumL = { zh: " 个国家新生/消亡", en: " state changes", es: " cambios estatales", fr: " changements d'État", ar: " تغيرات دول" }[this.lang] || " state changes";
+        const text = map.year + " · " + list.length + sumL;
         ctx.font = "500 10px " + (this.lang === "zh" ? "'PingFang SC',sans-serif" : "Georgia,serif");
         const w = ctx.measureText(text).width;
         ctx.fillStyle = "rgba(250,246,238,0.94)";

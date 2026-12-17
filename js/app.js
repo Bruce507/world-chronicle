@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261109c";
+  const ASSET_V = "20261217a";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -503,7 +503,7 @@
   const el = {};
   let map, sceneCtl, scenePaused = false, lastPanelKey = "", panelTimer = 0, urlTimer = 0;
   let lastChromeYear = null, lastChromePos = "", lastBandEra = null, lastPlayTs = 0, lastHintStep = null;
-  let draggingTrack = false, eventTimer = 0, lastAutoGroup = "";
+  let draggingTrack = false, eventTimer = 0, lastAutoGroup = "", playRaf = 0;
   let searchItems = [], searchActive = -1, noteTimer = 0, toastTimer = 0, navigatingHistory = false;
   let lastFocusEl = null, chroniclesP = null, detailsP = null, modalReturnFocus = null, aboutReturnFocus = null;
   let bootFailed = false;
@@ -596,7 +596,6 @@
     updateFavUI();
     updateChrome();
     drawTicks();
-    requestAnimationFrame(frame);
 
     loadWorld();
     loadAuxData();
@@ -615,7 +614,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261109c";
+    const v = "?v=20261217a";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -634,7 +633,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261109c")
+    detailsP = fetch("data/event_details.json?v=20261217a")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -651,7 +650,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261109c")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261217a")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -671,7 +670,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261109c")
+    fetch("data/world.geo.json?v=20261217a")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -2263,10 +2262,13 @@
     lastPlayTs = performance.now();
     document.body.classList.add("is-playing");
     el["play-btn"].setAttribute("aria-label", "暂停");
+    if (playRaf) cancelAnimationFrame(playRaf);
+    playRaf = requestAnimationFrame(frame);
   }
   function stopPlay() {
     if (!state.playing) return;
     state.playing = false;
+    if (playRaf) { cancelAnimationFrame(playRaf); playRaf = 0; }
     document.body.classList.remove("is-playing");
     el["play-btn"].setAttribute("aria-label", "播放");
     syncURL();
@@ -2275,10 +2277,10 @@
   function togglePlay() { state.playing ? stopPlay() : startPlay(); }
 
   function frame(now) {
-    requestAnimationFrame(frame);
+    if (!state.playing) { playRaf = 0; return; }
+    playRaf = requestAnimationFrame(frame);
     const dt = Math.min(70, now - (lastPlayTs || now));
     lastPlayTs = now;
-    if (!state.playing) return;
     state.pos = clamp(state.pos + (dt / 72000) * state.speed, 0, 1);
     const y = Math.round(timeline.toYear(state.pos));
     applyYear(y, state.pos, { sync: false });
@@ -3446,8 +3448,8 @@
     if (el["ob-close"]) el["ob-close"].addEventListener("click", () => closeOnboarding(false));
     if (el["ob-guide"]) el["ob-guide"].addEventListener("click", () => closeOnboarding(true));
 
-    document.getElementById("zoom-in").addEventListener("click", () => map.zoomAt(1.45, map.W / 2, map.H / 2));
-    document.getElementById("zoom-out").addEventListener("click", () => map.zoomAt(1 / 1.45, map.W / 2, map.H / 2));
+    document.getElementById("zoom-in").addEventListener("click", () => map.smoothZoomAt(1.45, map.W / 2, map.H / 2));
+    document.getElementById("zoom-out").addEventListener("click", () => map.smoothZoomAt(1 / 1.45, map.W / 2, map.H / 2));
     document.getElementById("zoom-fit").addEventListener("click", () => {
       if (map.fitMode === "fill") map.setFitMode("world");
       map.fit(true);

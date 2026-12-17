@@ -62,7 +62,90 @@
   function nameOf(arr) {
     if (!arr) return "";
     if (Array.isArray(arr)) return T.lang === "zh" ? arr[0] : (arr[1] || arr[0]);
-    return T.lang === "zh" ? (arr.zh || arr.en) : (arr.en || arr.zh);
+    return arr[T.lang] || arr.en || arr.zh || "";
+  }
+  function evTitleLocal(ev) {
+    if (!ev || !ev.t) return "";
+    if (T.lang === "zh") return ev.t[0];
+    return (ev.tx && ev.tx[T.lang]) || ev.t[1] || ev.t[0];
+  }
+  function buildScreenSegs(spts, bowed) {
+    const n = spts ? spts.length : 0;
+    if (n < 2) return [];
+    if (n === 2) {
+      const a = spts[0], b = spts[1], dx = b.x - a.x, dy = b.y - a.y;
+      const c = { x: (a.x + b.x) / 2 + (bowed ? dy * 0.14 : 0), y: (a.y + b.y) / 2 - (bowed ? dx * 0.14 : 0) };
+      return [{ a, c, b }];
+    }
+    const mids = [];
+    for (let i = 0; i < n - 1; i++) mids.push({ x: (spts[i].x + spts[i + 1].x) / 2, y: (spts[i].y + spts[i + 1].y) / 2 });
+    const segs = [{ a: spts[0], c: { x: (spts[0].x + mids[0].x) / 2, y: (spts[0].y + mids[0].y) / 2 }, b: mids[0] }];
+    for (let i = 1; i < n - 1; i++) {
+      let cx = spts[i].x, cy = spts[i].y;
+      if (bowed) {
+        const dx = mids[i].x - mids[i - 1].x, dy = mids[i].y - mids[i - 1].y;
+        cx += dy * 0.08; cy -= dx * 0.08;
+      }
+      segs.push({ a: mids[i - 1], c: { x: cx, y: cy }, b: mids[i] });
+    }
+    segs.push({ a: mids[n - 2], c: { x: (mids[n - 2].x + spts[n - 1].x) / 2, y: (mids[n - 2].y + spts[n - 1].y) / 2 }, b: spts[n - 1] });
+    return segs;
+  }
+  function quadAt(seg, u) {
+    const k = 1 - u;
+    return {
+      x: k * k * seg.a.x + 2 * k * u * seg.c.x + u * u * seg.b.x,
+      y: k * k * seg.a.y + 2 * k * u * seg.c.y + u * u * seg.b.y,
+      dx: 2 * k * (seg.c.x - seg.a.x) + 2 * u * (seg.b.x - seg.c.x),
+      dy: 2 * k * (seg.c.y - seg.a.y) + 2 * u * (seg.b.y - seg.c.y),
+    };
+  }
+  function segLens(segs) {
+    const lens = [];
+    let total = 0;
+    for (const s of segs) {
+      const l = (Math.hypot(s.c.x - s.a.x, s.c.y - s.a.y) + Math.hypot(s.b.x - s.c.x, s.b.y - s.c.y) + Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y)) * 0.5;
+      lens.push(l); total += l;
+    }
+    return { lens, total };
+  }
+  function sampleSegs(segs, t) {
+    if (!segs.length) return { x: 0, y: 0, dx: 1, dy: 0 };
+    const { lens, total } = segLens(segs);
+    let target = clamp(t, 0, 1) * (total || 1);
+    for (let i = 0; i < segs.length; i++) {
+      if (target <= lens[i] || i === segs.length - 1) {
+        const u = lens[i] > 0.001 ? clamp(target / lens[i], 0, 1) : 1;
+        return quadAt(segs[i], u);
+      }
+      target -= lens[i];
+    }
+    return quadAt(segs[segs.length - 1], 1);
+  }
+  function traceSegs(ctx, segs, frac) {
+    if (!segs.length) return null;
+    const f = clamp(frac == null ? 1 : frac, 0, 1);
+    if (f <= 0.002) return segs[0].a;
+    const { lens, total } = segLens(segs);
+    let target = f * (total || 1);
+    let tip = segs[segs.length - 1].b;
+    ctx.beginPath();
+    ctx.moveTo(segs[0].a.x, segs[0].a.y);
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      if (f >= 0.999 || target >= lens[i]) {
+        ctx.quadraticCurveTo(s.c.x, s.c.y, s.b.x, s.b.y);
+        target -= lens[i];
+      } else {
+        const u = lens[i] > 0.001 ? clamp(target / lens[i], 0, 1) : 1;
+        const qx = lerp(s.a.x, s.c.x, u), qy = lerp(s.a.y, s.c.y, u);
+        const p = quadAt(s, u);
+        ctx.quadraticCurveTo(qx, qy, p.x, p.y);
+        tip = { x: p.x, y: p.y };
+        break;
+      }
+    }
+    return tip;
   }
 
   const T = (window.MapTheatre = {
@@ -74,6 +157,7 @@
     style: null,
     hero: null,
     variant: null,
+    countryMode: false,
     lang: "zh",
     started: 0,
     paused: false,
@@ -170,7 +254,7 @@
       if (!this.active) return;
       const s = {
         ev: this.ev, data: this.data, mode: this.mode, style: this.style,
-        hero: this.hero, variant: this.variant, sides: this.sides,
+        hero: this.hero, variant: this.variant, countryMode: this.countryMode, sides: this.sides,
         fronts: this.fronts, battles: this.battles, routes: this.routes,
         units: this.units, end: this.end, atomic: this.atomic,
         disaster: this.disaster, founding: this.founding, craft: this.craft,
@@ -194,6 +278,7 @@
       this.mode = data.mode || (sm === "paper" || sm === "printing" ? "craft" : sm === "mughal-tomb" || sm === "monument" ? "monument" : sm === "revolution" ? "revolution" : this.modeFor(ev));
       this.hero = (window.HeroScenes && window.HeroScenes.has(ev.id)) ? ev.id : null;
       this.variant = (window.VariantScenes && window.VariantScenes.has(ev.id)) ? ev.id : null;
+      this.countryMode = false;
       this.sides = data.sides || this.defaultSides(ev);
       this.fronts = (data.fronts || []).map((f) => f.pts ? Object.assign({}, f, { pts: unwrapPts(f.pts) }) : f);
       this.battles = data.battles || [];
@@ -218,7 +303,9 @@
       this.active = true;
       this.map.setTheatreActive(true);
       const c = data.center || [ev.lat, ev.lon];
-      this.stage = { lat: c[0], lon: c[1], seed: hash(ev.id || "ev") };
+      // Hero / Variant scenes anchor at ev.lat/ev.lon so the parchment stage wraps the illustration.
+      const stCoord = (this.hero || this.variant) ? [ev.lat, ev.lon] : c;
+      this.stage = { lat: stCoord[0], lon: stCoord[1], seed: hash(ev.id || "ev") };
       this.phase = "in";
       this.introAt = this.started + (this.reduceMotion ? 0 : 520);
       this.alpha = this.reduceMotion ? 1 : 0;
@@ -246,6 +333,7 @@
       this.mode = "trade";
       this.hero = null;
       this.variant = null;
+      this.countryMode = true;
       this.sides = [];
       this.fronts = [];
       this.battles = [];
@@ -318,6 +406,7 @@
       this.style = null;
       this.hero = null;
       this.variant = null;
+      this.countryMode = false;
       this.stage = null;
       this.settled = false;
       clearTimeout(this._stopTimer);
@@ -326,11 +415,13 @@
 
     togglePause() {
       if (!this.active) return this.paused;
+      const now = performance.now();
       if (this.paused) {
-        this.started = performance.now() - this.frozen * 1000;
+        this.introAt = now - this.frozen * 1000;
+        this.started = this.introAt;
         this.paused = false;
       } else {
-        this.frozen = (performance.now() - this.started) / 1000;
+        this.frozen = this.elapsed(now);
         this.paused = true;
       }
       window.dispatchEvent(new CustomEvent("theatrepause", { detail: { paused: this.paused } }));
@@ -341,7 +432,8 @@
       if (this.settled) return this.frozenP;
       if (this.reduceMotion) return 4.2;
       if (this.paused) return this.frozen;
-      return (now - this.started) / 1000;
+      const t0 = this.introAt || this.started;
+      return Math.max(0, (now - t0) / 1000);
     },
 
     inBBox(lon, lat, b) {
@@ -515,12 +607,13 @@
         const n = r.mode === "march" ? 3 : 1;
         for (let i = 0; i < n; i++) {
           units.push({
-            type: r.mode === "camel" ? "camel" : r.mode === "ship" ? "ship" : r.mode === "air" ? "plane" : r.mode === "pilgrim" ? "monk" : "march",
+            type: r.mode === "camel" ? "camel" : r.mode === "ship" ? "ship" : r.mode === "air" ? "plane" : r.mode === "rail" ? "rail" : r.mode === "pilgrim" ? "monk" : "march",
             side: r.side || "trade",
             color: r.side ? (this.sideColor(r.side) || "#b98a34") : "#b98a34",
             path: r.pts,
+            bowed: true,
             phase: i / n + rand() * 0.05,
-            speed: 0.012 + rand() * 0.01,
+            speed: r.mode === "rail" ? 0.022 + rand() * 0.01 : 0.012 + rand() * 0.01,
             size: 1,
           });
         }
@@ -549,7 +642,7 @@
     drawStill(ctx, map) {
       const s = this.still;
       if (!s) return;
-      const keys = ["ev", "data", "mode", "style", "hero", "variant", "sides", "fronts", "battles", "routes", "units", "end", "atomic", "disaster", "founding", "craft", "city", "monument", "revolution", "stage"];
+      const keys = ["ev", "data", "mode", "style", "hero", "variant", "countryMode", "sides", "fronts", "battles", "routes", "units", "end", "atomic", "disaster", "founding", "craft", "city", "monument", "revolution", "stage"];
       const bak = {};
       keys.forEach((k) => { bak[k] = this[k]; this[k] = s[k]; });
       this.drawScene(ctx, map, s.p, s.alpha);
@@ -567,10 +660,18 @@
       // vignette and a torn ink edge — no rectangular card.
       this.drawStage(ctx, map, p);
 
-      if (this.hero) {
-        this.drawHeroScene(ctx, map, p);
-      } else if (this.variant) {
-        this.drawVariantScene(ctx, map, p);
+      if (this.hero || this.variant) {
+        const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
+        if (hasGeo) {
+          this.drawSideTints(ctx, map, p);
+          this.drawRoutes(ctx, map, p);
+          this.drawFronts(ctx, map, p);
+          this.drawBattles(ctx, map, p);
+          this.drawUnits(ctx, map, p);
+          this.drawEnd(ctx, map, p);
+        }
+        if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
+        else this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
       } else {
         this.drawSideTints(ctx, map, p);
         const specialWar = this.mode === "war" && (this.style === "greek-naval" || this.style === "cn-cavalry" || this.style === "cavalry");
@@ -591,11 +692,31 @@
         else if (this.mode === "monument") this.drawMonument(ctx, map, p);
         else if (this.mode === "revolution") this.drawRevolution(ctx, map, p);
         else if (this.mode === "disaster") { this.drawDisaster(ctx, map, p); this.drawDisasterEmblem(ctx, map, p); }
-        if (this.mode === "trade") this.drawPortBadge(ctx, map, p);
+        if (this.mode === "trade" && !this.countryMode) this.drawPortBadge(ctx, map, p);
+        else if (this.countryMode) this.drawCountryCompass(ctx, map, p);
         if (this.mode === "war" || this.mode === "march") this.drawWarEmblem(ctx, map, p);
         this.drawEnd(ctx, map, p);
       }
       this.drawLabels(ctx, map, p);
+      if (this.active && !this.settled && !this.reduceMotion && this.phase !== "out") {
+        this.drawProgressLine(ctx, map, p);
+      }
+      ctx.restore();
+    },
+
+    drawProgressLine(ctx, map, p) {
+      const usableW = Math.max(120, map.W - map.reservedRight);
+      const cx = usableW * 0.5, y = 12, w = Math.min(116, usableW * 0.28);
+      const prog = clamp(p / 15.5, 0, 1);
+      ctx.save();
+      ctx.fillStyle = "rgba(120,96,64,0.18)";
+      ctx.fillRect(cx - w / 2, y, w, 1.8);
+      ctx.fillStyle = "rgba(168,62,40,0.72)";
+      ctx.fillRect(cx - w / 2, y, w * prog, 1.8);
+      const dx = cx - w / 2 + w * prog;
+      ctx.beginPath();
+      ctx.moveTo(dx, y - 2.4); ctx.lineTo(dx + 2.8, y + 0.9); ctx.lineTo(dx, y + 4.2); ctx.lineTo(dx - 2.8, y + 0.9);
+      ctx.closePath(); ctx.fill();
       ctx.restore();
     },
 
@@ -661,19 +782,19 @@
       ctx.closePath();
     },
 
-    drawHeroScene(ctx, map, p) {
+    drawHeroScene(ctx, map, p, k) {
       if (!this.hero || !this.ev || !window.HeroScenes) return;
       const pos = map.project(this.ev.lon, this.ev.lat);
       if (pos.x < -240 || pos.x > map.W + 240 || pos.y < -120 || pos.y > map.H + 260) return;
-      const s = this.heroScale(map);
+      const s = this.heroScale(map) * (k || 1);
       window.HeroScenes.drawMap(ctx, this.hero, pos.x, pos.y + 7 * s, s, p);
     },
 
-    drawVariantScene(ctx, map, p) {
+    drawVariantScene(ctx, map, p, k) {
       if (!this.variant || !this.ev || !window.VariantScenes) return;
       const pos = map.project(this.ev.lon, this.ev.lat);
       if (pos.x < -240 || pos.x > map.W + 240 || pos.y < -120 || pos.y > map.H + 260) return;
-      const s = this.heroScale(map);
+      const s = this.heroScale(map) * (k || 1);
       window.VariantScenes.drawMap(ctx, this.variant, pos.x, pos.y + 7 * s, s, p);
     },
 
@@ -699,20 +820,13 @@
     },
 
     drawFronts(ctx, map, p) {
+      const grow = this.reduceMotion ? 1 : ease(clamp(p / 1.6, 0, 1));
       for (const front of this.fronts) {
         if (!front.pts || front.pts.length < 2) continue;
         const spts = front.pts.map((q) => map.project(q[1], q[0]));
+        const segs = buildScreenSegs(spts, false);
         const col = this.sideColor(front.side) || "#a83e2c";
-        ctx.beginPath();
-        for (let i = 0; i < spts.length; i++) {
-          const q = spts[i];
-          if (i === 0) ctx.moveTo(q.x, q.y);
-          else {
-            const prev = spts[i - 1];
-            const mx = (prev.x + q.x) / 2, my = (prev.y + q.y) / 2;
-            ctx.quadraticCurveTo(prev.x, prev.y, mx, my);
-          }
-        }
+        const tip = traceSegs(ctx, segs, grow);
         ctx.strokeStyle = hexA(col, 0.13);
         ctx.lineWidth = 7;
         ctx.stroke();
@@ -722,11 +836,13 @@
         ctx.lineDashOffset = -p * 12;
         ctx.stroke();
         ctx.setLineDash([]);
-        // embers along the line
+        if (tip && grow > 0.05 && grow < 0.99) {
+          glow(ctx, tip.x, tip.y, 9, "#ff9a45", 0.55);
+        }
+        // embers along the active part of the line
         const rand = rng(hash((front.label && front.label[1]) || "front"));
         for (let i = 0; i < 10; i++) {
-          const q = pointAt(front.pts, (i / 10 + p * 0.02) % 1);
-          const sp = map.project(q[1], q[0]);
+          const sp = sampleSegs(segs, ((i / 10 + p * 0.02) % 1) * grow);
           const fl = 0.4 + 0.6 * Math.abs(Math.sin(p * 3 + i + rand()));
           ctx.beginPath();
           ctx.arc(sp.x + Math.sin(p * 2 + i) * 3, sp.y + Math.cos(p * 3 + i) * 2, 1.2 + fl * 1.6, 0, TAU);
@@ -737,30 +853,25 @@
     },
 
     drawRoutes(ctx, map, p) {
+      const grow = this.reduceMotion ? 1 : ease(clamp(p / 1.8, 0, 1));
       for (const route of this.routes) {
         if (!route.pts || route.pts.length < 2) continue;
         const spts = route.pts.map((q) => map.project(q[1], q[0]));
-        const col = route.mode === "ship" ? "#3f7a83" : route.mode === "camel" || route.mode === "pilgrim" ? "#b98a34" : "#8a6a3f";
-        ctx.beginPath();
-        for (let i = 0; i < spts.length; i++) {
-          const q = spts[i];
-          if (i === 0) ctx.moveTo(q.x, q.y);
-          else {
-            const prev = spts[i - 1];
-            const cx = (prev.x + q.x) / 2 + (q.y - prev.y) * 0.08;
-            const cy = (prev.y + q.y) / 2 - (q.x - prev.x) * 0.08;
-            ctx.quadraticCurveTo(cx, cy, (prev.x + q.x) / 2, (prev.y + q.y) / 2);
-          }
-        }
+        const segs = buildScreenSegs(spts, true);
+        const col = route.mode === "ship" ? "#3f7a83" : route.mode === "rail" ? "#6d5238" : route.mode === "camel" || route.mode === "pilgrim" ? "#b98a34" : "#8a6a3f";
+        const tip = traceSegs(ctx, segs, grow);
         ctx.strokeStyle = hexA(col, 0.16);
         ctx.lineWidth = 6;
         ctx.stroke();
-        ctx.strokeStyle = hexA(col, 0.7);
-        ctx.lineWidth = 1.3;
-        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = hexA(col, 0.72);
+        ctx.lineWidth = route.mode === "rail" ? 1.6 : 1.3;
+        ctx.setLineDash(route.mode === "rail" ? [5, 3] : [3, 6]);
         ctx.lineDashOffset = -p * 8;
         ctx.stroke();
         ctx.setLineDash([]);
+        if (tip && grow > 0.05 && grow < 0.99) {
+          glow(ctx, tip.x, tip.y, 8, col, 0.5);
+        }
       }
     },
 
@@ -788,35 +899,43 @@
 
     drawUnits(ctx, map, p) {
       const scale = clamp(this.iconScale(map) * 0.42, 0.85, 1.9);
+      const yr = this.ev ? this.ev.y : map.year;
       for (const u of this.units) {
-        let lat, lon, ang = 0;
+        let sx, sy, flipX = false, tilt = 0, ang = 0;
         if (u.path) {
           const t = (u.phase + p * u.speed) % 1;
-          const q = pointAt(u.path, t);
-          lat = q[0]; lon = q[1];
-          const q2 = pointAt(u.path, Math.min(1, t + 0.01));
-          ang = Math.atan2(-(q2[0] - q[0]), q2[1] - q[1]);
+          const spts = u.path.map((q) => map.project(q[1], q[0]));
+          const segs = buildScreenSegs(spts, !!u.bowed);
+          const samp = sampleSegs(segs, t);
+          sx = samp.x; sy = samp.y;
+          flipX = samp.dx < -0.04;
+          tilt = clamp(Math.atan2(samp.dy, Math.abs(samp.dx) || 1) * 0.32, -0.18, 0.18);
+          ang = Math.atan2(samp.dy, samp.dx);
         } else {
           // hold formation and sway in place instead of orbiting the point
           const sway = Math.sin(p * 0.9 + (u.phase || 0) * 6) * 0.05;
           const a = u.a + sway;
           const rr = u.r * (1 + Math.sin(p * 0.7 + (u.phase || 0) * 5) * 0.05);
-          lat = u.lat + Math.sin(a) * rr;
-          lon = u.lon + Math.cos(a) * rr * 1.4;
+          const sp = map.project(u.lon + Math.cos(a) * rr * 1.4, u.lat + Math.sin(a) * rr);
+          sx = sp.x; sy = sp.y;
+          flipX = Math.cos(a) < 0;
           ang = -a;
         }
-        const sp = map.project(lon, lat);
-        if (sp.x < -30 || sp.x > map.W + 30 || sp.y < -30 || sp.y > map.H + 30) continue;
-        if (this.mode === "trade" && (u.type === "ship" || u.type === "camel")) {
-          this.drawTradeUnit(ctx, u.type, sp.x, sp.y, scale * 1.18, p, u.color);
+        if (sx < -30 || sx > map.W + 30 || sy < -30 || sy > map.H + 30) continue;
+        if (this.mode === "trade" && (u.type === "ship" || u.type === "camel" || u.type === "rail")) {
+          this.drawTradeUnit(ctx, u.type, sx, sy, scale * 1.18, p, u.color, flipX, tilt, yr);
         } else {
-          this.drawUnit(ctx, u.type, sp.x, sp.y, scale * (u.size || 1), p, u.color, ang, u.side);
+          this.drawUnit(ctx, u.type, sx, sy, scale * (u.size || 1), p, u.color, ang, u.side, flipX, tilt);
         }
       }
     },
 
-    drawTradeUnit(ctx, type, x, y, s, p, color) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    drawTradeUnit(ctx, type, x, y, s, p, color, flipX, tilt, year) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (flipX) ctx.scale(-1, 1);
+      if (tilt) ctx.rotate(tilt * (flipX ? -1 : 1));
+      ctx.scale(s, s);
       if (type === "camel") {
         ctx.strokeStyle = "rgba(92,66,43,0.95)"; ctx.fillStyle = "rgba(126,92,58,0.95)"; ctx.lineCap = "round";
         ctx.lineWidth = 1.4;
@@ -827,8 +946,44 @@
         ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(5, -7); ctx.quadraticCurveTo(8, -12, 9, -14); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(10, -14, 2, 1.2, 0.3, 0, TAU); ctx.fill();
         ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-5, -7); ctx.lineTo(-9, -2); ctx.stroke();
+      } else if (type === "rail") {
+        // modern freight train: locomotive + two carriages, facing right before flipX
+        ctx.fillStyle = "rgba(56,74,84,0.95)";
+        ctx.fillRect(-15, -6, 9, 4.5);
+        ctx.fillRect(-5, -6, 9, 4.5);
+        ctx.fillStyle = color || "#b98a34";
+        ctx.beginPath(); ctx.moveTo(5, -1.5); ctx.lineTo(5, -7); ctx.lineTo(13, -7); ctx.lineTo(16, -3.5); ctx.lineTo(16, -1.5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(246,236,214,0.92)";
+        ctx.fillRect(10, -6, 3.5, 2.2);
+        ctx.fillStyle = "rgba(255,214,130,0.65)";
+        ctx.beginPath(); ctx.arc(17, -2.8, 2.2, 0, TAU); ctx.fill();
+      } else if ((year || 0) >= 1950) {
+        // modern container ship
+        ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(13, 0); ctx.lineTo(17, -3.5); ctx.lineTo(-14, -3.5); ctx.closePath();
+        ctx.fillStyle = "rgba(64,78,86,0.96)"; ctx.fill();
+        ctx.fillStyle = "#b0432c"; ctx.fillRect(-13, -1.4, 25, 1.4);
+        ctx.fillStyle = "rgba(244,236,220,0.95)"; ctx.fillRect(-11, -9, 5, 5.5);
+        ctx.fillStyle = color || "#3f7a83"; ctx.fillRect(-4, -7.2, 6, 3.6);
+        ctx.fillStyle = "#b98a34"; ctx.fillRect(3, -7.2, 6, 3.6);
+        ctx.strokeStyle = "rgba(230,220,200,0.55)"; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(-19, 2.2); ctx.quadraticCurveTo(0, 5, 18, 2); ctx.stroke();
+      } else if ((year || 0) >= 1830) {
+        // steamship: hull + twin funnels + smoke
+        ctx.beginPath(); ctx.moveTo(-14, 0); ctx.quadraticCurveTo(0, 4.5, 15, 0); ctx.lineTo(18, -3.5); ctx.lineTo(-13, -3.5); ctx.closePath();
+        ctx.fillStyle = "rgba(74,58,46,0.96)"; ctx.fill();
+        ctx.fillStyle = "rgba(242,230,205,0.92)"; ctx.fillRect(-7, -6.5, 14, 3);
+        ctx.fillStyle = color || "#a83e2c"; ctx.fillRect(-4, -12, 3, 5.5); ctx.fillRect(2, -12, 3, 5.5);
+        for (let i = 0; i < 2; i++) {
+          const q = (p * 0.6 + i * 0.5) % 1;
+          ctx.beginPath(); ctx.arc(-2.5 + i * 6 - q * 7, -14 - q * 6, 1.8 + q * 2, 0, TAU);
+          ctx.fillStyle = "rgba(130,118,104," + (0.35 * (1 - q)) + ")"; ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(230,220,200,0.55)"; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(-18, 2.5); ctx.quadraticCurveTo(0, 6, 18, 2.5); ctx.stroke();
       } else {
-        // upright cartographic ship, no rotation: bow to the right, warm hull, colored sail
+        // sailing ship: upright cartographic hull, flipped horizontally when sailing west
+        const bob = Math.sin(p * 2.4 + x * 0.04) * 0.6;
+        ctx.translate(0, bob);
         ctx.beginPath(); ctx.moveTo(-14, 0); ctx.quadraticCurveTo(-4, 5, 12, 1); ctx.lineTo(17, -3); ctx.lineTo(10, -1); ctx.quadraticCurveTo(0, 2, -11, -3); ctx.closePath();
         ctx.fillStyle = "rgba(148,106,64,0.95)"; ctx.fill(); ctx.strokeStyle = "rgba(74,54,36,0.9)"; ctx.lineWidth = 0.9; ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(0, -18); ctx.strokeStyle = "rgba(74,54,36,0.9)"; ctx.lineWidth = 1; ctx.stroke();
@@ -842,10 +997,14 @@
       ctx.restore();
     },
 
-    drawUnit(ctx, type, x, y, s, p, color, ang, side) {
+    drawUnit(ctx, type, x, y, s, p, color, ang, side, flipX, tilt) {
       ctx.save();
       ctx.translate(x, y);
-      if (type === "ship" || type === "plane") ctx.rotate(ang || 0);
+      if (type === "plane") ctx.rotate(ang || 0);
+      else {
+        if (flipX) ctx.scale(-1, 1);
+        if (tilt) ctx.rotate(tilt * (flipX ? -1 : 1));
+      }
       ctx.scale(s, s);
       ctx.fillStyle = "#4a3624";
       ctx.strokeStyle = "#4a3624";
@@ -1932,6 +2091,28 @@
       ctx.restore();
     },
 
+    drawCountryCompass(ctx, map, p) {
+      const st = this.stagePos(map);
+      if (!st) return;
+      const s = this.iconScale(map) * 0.9;
+      ctx.save();
+      ctx.translate(st.x, st.y);
+      ctx.scale(s, s);
+      glow(ctx, 0, 0, 46, "#b98a3e", 0.14);
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU);
+      ctx.strokeStyle = "rgba(140,108,66,0.34)"; ctx.lineWidth = 0.9;
+      ctx.setLineDash([3, 4]); ctx.lineDashOffset = -p * 5; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU);
+      ctx.strokeStyle = "rgba(168,62,40,0.32)"; ctx.lineWidth = 0.8; ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.save(); ctx.rotate((i * Math.PI) / 2);
+        ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(2.4, -4); ctx.lineTo(0, 0); ctx.lineTo(-2.4, -4); ctx.closePath();
+        ctx.fillStyle = i === 0 ? "rgba(168,62,40,0.72)" : "rgba(140,108,66,0.45)"; ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    },
+
     /* Trade / voyage: the route is the movement, the port is the anchor.
        A drawn harbour emblem gives the mode a definite main visual instead
        of a few small ships floating on an empty sea. */
@@ -2155,8 +2336,20 @@
       };
       if (this.hero) {
         const ev = this.ev;
-        const title = this.lang === "zh" ? ev.t[0] : ev.t[1];
-        chip(ev.lat, ev.lon, title, "#a83e2c", 0, 54, 10);
+        chip(ev.lat, ev.lon, evTitleLocal(ev), "#a83e2c", 0, 54, 10);
+        for (const front of this.fronts) {
+          if (!front.label || !front.pts) continue;
+          const q = pointAt(front.pts, 0.5);
+          chip(q[0], q[1], nameOf(front.label), this.sideColor(front.side), 0, -14, 9.5);
+        }
+        for (const route of this.routes) {
+          if (!route.label || !route.pts) continue;
+          const q = pointAt(route.pts, 0.5);
+          chip(q[0], q[1], nameOf(route.label), "#b98a34", 0, -12, 9.5);
+        }
+        if (this.end && this.end.label) {
+          chip(this.end.lat, this.end.lon, nameOf(this.end.label) + " · " + this.end.year, "#3f6278", 0, 16, 9);
+        }
         return;
       }
       // side labels at a representative member (not for narrative modes,
