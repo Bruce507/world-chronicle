@@ -14,6 +14,11 @@
     "gutenbergs-press":     { fx: "firelight",  focus: [0.5, 0.48], tint: "#d88a38" },
     "taj-mahal":            { fx: "water_dawn", focus: [0.5, 0.50], tint: "#d69478" },
     "tenochtitlan-founded": { fx: "ink_mist",   focus: [0.5, 0.50], tint: "#4a7362" },
+    "baghdad-founded":      { fx: "water_dawn", focus: [0.5, 0.50], tint: "#2c6b78" },
+    "khmer-empire":         { fx: "ink_mist",   focus: [0.5, 0.52], tint: "#3e6b58" },
+    "the-silk-road":        { fx: "desert_sun", focus: [0.5, 0.52], tint: "#b88a3e" },
+    "qin-unifies-china":    { fx: "firelight",  focus: [0.5, 0.52], tint: "#b0432c" },
+    "apollo-11":            { fx: "starfield",  focus: [0.5, 0.48], tint: "#2c4e6b" },
   };
 
   let assetVer = "";
@@ -199,6 +204,23 @@
         ctx.quadraticCurveTo(sx + sw, sy - H * 0.08, sx - sw * 0.6, sy - H * 0.16);
         ctx.stroke();
       }
+    } else if (fx === "starfield") {
+      // Twinkling pinpoint starlight + pale crescent Earthlight glow
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const eg = ctx.createRadialGradient(W * 0.28, H * 0.24, 0, W * 0.28, H * 0.24, W * 0.34);
+      eg.addColorStop(0, "rgba(155,198,232," + (0.16 * k) + ")");
+      eg.addColorStop(1, "rgba(155,198,232,0)");
+      ctx.fillStyle = eg;
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 14; i++) {
+        const sx = W * (0.08 + ((i * 0.173) % 0.84));
+        const sy = H * (0.07 + ((i * 0.237) % 0.42));
+        const tw = staticFrame ? 0.65 : (0.35 + 0.65 * Math.abs(Math.sin(tt * 1.7 + i * 1.9)));
+        ctx.fillStyle = "rgba(255,248,224," + (0.55 * tw * k) + ")";
+        ctx.beginPath(); ctx.arc(sx, sy, 0.9 + tw * 0.9, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
     }
     ctx.restore();
   }

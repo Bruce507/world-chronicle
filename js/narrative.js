@@ -226,7 +226,7 @@
       if (!this.api) return;
       const lang = map.lang || "zh";
       const medRects = (map._medallionHits || []).map((h) => [h.x - h.r, h.y - h.r, h.x + h.r, h.y + h.r]);
-      const placed = medRects.slice();
+      const placed = medRects.concat([[0, 0, map.W < 620 ? 150 : 210, map.W < 620 ? 96 : 124]]);
 
       // 1. Route stop numbered medallions
       if (this.routeStops.length) {

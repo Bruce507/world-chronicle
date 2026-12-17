@@ -24,6 +24,7 @@
     trench_attrition: { zh: "战壕阵地拉锯", en: "Trench Attrition", es: "Guerra de trincheras", fr: "Guerre de tranchées", ar: "حرب الخنادق" },
     mechanized_combined: { zh: "机械化协同突击", en: "Combined Arms Blitz", es: "Guerra mecanizada", fr: "Assaut mécanisé", ar: "هجوم ميكانيكي" },
     modern_asymmetric: { zh: "现代态势与防空", en: "Modern Corridor", es: "Frente moderno", fr: "Front moderne", ar: "جبهة حديثة" },
+    atomic_endgame: { zh: "核时代降临", en: "Atomic Endgame", es: "Era atómica", fr: "Ère atomique", ar: "العصر الذري" },
   };
 
   const WW_FALLBACK = {
@@ -297,14 +298,15 @@
     _refreshContext(ev) {
       const camp = this.campaigns[ev.id] || null;
       this.activeEv = ev;
-      this.doctrine = this.classifyDoctrine(ev, camp);
+      const isAtomic = !!(window.MapTheatre && window.MapTheatre.mode === "atomic");
+      this.doctrine = isAtomic ? "atomic_endgame" : this.classifyDoctrine(ev, camp);
       this.globalWarId = this._findGlobalWar(ev);
       this.linkedTheatres = this.globalWarId ? this._computeLinkedTheatres(ev, this.globalWarId) : [];
       this.syncUI();
     },
 
     onPlayEvent(ev) {
-      if (!ev || (ev.k !== "war" && ev.k !== "naval") || (window.MapTheatre && window.MapTheatre.mode === "atomic")) {
+      if (!ev || (ev.k !== "war" && ev.k !== "naval")) {
         this.onClear();
         return;
       }
@@ -532,7 +534,7 @@
       const frozen = !!(map && map.reduceMotion) || !!(th && th.still);
       const t = frozen ? 0 : ts * 0.001;
       const from = map.project(this.activeEv.lon, this.activeEv.lat);
-      const placed = [];
+      const placed = [[0, 0, map.W < 620 ? 150 : 210, map.W < 620 ? 96 : 124]];
       const rightLim = map.W - Math.max(24, map.reservedRight || 0);
       const lang = map.lang || "zh";
 
