@@ -278,6 +278,8 @@
       this.mode = data.mode || (sm === "paper" || sm === "printing" ? "craft" : sm === "mughal-tomb" || sm === "monument" ? "monument" : sm === "revolution" ? "revolution" : this.modeFor(ev));
       this.hero = (window.HeroScenes && window.HeroScenes.has(ev.id)) ? ev.id : null;
       this.variant = (window.VariantScenes && window.VariantScenes.has(ev.id)) ? ev.id : null;
+      const hasPlate = !!(window.AtlasPlates && window.AtlasPlates.has(ev.id));
+      if (hasPlate) window.AtlasPlates.preload(ev.id, () => { if (this.map) this.map.wakeFX(); });
       this.countryMode = false;
       this.sides = data.sides || this.defaultSides(ev);
       this.fronts = (data.fronts || []).map((f) => f.pts ? Object.assign({}, f, { pts: unwrapPts(f.pts) }) : f);
@@ -304,7 +306,7 @@
       this.map.setTheatreActive(true);
       const c = data.center || [ev.lat, ev.lon];
       // Hero / Variant scenes anchor at ev.lat/ev.lon so the parchment stage wraps the illustration.
-      const stCoord = (this.hero || this.variant) ? [ev.lat, ev.lon] : c;
+      const stCoord = (this.hero || this.variant || hasPlate) ? [ev.lat, ev.lon] : c;
       this.stage = { lat: stCoord[0], lon: stCoord[1], seed: hash(ev.id || "ev") };
       this.phase = "in";
       this.introAt = this.started + (this.reduceMotion ? 0 : 520);
@@ -660,7 +662,8 @@
       // vignette and a torn ink edge — no rectangular card.
       this.drawStage(ctx, map, p);
 
-      if (this.hero || this.variant) {
+      const hasPlate = !!(this.ev && window.AtlasPlates && window.AtlasPlates.has(this.ev.id));
+      if (this.hero || this.variant || hasPlate) {
         const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
         if (hasGeo) {
           this.drawSideTints(ctx, map, p);
@@ -670,8 +673,12 @@
           this.drawUnits(ctx, map, p);
           this.drawEnd(ctx, map, p);
         }
-        if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
-        else this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
+        const st = hasPlate ? this.stagePos(map) : null;
+        const plated = !!(st && window.AtlasPlates.drawMap(ctx, this.ev.id, st.x, st.y, st.r * (hasGeo ? 0.78 : 0.90), p, this.reduceMotion || !!this.still));
+        if (!plated) {
+          if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
+          else if (this.variant) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
+        }
       } else {
         this.drawSideTints(ctx, map, p);
         const specialWar = this.mode === "war" && (this.style === "greek-naval" || this.style === "cn-cavalry" || this.style === "cavalry");

@@ -1,6 +1,6 @@
 /* 寰宇时序 service worker — offline fallback, network-first.
    Version is kept in sync by scripts/bump-version.mjs. */
-const VERSION = "20261217b";
+const VERSION = "20261217c";
 const CACHE = "world-atlas-" + VERSION;
 const SHELL = [
   "./",
@@ -13,6 +13,7 @@ const SHELL = [
   "js/scenes.js",
   "js/historical.js",
   "js/entities.js",
+  "js/plates.js",
   "js/theatre.js",
   "js/audio.js",
   "js/statechanges.js",
