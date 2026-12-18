@@ -315,8 +315,11 @@
       clearTimeout(this._stopTimer);
       clearTimeout(this._settleTimer);
       this._stopTimer = setTimeout(() => this.beginSettle(), 16000);
-      const z = data.zoom || this.defaultZoom(this.mode, ev);
-      this.map.flyTo(c[0], c[1], z, 620);
+      const wrappedAntimeridian = Math.abs(c[1] - stCoord[1]) > 90;
+      const flyCoord = wrappedAntimeridian ? stCoord : c;
+      const baseZ = data.zoom || this.defaultZoom(this.mode, ev);
+      const z = wrappedAntimeridian ? Math.max(baseZ, 2.4) : baseZ;
+      this.map.flyTo(flyCoord[0], flyCoord[1], z, 620);
     },
 
     playCountry(f) {

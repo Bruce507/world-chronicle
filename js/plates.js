@@ -19,6 +19,15 @@
     "the-silk-road":        { fx: "desert_sun", focus: [0.5, 0.52], tint: "#b88a3e" },
     "qin-unifies-china":    { fx: "firelight",  focus: [0.5, 0.52], tint: "#b0432c" },
     "apollo-11":            { fx: "starfield",  focus: [0.5, 0.48], tint: "#2c4e6b" },
+    "maori-reach-aotearoa": { fx: "sea_glint",  focus: [0.5, 0.52], tint: "#2b636b" },
+    "athenian-democracy":   { fx: "gold_rays",  focus: [0.5, 0.50], tint: "#c49452" },
+    "hagia-sophia":         { fx: "gold_rays",  focus: [0.5, 0.50], tint: "#c89642" },
+    "mali-empire":          { fx: "desert_sun", focus: [0.5, 0.52], tint: "#b87e3c" },
+    "borobudur":            { fx: "ink_mist",   focus: [0.5, 0.52], tint: "#567058" },
+    "inca-empire":          { fx: "ink_mist",   focus: [0.5, 0.52], tint: "#4c725a" },
+    "watts-steam-engine":   { fx: "steam_plume", focus: [0.5, 0.50], tint: "#9e6238" },
+    "meiji-restoration":    { fx: "steam_plume", focus: [0.5, 0.52], tint: "#4a6274" },
+    "roman-empire":         { fx: "gold_rays",  focus: [0.5, 0.50], tint: "#b86b44" },
   };
 
   let assetVer = "";
@@ -221,6 +230,56 @@
         ctx.beginPath(); ctx.arc(sx, sy, 0.9 + tw * 0.9, 0, TAU); ctx.fill();
       }
       ctx.restore();
+    } else if (fx === "gold_rays") {
+      // Slanted clerestory sunbeams + drifting sunlit dust motes
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 3; i++) {
+        const a = (staticFrame ? 0.14 : (0.11 + 0.04 * Math.sin(tt * 1.1 + i))) * k;
+        const x0 = W * (0.24 + i * 0.16);
+        const bw = W * (0.12 + (i % 2) * 0.05);
+        const bg = ctx.createLinearGradient(x0, 0, x0 + W * 0.24, H * 0.78);
+        bg.addColorStop(0, "rgba(255,226,158," + a + ")");
+        bg.addColorStop(0.6, "rgba(255,226,158," + (a * 0.35) + ")");
+        bg.addColorStop(1, "rgba(255,226,158,0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(x0, 0);
+        ctx.lineTo(x0 + bw, 0);
+        ctx.lineTo(x0 + bw + W * 0.28, H * 0.8);
+        ctx.lineTo(x0 + W * 0.18, H * 0.8);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = "rgba(255,232,172," + (0.45 * k) + ")";
+      for (let i = 0; i < 7; i++) {
+        const dx = W * (0.24 + i * 0.08) + Math.sin(tt * 0.7 + i * 1.8) * W * 0.018;
+        const dy = H * (0.18 + ((i * 0.13 + tt * 0.016) % 0.56));
+        ctx.beginPath(); ctx.arc(dx, dy, 1.3, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    } else if (fx === "steam_plume") {
+      // Rising warm ivory steam puffs + subtle amber furnace/hearth glow
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const hGlow = staticFrame ? 0.14 : (0.12 + 0.03 * Math.sin(tt * 3.1));
+      const hg = ctx.createRadialGradient(W * 0.44, H * 0.68, 0, W * 0.44, H * 0.68, W * 0.24);
+      hg.addColorStop(0, "rgba(242,158,72," + (hGlow * k) + ")");
+      hg.addColorStop(1, "rgba(242,158,72,0)");
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+      for (let i = 0; i < 5; i++) {
+        const prog = (0.2 + i * 0.18 + tt * 0.045) % 0.62;
+        const px = W * (0.50 + prog * 0.34) + Math.sin(tt * 1.2 + i) * W * 0.018;
+        const py = H * (0.52 - prog * 0.65);
+        const r = W * (0.07 + prog * 0.11);
+        const sg = ctx.createRadialGradient(px, py, 0, px, py, r);
+        sg.addColorStop(0, "rgba(246,238,224," + ((0.24 - prog * 0.22) * k) + ")");
+        sg.addColorStop(1, "rgba(246,238,224,0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(px - r, py - r, r * 2, r * 2);
+      }
     }
     ctx.restore();
   }
