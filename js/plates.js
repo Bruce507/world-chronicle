@@ -39,7 +39,13 @@
     "great-zimbabwe":               { fx: "desert_sun",  focus: [0.5, 0.52], tint: "#8e7046" },
     "tang-dynasty":                 { fx: "ink_mist",    focus: [0.5, 0.50], tint: "#b84c32" },
     "french-revolution":            { fx: "firelight",   focus: [0.5, 0.52], tint: "#a84434" },
-    "d-day":                        { fx: "sea_glint",   focus: [0.5, 0.54], tint: "#2f5a78" },
+    "d-day":                        { fx: "sea_glint",      focus: [0.5, 0.54], tint: "#2f5a78" },
+    "hiroshima":                    { fx: "atomic_pulse",   focus: [0.5, 0.52], tint: "#a84432" },
+    "nagasaki":                     { fx: "atomic_pulse",   focus: [0.5, 0.52], tint: "#9e4836" },
+    "berlin-airlift":               { fx: "air_corridor",   focus: [0.5, 0.50], tint: "#2f5a78" },
+    "end-of-world-war-ii":          { fx: "sea_glint",      focus: [0.5, 0.52], tint: "#3b6478" },
+    "battle-of-stalingrad":         { fx: "firelight",      focus: [0.5, 0.52], tint: "#8c4a38" },
+    "philippine-independence":      { fx: "sovereign_glow", focus: [0.5, 0.52], tint: "#b8872f" },
   };
 
   /* ── L2 Archetype Slots (18) — ready for Phase 2B WebP drop-in ── */
@@ -240,7 +246,9 @@
       asset = null; fx = fam === "wave" ? "sea_glint" : "atomic_pulse";
     } else if (fam === "industry") {
       asset = null; fx = "steam_plume";
-    } else if (fam === "revolution" || fam === "trench" || fam === "cannon" || fam === "musket") {
+    } else if (fam === "revolution") {
+      asset = "l2-revolution"; fx = "firelight";
+    } else if (fam === "trench" || fam === "cannon" || fam === "musket") {
       asset = null; fx = "firelight";
     } else if (fam === "city-modern" || fam === "treaty" || fam === "city") {
       asset = null; fx = "gold_rays";
