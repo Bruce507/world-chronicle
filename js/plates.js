@@ -28,6 +28,15 @@
     "watts-steam-engine":   { fx: "steam_plume", focus: [0.5, 0.50], tint: "#9e6238" },
     "meiji-restoration":    { fx: "steam_plume", focus: [0.5, 0.52], tint: "#4a6274" },
     "roman-empire":         { fx: "gold_rays",  focus: [0.5, 0.50], tint: "#b86b44" },
+    "magellans-circumnavigation":   { fx: "sea_glint",  focus: [0.5, 0.52], tint: "#2e5c6e" },
+    "indus-civilization":           { fx: "water_dawn", focus: [0.5, 0.52], tint: "#b87a4e" },
+    "timurid-empire":               { fx: "gold_rays",  focus: [0.5, 0.50], tint: "#2d6a88" },
+    "gobekli-tepe":                 { fx: "desert_sun", focus: [0.5, 0.52], tint: "#b88a50" },
+    "moai-of-rapa-nui":             { fx: "sea_glint",  focus: [0.5, 0.50], tint: "#486e68" },
+    "wright-brothers-first-flight": { fx: "gold_rays",  focus: [0.5, 0.52], tint: "#5a7c8c" },
+    "great-zimbabwe":               { fx: "desert_sun", focus: [0.5, 0.52], tint: "#8e7046" },
+    "tang-dynasty":                 { fx: "ink_mist",   focus: [0.5, 0.50], tint: "#b84c32" },
+    "french-revolution":            { fx: "firelight",  focus: [0.5, 0.52], tint: "#a84434" },
   };
 
   let assetVer = "";
