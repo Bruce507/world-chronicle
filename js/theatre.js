@@ -278,8 +278,8 @@
       this.mode = data.mode || (sm === "paper" || sm === "printing" ? "craft" : sm === "mughal-tomb" || sm === "monument" ? "monument" : sm === "revolution" ? "revolution" : this.modeFor(ev));
       this.hero = (window.HeroScenes && window.HeroScenes.has(ev.id)) ? ev.id : null;
       this.variant = (window.VariantScenes && window.VariantScenes.has(ev.id)) ? ev.id : null;
-      const hasPlate = !!(window.AtlasPlates && window.AtlasPlates.has(ev.id));
-      if (hasPlate) window.AtlasPlates.preload(ev.id, () => { if (this.map) this.map.wakeFX(); });
+      const hasPlate = !!(window.AtlasPlates && (window.AtlasPlates.hasVisual ? window.AtlasPlates.hasVisual(ev) : window.AtlasPlates.has(ev.id)));
+      if (hasPlate) window.AtlasPlates.preload(ev, () => { if (this.map) this.map.wakeFX(); });
       if (window.AtlasWargame) window.AtlasWargame.onPlayEvent(ev);
       this.countryMode = false;
       this.sides = data.sides || this.defaultSides(ev);
@@ -706,53 +706,95 @@
       // subtle vignette + engraved compass rim — keeps real coastlines crisp.
       if (!wgGlobal) this.drawStage(ctx, map, p);
 
-      const hasPlate = !!(this.ev && window.AtlasPlates && window.AtlasPlates.has(this.ev.id));
-      const forceEngine = this.mode === "atomic" || this.mode === "airlift";
-      if (!forceEngine && (this.hero || this.variant || hasPlate)) {
-        const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
-        if (hasGeo && !wgGlobal) {
-          if (this.mode !== "founding") this.drawSideTints(ctx, map, p);
-          this.drawRoutes(ctx, map, p);
-          this.drawFronts(ctx, map, p);
-          if (!wgCamp) this.drawBattles(ctx, map, p);
-          this.drawUnits(ctx, map, p);
+      const plate = (this.ev && window.AtlasPlates && window.AtlasPlates.resolve) ? window.AtlasPlates.resolve(this.ev) : null;
+      const hasPlateAsset = !!(plate && plate.asset);
+      const st = this.stagePos(map);
+      const still = this.reduceMotion || !!this.still;
+      const geoPrimary = isWar || this.mode === "atomic" || this.mode === "airlift" || this.mode === "founding" || this.mode === "disaster" || wgCamp;
+
+      if (!wgGlobal) {
+        if (hasPlateAsset && geoPrimary) {
+          // Tactical / geo-primary modes: softly blend copperplate UNDERNEATH live geographic overlays
+          if (st) window.AtlasPlates.drawMap(ctx, this.ev, st.x, st.y, st.r * 0.84, p, still, { alpha: 0.50, showRim: true });
+          if (this.mode !== "founding" && this.mode !== "airlift") this.drawSideTints(ctx, map, p);
+          if (!wgCamp && this.mode !== "airlift") {
+            this.drawRoutes(ctx, map, p);
+            this.drawFronts(ctx, map, p);
+            if (this.mode !== "founding" && this.mode !== "atomic") {
+              this.drawBattles(ctx, map, p);
+              this.drawUnits(ctx, map, p);
+            }
+          }
+          if (this.mode === "atomic") this.drawAtomic(ctx, map, p);
+          else if (this.mode === "airlift") this.drawAirlift(ctx, map, p);
+          else if (this.mode === "founding") this.drawSovereignFounding(ctx, map, p);
+          else if (this.mode === "disaster") { this.drawDisaster(ctx, map, p); this.drawDisasterEmblem(ctx, map, p); }
+          if ((this.mode === "war" || this.mode === "march") && !wgCamp) this.drawTacticalEmblem(ctx, map, p);
           this.drawEnd(ctx, map, p);
-        }
-        const st = hasPlate ? this.stagePos(map) : null;
-        const plated = !!(st && !wgGlobal && window.AtlasPlates.drawMap(ctx, this.ev.id, st.x, st.y, st.r * (hasGeo ? 0.78 : 0.90), p, this.reduceMotion || !!this.still));
-        if (!plated && !wgGlobal) {
-          if (this.hero && !wgCamp) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
-          else if (this.hero && wgCamp) { ctx.save(); ctx.globalAlpha *= 0.32; this.drawHeroScene(ctx, map, p, 0.52); ctx.restore(); }
-          else if (this.variant && !wgCamp) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
-        }
-      } else {
-        if (!wgGlobal && this.mode !== "founding" && this.mode !== "airlift") this.drawSideTints(ctx, map, p);
-        if (!wgGlobal && !wgCamp && this.mode !== "airlift") {
-          this.drawRoutes(ctx, map, p);
-          this.drawFronts(ctx, map, p);
-          if (this.mode !== "founding" && this.mode !== "craft" && this.mode !== "city" && this.mode !== "monument" && this.mode !== "revolution" && this.mode !== "atomic") {
+        } else if (hasPlateAsset && !geoPrimary) {
+          // Calm architectural / scenic / cultural showcase: let the copperplate shine unobstructed
+          const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
+          if (hasGeo) {
+            if (this.mode !== "founding") this.drawSideTints(ctx, map, p);
+            this.drawRoutes(ctx, map, p);
+            this.drawFronts(ctx, map, p);
+            this.drawEnd(ctx, map, p);
+          }
+          const plated = !!(st && window.AtlasPlates.drawMap(ctx, this.ev, st.x, st.y, st.r * (hasGeo ? 0.80 : 0.90), p, still, { alpha: 0.95, showRim: true }));
+          if (!plated) {
+            if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
+            else if (this.variant) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
+            else if (this.mode === "craft" || this.mode === "city" || this.mode === "monument" || this.mode === "revolution" || this.mode === "civic") this.drawEraOverlay(ctx, map, p);
+            else if (this.mode === "trade" && !this.countryMode) this.drawPortBadge(ctx, map, p);
+          }
+        } else if (!geoPrimary && (this.hero || this.variant)) {
+          const hasGeo = !!(this.sides.some((s) => s.members && s.members.length) || this.fronts.length || this.routes.length || this.battles.length || this.end);
+          if (hasGeo) {
+            this.drawSideTints(ctx, map, p);
+            this.drawRoutes(ctx, map, p);
+            this.drawFronts(ctx, map, p);
             this.drawBattles(ctx, map, p);
             this.drawUnits(ctx, map, p);
+            this.drawEnd(ctx, map, p);
           }
+          if (this.hero) this.drawHeroScene(ctx, map, p, hasGeo ? 0.8 : 1);
+          else if (this.variant) this.drawVariantScene(ctx, map, p, hasGeo ? 0.8 : 1);
+          if (plate && plate.fx && st && window.AtlasPlates.drawFXOnMap) {
+            window.AtlasPlates.drawFXOnMap(ctx, plate.fx, st.x, st.y, st.r * 0.88, p, still, 0.55);
+          }
+        } else {
+          // Shader-only fallback (modern/hazard slots awaiting fresh WebPs): Phase 1 strategy-game map engine + 2.5D FX
+          if (this.mode !== "founding" && this.mode !== "airlift") this.drawSideTints(ctx, map, p);
+          if (!wgCamp && this.mode !== "airlift") {
+            this.drawRoutes(ctx, map, p);
+            this.drawFronts(ctx, map, p);
+            if (this.mode !== "founding" && this.mode !== "craft" && this.mode !== "city" && this.mode !== "monument" && this.mode !== "revolution" && this.mode !== "atomic") {
+              this.drawBattles(ctx, map, p);
+              this.drawUnits(ctx, map, p);
+            }
+          }
+          if (plate && plate.fx && st && window.AtlasPlates.drawFXOnMap) {
+            window.AtlasPlates.drawFXOnMap(ctx, plate.fx, st.x, st.y, st.r * 0.88, p, still, 0.72);
+          }
+          if (this.mode === "atomic") {
+            this.drawAtomic(ctx, map, p);
+          } else if (this.mode === "airlift") {
+            this.drawAirlift(ctx, map, p);
+          } else if (this.mode === "founding") {
+            this.drawSovereignFounding(ctx, map, p);
+          } else if (this.mode === "craft" || this.mode === "city" || this.mode === "monument" || this.mode === "revolution" || this.mode === "civic") {
+            this.drawEraOverlay(ctx, map, p);
+          } else if (this.mode === "disaster") {
+            this.drawDisaster(ctx, map, p);
+            this.drawDisasterEmblem(ctx, map, p);
+          }
+          if (this.mode === "trade" && !this.countryMode) this.drawPortBadge(ctx, map, p);
+          else if (this.countryMode) this.drawCountryCompass(ctx, map, p);
+          if ((this.mode === "war" || this.mode === "march") && !wgCamp) {
+            this.drawTacticalEmblem(ctx, map, p);
+          }
+          this.drawEnd(ctx, map, p);
         }
-        if (this.mode === "atomic") {
-          this.drawAtomic(ctx, map, p);
-        } else if (this.mode === "airlift") {
-          this.drawAirlift(ctx, map, p);
-        } else if (this.mode === "founding") {
-          this.drawSovereignFounding(ctx, map, p);
-        } else if (this.mode === "craft" || this.mode === "city" || this.mode === "monument" || this.mode === "revolution" || this.mode === "civic") {
-          this.drawEraOverlay(ctx, map, p);
-        } else if (this.mode === "disaster") {
-          this.drawDisaster(ctx, map, p);
-          this.drawDisasterEmblem(ctx, map, p);
-        }
-        if (this.mode === "trade" && !this.countryMode) this.drawPortBadge(ctx, map, p);
-        else if (this.countryMode) this.drawCountryCompass(ctx, map, p);
-        if ((this.mode === "war" || this.mode === "march") && !wgCamp && !wgGlobal) {
-          this.drawTacticalEmblem(ctx, map, p);
-        }
-        if (!wgGlobal) this.drawEnd(ctx, map, p);
       }
       if (isWar) {
         wg.drawTheatre(ctx, map, this.ev, p, this.reduceMotion || !!this.still);

@@ -4062,7 +4062,9 @@
 
   function renderShareCard(spec) {
     const preloadPlate = () => new Promise((resolve) => {
-      if (!spec.plateId || !window.AtlasPlates || !window.AtlasPlates.has(spec.plateId)) return resolve(false);
+      if (!spec.plateId || !window.AtlasPlates) return resolve(false);
+      const hasVis = window.AtlasPlates.hasVisual ? window.AtlasPlates.hasVisual(spec.plateId) : window.AtlasPlates.has(spec.plateId);
+      if (!hasVis) return resolve(false);
       const cur = window.AtlasPlates.status(spec.plateId);
       if (cur === "ready") return resolve(true);
       if (cur === "error") return resolve(false);
@@ -4172,7 +4174,7 @@
       subtitle: ev.t[1],
       summary: d.summary ? textOf(d.summary) : evDesc(ev),
       hosts: (d.sources || []).filter((s) => s.url).map((s) => hostOf(s.url)).filter(Boolean),
-      plateId: (window.AtlasPlates && window.AtlasPlates.has(ev.id)) ? ev.id : null,
+      plateId: (window.AtlasPlates && (window.AtlasPlates.hasVisual ? window.AtlasPlates.hasVisual(ev) : window.AtlasPlates.has(ev.id))) ? ev.id : null,
     };
   }
   function countryCardSpec(f) {
