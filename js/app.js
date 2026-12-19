@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261218b";
+  const ASSET_V = "20261218c";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -628,7 +628,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261218b";
+    const v = "?v=20261218c";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -647,7 +647,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261218b")
+    detailsP = fetch("data/event_details.json?v=20261218c")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -664,7 +664,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261218b")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261218c")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -684,7 +684,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261218b")
+    fetch("data/world.geo.json?v=20261218c")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -1615,14 +1615,15 @@
     const future = ev.y > state.year + 0.5;
     const cat = A.categories[ev.k] || { color: "#8a6a3f" };
     const title = evTitle(ev);
-    // Full chronicles are marked so a "brief entry" is never a surprise.
+    // Full chronicles and copperplate plates are marked so depth is never a surprise.
     const full = !!(A.detailIds && A.detailIds.indexOf(ev.id) >= 0);
+    const plated = !!(window.AtlasPlates && window.AtlasPlates.has(ev.id));
     // Roving tabindex: one tab stop per list, arrow keys move inside it.
     const tabAttr = tabbable ? "" : ' tabindex="-1"';
-    return `<button class="event-row${future ? " is-future" : ""}"${tabAttr} data-ev="${ev.id}">
+    return `<button class="event-row${future ? " is-future" : ""}${plated ? " has-plate" : ""}"${tabAttr} data-ev="${ev.id}">
       <span class="er-year">${fmtYear(ev.y, state.lang, true)}</span>
       <span class="er-main"><span class="er-title">${title}</span>
-      <span class="er-meta"><i class="cat-shape shape-${catShape(ev.k)}" style="background:${cat.color}"></i>${catName(ev.k)} · ${rgName(ev.rg)}${full ? " <span class=\"er-depth\">· " + L("史志", "chronicle", "crónica", "chronique", "سجل") + "</span>" : ""}${future ? " · " + L("未至", "ahead", "próximo", "à venir", "قادم") : ""}</span></span>
+      <span class="er-meta"><i class="cat-shape shape-${catShape(ev.k)}" style="background:${cat.color}"></i>${catName(ev.k)} · ${rgName(ev.rg)}${full ? " <span class=\"er-depth\">· " + L("史志", "chronicle", "crónica", "chronique", "سجل") + "</span>" : ""}${plated ? " <span class=\"er-plate\">· " + L("版画", "plate", "lámina", "gravure", "لوحة") + "</span>" : ""}${future ? " · " + L("未至", "ahead", "próximo", "à venir", "قادم") : ""}</span></span>
     </button>`;
   }
 
@@ -4060,7 +4061,17 @@
   }
 
   function renderShareCard(spec) {
-    return new Promise((resolve, reject) => {
+    const preloadPlate = () => new Promise((resolve) => {
+      if (!spec.plateId || !window.AtlasPlates || !window.AtlasPlates.has(spec.plateId)) return resolve(false);
+      const cur = window.AtlasPlates.status(spec.plateId);
+      if (cur === "ready") return resolve(true);
+      if (cur === "error") return resolve(false);
+      let done = false;
+      const finish = (ok) => { if (!done) { done = true; clearTimeout(timer); resolve(ok); } };
+      const timer = setTimeout(() => finish(false), 1200);
+      window.AtlasPlates.preload(spec.plateId, () => finish(window.AtlasPlates.status(spec.plateId) === "ready"));
+    });
+    return preloadPlate().then((plateReady) => new Promise((resolve, reject) => {
       const W = 1200, H = 630;
       const cv = document.createElement("canvas");
       cv.width = W; cv.height = H;
@@ -4088,44 +4099,56 @@
       ctx.fillText("寰宇时序", 150, 94);
       ctx.fillStyle = "rgba(85,75,64,0.75)"; ctx.font = "13px Georgia,serif";
       ctx.fillText("CHRONICLES OF THE WORLD", 150, 116);
+      const colMax = plateReady ? 640 : W - 150;
       // year + category
       const yearFont = spec.yearLabel && spec.yearLabel.length > 12
         ? "600 62px 'Iowan Old Style','Palatino',Georgia,serif"
         : "600 92px 'Iowan Old Style','Palatino',Georgia,serif";
       ctx.fillStyle = "#a83e28"; ctx.font = yearFont;
-      ctx.fillText(spec.yearLabel, 64, 238);
+      ctx.fillText(spec.yearLabel, 64, 238, colMax);
       ctx.fillStyle = "#7d5a20"; ctx.font = "500 18px 'PingFang SC','Noto Sans SC',sans-serif";
-      ctx.fillText(spec.kicker, 68, 278);
+      ctx.fillText(spec.kicker, 68, 278, colMax);
       // title
-      ctx.fillStyle = "#241f1a"; ctx.font = "600 48px 'Songti SC','Noto Serif SC',serif";
-      ctx.fillText(spec.title.length > 22 ? spec.title.slice(0, 22) + "…" : spec.title, 64, 352);
+      const maxTitleChars = plateReady ? 16 : 22;
+      ctx.fillStyle = "#241f1a"; ctx.font = (plateReady && spec.title.length > 12 ? "600 42px" : "600 48px") + " 'Songti SC','Noto Serif SC',serif";
+      ctx.fillText(spec.title.length > maxTitleChars ? spec.title.slice(0, maxTitleChars) + "…" : spec.title, 64, 352, colMax);
       ctx.fillStyle = "#554b40"; ctx.font = "italic 22px Georgia,serif";
       const subtitle = spec.subtitle || "";
-      ctx.fillText(subtitle.length > 60 ? subtitle.slice(0, 60) + "…" : subtitle, 66, 388);
+      const maxSubChars = plateReady ? 38 : 60;
+      ctx.fillText(subtitle.length > maxSubChars ? subtitle.slice(0, maxSubChars) + "…" : subtitle, 66, 388, colMax);
       // summary
       const summary = spec.summary || "";
       ctx.fillStyle = "#554b40"; ctx.font = "19px 'PingFang SC','Noto Sans SC',sans-serif";
-      const lines = wrapCanvasText(ctx, summary, W - 150, 4);
+      const lines = wrapCanvasText(ctx, summary, plateReady ? 640 : W - 150, 4);
       lines.forEach((line, i) => ctx.fillText(line, 64, 440 + i * 30));
-      // compass rose, filling the right-hand negative space
-      ctx.save();
-      ctx.translate(1030, 300);
-      ctx.strokeStyle = "rgba(125,90,32,0.35)"; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([2, 5]);
-      ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(125,90,32,0.55)";
-      ctx.font = "600 13px Georgia,serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("N", 0, -78); ctx.fillText("S", 0, 78); ctx.fillText("E", 78, 0); ctx.fillText("W", -78, 0);
-      for (let i = 0; i < 4; i++) {
-        const a = i * Math.PI / 2;
-        ctx.save(); ctx.rotate(a);
-        ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(7, 0); ctx.lineTo(0, 12); ctx.lineTo(-7, 0); ctx.closePath();
-        ctx.fillStyle = i === 0 ? "rgba(168,62,40,0.55)" : "rgba(125,90,32,0.32)"; ctx.fill();
+      if (plateReady) {
+        // copperplate medallion on the right side
+        window.AtlasPlates.drawMap(ctx, spec.plateId, 946, 304, 208, 0, true);
+        ctx.save();
+        ctx.strokeStyle = "rgba(168,62,40,0.28)"; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.arc(946, 304, 208 * 0.985, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      } else {
+        // compass rose, filling the right-hand negative space
+        ctx.save();
+        ctx.translate(1030, 300);
+        ctx.strokeStyle = "rgba(125,90,32,0.35)"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(125,90,32,0.55)";
+        ctx.font = "600 13px Georgia,serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("N", 0, -78); ctx.fillText("S", 0, 78); ctx.fillText("E", 78, 0); ctx.fillText("W", -78, 0);
+        for (let i = 0; i < 4; i++) {
+          const a = i * Math.PI / 2;
+          ctx.save(); ctx.rotate(a);
+          ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(7, 0); ctx.lineTo(0, 12); ctx.lineTo(-7, 0); ctx.closePath();
+          ctx.fillStyle = i === 0 ? "rgba(168,62,40,0.55)" : "rgba(125,90,32,0.32)"; ctx.fill();
+          ctx.restore();
+        }
         ctx.restore();
       }
-      ctx.restore();
       // footer
       ctx.strokeStyle = "rgba(168,62,40,0.45)"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(64, 560); ctx.lineTo(W - 64, 560); ctx.stroke();
@@ -4136,7 +4159,7 @@
       ctx.textAlign = "right";
       ctx.fillText(host, W - 64, 588);
       cv.toBlob((blob) => { blob ? resolve(blob) : reject(new Error("card blob failed")); }, "image/png");
-    });
+    }));
   }
 
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (err) { return ""; } };
@@ -4149,6 +4172,7 @@
       subtitle: ev.t[1],
       summary: d.summary ? textOf(d.summary) : evDesc(ev),
       hosts: (d.sources || []).filter((s) => s.url).map((s) => hostOf(s.url)).filter(Boolean),
+      plateId: (window.AtlasPlates && window.AtlasPlates.has(ev.id)) ? ev.id : null,
     };
   }
   function countryCardSpec(f) {
