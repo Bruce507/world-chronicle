@@ -1058,10 +1058,10 @@
     },
     "hiroshima": {
       "mode": "atomic",
-      "zoom": 4.3,
+      "zoom": 3.9,
       "center": [
-        34.39,
-        132.45
+        34.6,
+        134.8
       ],
       "sides": [
         {
@@ -1090,6 +1090,10 @@
       "atomic": {
         "lat": 34.39,
         "lon": 132.45,
+        "origin": [
+          30.5,
+          141.6
+        ],
         "city": [
           "广岛",
           "Hiroshima"
@@ -2741,10 +2745,10 @@
     },
     "nagasaki": {
       "mode": "atomic",
-      "zoom": 4.3,
+      "zoom": 3.8,
       "center": [
-        32.75,
-        129.88
+        33.4,
+        133.5
       ],
       "sides": [
         {
@@ -2773,6 +2777,10 @@
       "atomic": {
         "lat": 32.75,
         "lon": 129.88,
+        "origin": [
+          28.8,
+          138.8
+        ],
         "city": [
           "长崎",
           "Nagasaki"
@@ -2786,6 +2794,87 @@
         "label": [
           "日本投降",
           "Japan surrenders"
+        ]
+      }
+    },
+    "berlin-airlift": {
+      "mode": "airlift",
+      "zoom": 4.1,
+      "center": [
+        52.0,
+        10.8
+      ],
+      "sides": [
+        {
+          "key": "allies",
+          "name": [
+            "美英法盟军",
+            "Western Allies"
+          ],
+          "color": "#2f5a78",
+          "members": [
+            "US",
+            "GB",
+            "FR"
+          ]
+        },
+        {
+          "key": "ussr",
+          "name": [
+            "苏联",
+            "Soviet Union"
+          ],
+          "color": "#a83e2c",
+          "members": [
+            "RU"
+          ]
+        }
+      ],
+      "airlift": {
+        "hub": [
+          52.47,
+          13.4
+        ],
+        "hubLabel": [
+          "西柏林 · 滕珀尔霍夫",
+          "West Berlin · Tempelhof"
+        ],
+        "blockadeRing": true,
+        "date": "1948–1949",
+        "corridors": [
+          {
+            "label": [
+              "北走廊 · 汉堡",
+              "North · Hamburg"
+            ],
+            "pts": [
+              [53.85, 9.75],
+              [53.45, 11.48],
+              [52.62, 13.26]
+            ]
+          },
+          {
+            "label": [
+              "中走廊 · 汉诺威",
+              "Center · Hanover"
+            ],
+            "pts": [
+              [52.38, 8.95],
+              [52.48, 11.15],
+              [52.47, 13.4]
+            ]
+          },
+          {
+            "label": [
+              "南走廊 · 法兰克福",
+              "South · Frankfurt"
+            ],
+            "pts": [
+              [49.85, 8.2],
+              [51.02, 10.75],
+              [52.36, 13.48]
+            ]
+          }
         ]
       }
     }

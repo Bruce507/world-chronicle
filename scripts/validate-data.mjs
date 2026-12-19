@@ -91,7 +91,7 @@ const keys = Object.keys(theatre.theatres || {});
 for (const k of keys) {
   const th = theatre.theatres[k];
   if (!ids.has(k)) add(`theatre key "${k}" does not match any event slug`);
-  if (!["war", "trade", "atomic", "disaster", "civic", "march", "pilgrim"].includes(th.mode)) add(`theatre ${k}: bad mode ${th.mode}`);
+  if (!["war", "trade", "atomic", "disaster", "civic", "march", "pilgrim", "airlift", "founding", "city", "craft", "monument", "revolution"].includes(th.mode)) add(`theatre ${k}: bad mode ${th.mode}`);
   for (const s of th.sides || []) {
     for (const m of s.members || []) if (!iso.has(m) && !["SU"].includes(m)) warn(`theatre ${k}: unknown member ${m}`);
   }
