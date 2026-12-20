@@ -218,41 +218,46 @@
     } else if (fam === "steppe-founding" || fam === "camel" || fam === "pilgrim") {
       asset = fam === "steppe-founding" ? "timurid-empire" : "the-silk-road";
       fx = "desert_sun";
-    } else if (fam === "printing" || (fam === "treaty" && y >= 1440 && y < 1880)) {
+    } else if (fam === "printing") {
       asset = "gutenbergs-press"; fx = "gold_rays";
     } else if (fam === "paper" || fam === "script" || fam === "treaty") {
-      asset = null; fx = "gold_rays";
+      asset = "l2-treaty-chronicle"; fx = "gold_rays";
     } else if (fam === "industry" && y < 1945) {
       asset = "watts-steam-engine"; fx = "steam_plume";
     } else if (fam === "caravel" || fam === "galleon" || fam === "junk" || fam === "greek-naval" || (fam === "ship" && y < 1900) || (fam === "naval" && y < 1914)) {
       asset = (rg === "ea" || rg === "sea" || fam === "junk") ? "zheng-hes-voyages" : rg === "oc" ? "maori-reach-aotearoa" : "magellans-circumnavigation";
       fx = "sea_glint";
-    } else if ((fam === "naval" || fam === "ship") && y >= 1914 && y <= 1965) {
-      asset = "d-day"; fx = "sea_glint";
-    } else if ((fam === "phalanx" || fam === "chariot" || fam === "cavalry" || fam === "siege" || fam === "march") && y < 1500) {
-      asset = rg === "ea" ? "qin-unifies-china" : (rg === "ca" || fam === "cavalry") ? "the-silk-road" : rg === "me" ? "baghdad-founded" : rg === "la" ? "tenochtitlan-founded" : "roman-empire";
+    } else if (fam === "naval" || fam === "ship") {
+      asset = "l2-maritime-voyage"; fx = "sea_glint";
+    } else if (fam === "phalanx" || fam === "chariot" || fam === "cavalry" || fam === "siege" || fam === "march") {
+      if (y < 1500) {
+        asset = rg === "ea" ? "qin-unifies-china" : rg === "ca" ? "the-silk-road" : rg === "me" ? "baghdad-founded" : rg === "la" ? "tenochtitlan-founded" : (y < 500 ? "roman-empire" : "l2-ancient-warfare");
+      } else {
+        asset = fam === "siege" ? "l2-gunpowder-trench" : "l2-ancient-warfare";
+      }
       fx = "firelight";
     } else if (fam === "atomic") {
-      asset = null; fx = "atomic_pulse";
+      asset = "l2-cataclysm"; fx = "atomic_pulse";
     } else if (fam === "air") {
-      asset = null; fx = "air_corridor";
+      asset = "l2-modern-airpower"; fx = "air_corridor";
     } else if (fam === "modern-founding") {
-      asset = null; fx = "sovereign_glow";
+      asset = "l2-modern-sovereignty"; fx = "sovereign_glow";
     } else if (fam === "digital") {
-      asset = null; fx = "digital_grid";
+      asset = "l2-space-digital"; fx = "digital_grid";
     } else if (fam === "rocket") {
-      asset = null; fx = "starfield";
+      asset = "l2-space-digital"; fx = "starfield";
     } else if (fam === "disaster" || fam === "plague" || fam === "wave") {
-      asset = null; fx = fam === "wave" ? "sea_glint" : "atomic_pulse";
+      asset = "l2-cataclysm"; fx = fam === "wave" ? "sea_glint" : "atomic_pulse";
     } else if (fam === "industry") {
-      asset = null; fx = "steam_plume";
+      asset = "l2-caravan-industry"; fx = "steam_plume";
     } else if (fam === "revolution") {
       asset = "l2-revolution"; fx = "firelight";
     } else if (fam === "trench" || fam === "cannon" || fam === "musket") {
-      asset = null; fx = "firelight";
-    } else if (fam === "city-modern" || fam === "treaty" || fam === "city") {
-      asset = null; fx = "gold_rays";
+      asset = "l2-gunpowder-trench"; fx = "firelight";
+    } else if (fam === "city-modern" || fam === "city") {
+      asset = "l2-modern-metropolis"; fx = "gold_rays";
     }
+    if (!asset) asset = y >= 1850 ? "l2-modern-metropolis" : "hagia-sophia";
 
     const baseCfg = asset && PLATES[asset];
     return {
