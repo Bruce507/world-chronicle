@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261220b";
+  const ASSET_V = "20261221a";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -603,7 +603,8 @@
       window.AtlasWargame.setVersion(ASSET_V);
       window.AtlasWargame.init({ map, state, A, byId, openEvent, triggerEvent, evTitle, L, fmtYear });
     }
-    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
+    initDynastyUI();
+    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, lifecycle: window.PolityLifecycle, toggleDynastyDrawer, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
       shareCardBlob: (ev) => renderShareCard(eventCardSpec(ev || state.selected)),
       cardBlob: (kind, arg) => renderShareCard(kind === "country" ? countryCardSpec(arg || state.country) : kind === "route" ? routeCardSpec(arg || routeById(state.route)) : eventCardSpec(arg || state.selected)) };
     renderPanel(true);
@@ -628,7 +629,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261220b";
+    const v = "?v=20261221a";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -641,13 +642,17 @@
         drawTicks();
       })
       .catch((err) => console.warn("Auxiliary data unavailable:", err.message));
+    if (window.PolityLifecycle) {
+      window.PolityLifecycle.setLang(state.lang);
+      window.PolityLifecycle.load("data/polity_lifecycle.json" + v);
+    }
   }
 
   function ensureDetails() {
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261220b")
+    detailsP = fetch("data/event_details.json?v=20261221a")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -664,7 +669,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261220b")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261221a")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -684,7 +689,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261220b")
+    fetch("data/world.geo.json?v=20261221a")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -799,6 +804,8 @@
     if (window.HistoricalBorders) window.HistoricalBorders.setLang(lang);
     if (window.MapTheatre) window.MapTheatre.setLang(lang);
     if (window.StateChanges) window.StateChanges.setLang(lang);
+    if (window.PolityLifecycle) window.PolityLifecycle.setLang(lang);
+    renderDynastyDrawer();
     if (window.AtlasAudio) window.AtlasAudio.setLang(lang);
     if (window.AtlasNarrative) window.AtlasNarrative.syncUI();
     if (window.AtlasWargame) window.AtlasWargame.syncUI();
@@ -2022,6 +2029,7 @@
     state.pos = pos == null ? timeline.toPos(y) : clamp(pos, 0, 1);
     if (map) map.setYear(y);
     updateChrome();
+    renderDynastyDrawer();
     if (changed) {
       lastAutoGroup = "";
       if (state.country) renderPanel(true);
@@ -4363,6 +4371,149 @@
         // jumps to its year); keep the address bar in step.
         syncURL(false);
       }, 0);
+    }
+  }
+
+  /* ── v5 M1-A Dynasty Swimlanes UI ──────────────── */
+  let dynOpen = false, dynChainId = null;
+  function dynName(obj) { return obj && (state.lang === "zh" ? obj.zh : (obj.en || obj.zh)) || ""; }
+  function toggleDynastyDrawer(force) {
+    const dr = document.getElementById("dynasty-drawer");
+    const btn = document.getElementById("tl-dynasty-btn");
+    if (!dr) return false;
+    dynOpen = typeof force === "boolean" ? force : !dynOpen;
+    dr.hidden = !dynOpen;
+    if (btn) btn.setAttribute("aria-expanded", String(dynOpen));
+    if (dynOpen) renderDynastyDrawer();
+    if (map) {
+      map.resize();
+      if (dynOpen && window.PolityLifecycle && window.PolityLifecycle.selectedId) {
+        const sp = window.PolityLifecycle.get(window.PolityLifecycle.selectedId);
+        if (sp && sp.capital) map.flyTo(sp.capital[0], sp.capital[1], Math.max(1.8, map.view.zoom || 1.8), 350);
+      } else {
+        map.drawBase();
+      }
+    }
+    return dynOpen;
+  }
+  function initDynastyUI() {
+    const btn = document.getElementById("tl-dynasty-btn");
+    const cls = document.getElementById("dyn-close");
+    if (btn) btn.addEventListener("click", () => toggleDynastyDrawer());
+    if (cls) cls.addEventListener("click", () => toggleDynastyDrawer(false));
+    window.addEventListener("lifecycleload", () => { if (dynOpen) renderDynastyDrawer(); });
+    window.addEventListener("lifecycleselect", () => { if (dynOpen) renderDynastyDrawer(); });
+  }
+  function focusPolity(pol) {
+    if (!pol || !window.PolityLifecycle) return;
+    window.PolityLifecycle.select(pol.id);
+    if (map && pol.capital) map.flyTo(pol.capital[0], pol.capital[1], Math.max(1.85, map.view.zoom || 1.85), 550);
+  }
+  function dynRangeShort(from, to) {
+    const f = (y) => (y < 0 ? (state.lang === "zh" ? "前" + (-y) : -y + " BCE") : String(y));
+    return f(from) + "–" + f(to);
+  }
+  function renderDynastyDrawer() {
+    if (!dynOpen) return;
+    const PL = window.PolityLifecycle;
+    const nowEl = document.getElementById("dyn-now");
+    const chEl = document.getElementById("dyn-chains");
+    const lnEl = document.getElementById("dyn-lanes");
+    const cardEl = document.getElementById("dyn-card");
+    const bodyEl = cardEl && cardEl.parentElement;
+    if (!PL || !PL.ready || !lnEl) return;
+
+    const chains = PL.chains();
+    const activeChain = dynChainId ? chains.find((c) => c.id === dynChainId) : null;
+    const chainSet = activeChain ? new Set(activeChain.polities) : null;
+
+    if (chEl) {
+      chEl.innerHTML = chains.map((c) =>
+        `<button type="button" class="dyn-chain-btn${dynChainId === c.id ? " active" : ""}" data-chain="${c.id}">${dynName(c.name)}</button>`
+      ).join("") + (dynChainId ? `<button type="button" class="dyn-chain-btn" data-chain="">${L("全览", "All")}</button>` : "");
+      chEl.querySelectorAll("[data-chain]").forEach((b) => {
+        b.onclick = () => {
+          const cid = b.getAttribute("data-chain");
+          if (!cid) { dynChainId = null; timeline.reset(); buildTimeline(); renderDynastyDrawer(); return; }
+          const ch = chains.find((x) => x.id === cid);
+          if (!ch) return;
+          dynChainId = cid;
+          stopPlay();
+          timeline.setWindow(ch.window[0], ch.window[1]);
+          buildTimeline();
+          applyYear(ch.jumpYear, null, { force: true, silentEvent: true, noAuto: true });
+          const lead = PL.get(ch.polities[0]);
+          if (lead && cid === "collapse-1918") PL.select("ottoman");
+          renderDynastyDrawer();
+          if (map) map.flyTo(cid === "collapse-1918" ? 48 : (cid === "china-chain" ? 35 : 41), cid === "collapse-1918" ? 26 : (cid === "china-chain" ? 105 : 28), cid === "collapse-1918" ? 1.8 : 1.55, 550);
+        };
+      });
+    }
+
+    if (nowEl) {
+      const act = PL.activeAt(state.year);
+      nowEl.innerHTML = `<span class="dyn-row-lbl">${fmtYear(state.year, state.lang, true)} ${L("并存", "active")}:</span>` +
+        act.slice(0, 12).map((a) =>
+          `<button type="button" class="dyn-chip${PL.selectedId === a.polity.id ? " active" : ""}" data-pol="${a.polity.id}" style="border-left:3px solid ${a.polity.color}">${dynName(a.polity.name)}<i>${PL.phaseLabel(a.phase)}</i></button>`
+        ).join("");
+      nowEl.querySelectorAll("[data-pol]").forEach((b) => {
+        b.onclick = () => focusPolity(PL.get(b.getAttribute("data-pol")));
+      });
+    }
+
+    const from = timeline.from, to = timeline.to;
+    const nowPct = clamp(timeline.toPos(state.year) * 100, 0, 100);
+    const allPols = PL.all();
+    lnEl.innerHTML = PL.lanes().map((ln) => {
+      const bars = allPols.filter((p) => p.lane === ln.id && p.to >= from && p.from <= to).map((p) => {
+        const a = timeline.toPos(Math.max(p.from, from)) * 100;
+        const b = timeline.toPos(Math.min(p.to, to)) * 100;
+        const w = Math.max(0.8, b - a);
+        const peakHtml = p.peak ? (() => {
+          const pa = timeline.toPos(Math.max(p.peak[0], from)) * 100;
+          const pb = timeline.toPos(Math.min(p.peak[1], to)) * 100;
+          if (pb <= pa) return "";
+          const lp = clamp(((pa - a) / w) * 100, 0, 100);
+          const wp = clamp(((pb - pa) / w) * 100, 2, 100 - lp);
+          return `<i class="dyn-peak" style="left:${lp.toFixed(1)}%;width:${wp.toFixed(1)}%"></i>`;
+        })() : "";
+        const cls = "dyn-bar" + (PL.selectedId === p.id ? " active" : "") + (chainSet && !chainSet.has(p.id) ? " dim" : "") + (p.split ? " is-split" : "");
+        return `<button type="button" class="${cls}" data-pol="${p.id}" style="left:${a.toFixed(2)}%;width:${w.toFixed(2)}%;background:${p.color}" title="${dynName(p.name)} (${dynRangeShort(p.from, p.to)})">${peakHtml}${w > 3.5 ? dynName(p.name) : ""}</button>`;
+      }).join("");
+      return `<div class="dyn-lane"><span class="dyn-lane-name">${dynName(ln.name)}</span><div class="dyn-track">${bars}<i class="dyn-now-line" style="left:${nowPct.toFixed(2)}%"></i></div></div>`;
+    }).join("");
+    lnEl.querySelectorAll("[data-pol]").forEach((b) => {
+      b.onclick = () => focusPolity(PL.get(b.getAttribute("data-pol")));
+    });
+
+    if (cardEl && bodyEl) {
+      const sel = PL.selectedId ? PL.get(PL.selectedId) : null;
+      if (!sel) { cardEl.hidden = true; bodyEl.classList.add("no-card"); return; }
+      cardEl.hidden = false; bodyEl.classList.remove("no-card");
+      const stHtml = (sel.stages || []).map((st) =>
+        `<button type="button" class="dyn-stage-btn" data-yr="${st.year}" title="${dynName(st.note)}">${PL.phaseLabel(st.phase)} ${fmtYear(st.year, state.lang, true)}</button>`
+      ).join("");
+      const preHtml = (sel.predecessors || []).map((id) => PL.get(id)).filter(Boolean).map((p) =>
+        `<button type="button" class="dyn-rel-btn" data-pol="${p.id}">← ${dynName(p.name)}</button>`
+      ).join("");
+      const sucHtml = (sel.successors || []).map((id) => PL.get(id)).filter(Boolean).map((p) =>
+        `<button type="button" class="dyn-rel-btn" data-pol="${p.id}">${dynName(p.name)} →</button>`
+      ).join("");
+      cardEl.innerHTML = `<div class="dyn-card-top"><b>${dynName(sel.name)}</b><span>${dynRangeShort(sel.from, sel.to)}</span></div>` +
+        `<div class="dyn-card-meta">${PL.endLabel(sel.endCause)} · ${dynName(sel.endNote)}</div>` +
+        `<div class="dyn-row">${stHtml}</div>` +
+        ((preHtml || sucHtml) ? `<div class="dyn-row"><span class="dyn-row-lbl">${L("承袭", "Lineage")}</span>${preHtml}${sucHtml}</div>` : "");
+      cardEl.querySelectorAll("[data-yr]").forEach((b) => {
+        b.onclick = () => {
+          const yr = parseInt(b.getAttribute("data-yr"), 10);
+          stopPlay();
+          applyYear(yr, null, { force: true, silentEvent: true, noAuto: true });
+          if (map && sel.capital) map.flyTo(sel.capital[0], sel.capital[1], Math.max(1.85, map.view.zoom || 1.85), 550);
+        };
+      });
+      cardEl.querySelectorAll("[data-pol]").forEach((b) => {
+        b.onclick = () => focusPolity(PL.get(b.getAttribute("data-pol")));
+      });
     }
   }
 

@@ -197,6 +197,7 @@
     _drawPolys(ctx, map, fc, fade) {
       if (!fc || !fc.features) return;
       const zoom = map.view.zoom;
+      const schematic = fc.year < 1648;
       const fillAlpha = (zoom < 1.5 ? 0.25 : 0.33) * fade;
       for (const f of fc.features) {
         const p = f.properties || {};
@@ -205,14 +206,26 @@
         ctx.fillStyle = hexA(col, fillAlpha);
         ctx.fill("evenodd");
       }
+      if (schematic) {
+        for (const f of fc.features) {
+          const p = f.properties || {};
+          const col = p.color || "#9a7a55";
+          this._trace(ctx, map, f.geometry);
+          ctx.strokeStyle = hexA(col, 0.14 * fade);
+          ctx.lineWidth = zoom > 2 ? 4.2 : 3.0;
+          ctx.stroke();
+        }
+        ctx.setLineDash([4, 3]);
+      }
       for (const f of fc.features) {
         const p = f.properties || {};
         const col = p.color || "#9a7a55";
         this._trace(ctx, map, f.geometry);
-        ctx.strokeStyle = hexA(col, 0.48 * fade);
-        ctx.lineWidth = zoom > 2 ? 0.8 : 0.55;
+        ctx.strokeStyle = hexA(col, (schematic ? 0.42 : 0.48) * fade);
+        ctx.lineWidth = zoom > 2 ? (schematic ? 0.85 : 0.8) : (schematic ? 0.6 : 0.55);
         ctx.stroke();
       }
+      if (schematic) ctx.setLineDash([]);
     },
 
     draw(ctx, map) {

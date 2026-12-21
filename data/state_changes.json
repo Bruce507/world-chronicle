@@ -3420,6 +3420,32 @@
   ],
   "dissolutions": [
     {
+      "year": -207,
+      "name": {
+        "zh": "秦朝",
+        "en": "Qin Dynasty"
+      },
+      "lat": 34.33,
+      "lon": 108.7,
+      "note": {
+        "zh": "子婴降汉，秦亡",
+        "en": "Fall of the Qin dynasty"
+      }
+    },
+    {
+      "year": 220,
+      "name": {
+        "zh": "汉朝",
+        "en": "Han Dynasty"
+      },
+      "lat": 34.62,
+      "lon": 112.45,
+      "note": {
+        "zh": "汉献帝禅让，汉朝终结",
+        "en": "End of the Eastern Han dynasty"
+      }
+    },
+    {
       "year": 476,
       "name": {
         "zh": "西罗马帝国",
@@ -3430,6 +3456,45 @@
       "note": {
         "zh": "末代西罗马皇帝被废",
         "en": "Deposition of the last western emperor"
+      }
+    },
+    {
+      "year": 907,
+      "name": {
+        "zh": "唐朝",
+        "en": "Tang Dynasty"
+      },
+      "lat": 34.62,
+      "lon": 112.45,
+      "note": {
+        "zh": "朱温代唐，五代十国开始",
+        "en": "Fall of the Tang dynasty"
+      }
+    },
+    {
+      "year": 1127,
+      "name": {
+        "zh": "北宋",
+        "en": "Northern Song"
+      },
+      "lat": 34.79,
+      "lon": 114.3,
+      "note": {
+        "zh": "靖康之变，宋室南渡",
+        "en": "Jingkang Incident; Song moves south"
+      }
+    },
+    {
+      "year": 1279,
+      "name": {
+        "zh": "南宋",
+        "en": "Southern Song"
+      },
+      "lat": 22.17,
+      "lon": 113.06,
+      "note": {
+        "zh": "崖山海战，宋亡于元",
+        "en": "Battle of Yamen; end of Song"
       }
     },
     {
@@ -3472,6 +3537,19 @@
       }
     },
     {
+      "year": 1644,
+      "name": {
+        "zh": "明朝",
+        "en": "Ming Dynasty"
+      },
+      "lat": 39.91,
+      "lon": 116.4,
+      "note": {
+        "zh": "甲申之变，明朝覆灭",
+        "en": "Fall of Beijing; end of Ming"
+      }
+    },
+    {
       "year": 1857,
       "name": {
         "zh": "莫卧儿帝国",
@@ -3482,6 +3560,19 @@
       "note": {
         "zh": "莫卧儿王朝终结",
         "en": "End of the Mughal dynasty"
+      }
+    },
+    {
+      "year": 1912,
+      "name": {
+        "zh": "清朝",
+        "en": "Qing Dynasty"
+      },
+      "lat": 39.91,
+      "lon": 116.4,
+      "note": {
+        "zh": "宣统退位，帝制终结",
+        "en": "Abdication of Puyi; end of imperial rule"
       }
     },
     {
@@ -3508,6 +3599,19 @@
       "note": {
         "zh": "一战后的解体",
         "en": "Dissolution after the First World War"
+      }
+    },
+    {
+      "year": 1918,
+      "name": {
+        "zh": "德意志帝国",
+        "en": "German Empire"
+      },
+      "lat": 52.52,
+      "lon": 13.4,
+      "note": {
+        "zh": "一战战败与十一月革命，威廉二世退位",
+        "en": "November Revolution; Kaiser abdicates"
       }
     },
     {

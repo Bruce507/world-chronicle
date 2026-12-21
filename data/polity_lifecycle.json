@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "note": "Curated macro polity lifecycles; ancient extents are schematic influence cores pending Cliopatria M1-B polygon integration.",
+  "lanes": [
+    { "id": "ea", "name": { "zh": "东亚", "en": "East Asia" }, "color": "#a8543a" },
+    { "id": "eu", "name": { "zh": "欧洲与地中海", "en": "Europe & Med." }, "color": "#5b7191" },
+    { "id": "me", "name": { "zh": "西亚与草原", "en": "West & Central Asia" }, "color": "#b08a3a" },
+    { "id": "sa", "name": { "zh": "南亚", "en": "South Asia" }, "color": "#9a6a45" },
+    { "id": "af", "name": { "zh": "非洲", "en": "Africa" }, "color": "#b07a3a" },
+    { "id": "am", "name": { "zh": "美洲", "en": "Americas" }, "color": "#5f7a5a" }
+  ],
+  "chains": [
+    {
+      "id": "china-chain",
+      "name": { "zh": "秦汉→隋唐→宋元明清", "en": "Qin–Han → Sui–Tang → Song–Qing" },
+      "window": [-250, 1950],
+      "jumpYear": 751,
+      "polities": ["qin", "han", "wei-jin", "sui", "tang", "five-dynasties", "song", "liao", "jin-jurchen", "yuan", "ming", "qing", "roc", "prc"]
+    },
+    {
+      "id": "rome-ottoman-chain",
+      "name": { "zh": "罗马→拜占庭→奥斯曼", "en": "Rome → Byzantium → Ottoman" },
+      "window": [-520, 1950],
+      "jumpYear": 1453,
+      "polities": ["roman-republic", "roman-empire", "western-rome", "byzantium", "ottoman", "turkey"]
+    },
+    {
+      "id": "collapse-1918",
+      "name": { "zh": "1918 四帝国崩溃", "en": "1918 Fall of Four Empires" },
+      "window": [1860, 1945],
+      "jumpYear": 1918,
+      "polities": ["russian-empire", "german-empire", "austria-hungary", "ottoman", "ussr", "turkey"]
+    }
+  ],
+  "polities": [
+    {
+      "id": "shang",
+      "name": { "zh": "商", "en": "Shang Dynasty" },
+      "lane": "ea", "color": "#9a5b3e", "from": -1600, "to": -1046, "peak": [-1250, -1100], "split": null,
+      "capital": [36.12, 114.32, "殷", "Yin"],
+      "core": [35.2, 114.5, 6.0, 3.8],
+      "predecessors": [], "successors": ["zhou"],
+      "endCause": "conquest",
+      "endNote": { "zh": "牧野之战商亡周兴", "en": "Battle of Muye; replaced by Zhou" },
+      "stages": [
+        { "year": -1600, "phase": "founding", "scale": 0.65, "note": { "zh": "汤灭夏立商", "en": "Shang founded" } },
+        { "year": -1250, "phase": "peak", "scale": 1.0, "note": { "zh": "盘庚迁殷 · 甲骨青铜鼎盛", "en": "Capital at Yin; bronze peak" } },
+        { "year": -1046, "phase": "fall", "scale": 0.72, "note": { "zh": "牧野战败覆灭", "en": "Fell at Muye" } }
+      ]
+    },
+    {
+      "id": "zhou",
+      "name": { "zh": "周", "en": "Zhou Dynasty" },
+      "lane": "ea", "color": "#b06a3f", "from": -1046, "to": -256, "peak": [-1000, -771], "split": -770,
+      "capital": [34.25, 108.78, "镐京/洛邑", "Haojing / Luoyi"],
+      "core": [34.5, 112.0, 8.0, 4.5],
+      "predecessors": ["shang"], "successors": ["qin"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "春秋战国礼崩乐坏，秦灭周室", "en": "Fragmented into warring states; ended by Qin" },
+      "stages": [
+        { "year": -1046, "phase": "founding", "scale": 0.75, "note": { "zh": "周室封建天下", "en": "Zhou enfeoffment" } },
+        { "year": -950, "phase": "peak", "scale": 1.0, "note": { "zh": "西周宗法盛世", "en": "Western Zhou peak" } },
+        { "year": -770, "phase": "fragmentation", "scale": 0.85, "note": { "zh": "平王东迁，春秋开始", "en": "Eastern Zhou begins" } },
+        { "year": -256, "phase": "fall", "scale": 0.35, "note": { "zh": "秦灭西周君", "en": "Absorbed by Qin" } }
+      ]
+    },
+    {
+      "id": "qin",
+      "name": { "zh": "秦", "en": "Qin Dynasty" },
+      "lane": "ea", "color": "#6d3f32", "from": -221, "to": -207, "peak": [-221, -210], "split": -209,
+      "capital": [34.33, 108.7, "咸阳", "Xianyang"],
+      "core": [33.5, 110.5, 10.5, 8.2],
+      "predecessors": ["zhou"], "successors": ["han"],
+      "endCause": "uprising",
+      "endNote": { "zh": "秦末农民起义，子婴降汉", "en": "Rebellions toppled Qin" },
+      "stages": [
+        { "year": -221, "phase": "founding", "scale": 0.9, "note": { "zh": "灭六国，书同文车同轨", "en": "Unified China; imperial system" } },
+        { "year": -214, "phase": "peak", "scale": 1.05, "note": { "zh": "北击匈奴，南定百越", "en": "Maximum northern & southern reach" } },
+        { "year": -207, "phase": "fall", "scale": 0.45, "note": { "zh": "刘邦入咸阳，秦亡", "en": "Xianyang fell" } }
+      ]
+    },
+    {
+      "id": "han",
+      "name": { "zh": "汉", "en": "Han Dynasty" },
+      "lane": "ea", "color": "#b04a32", "from": -202, "to": 220, "peak": [-120, 100], "split": 184,
+      "capital": [34.27, 108.95, "长安/洛阳", "Chang'an / Luoyang"],
+      "core": [35.0, 107.0, 15.0, 9.0],
+      "predecessors": ["qin"], "successors": ["wei-jin"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "黄巾起义与军阀割据，曹丕代汉", "en": "Fractured into Three Kingdoms" },
+      "stages": [
+        { "year": -202, "phase": "founding", "scale": 0.78, "note": { "zh": "刘邦称帝建汉", "en": "Western Han founded" } },
+        { "year": -100, "phase": "peak", "scale": 1.12, "note": { "zh": "武帝通西域设河西四郡", "en": "Silk Road & Hexi peak" } },
+        { "year": 25, "phase": "expansion", "scale": 0.98, "note": { "zh": "光武中兴定都洛阳", "en": "Eastern Han restoration" } },
+        { "year": 184, "phase": "fragmentation", "scale": 0.82, "note": { "zh": "黄巾起义，州牧割据", "en": "Yellow Turban rebellion" } },
+        { "year": 220, "phase": "fall", "scale": 0.55, "note": { "zh": "汉献帝禅让，汉亡", "en": "End of Eastern Han" } }
+      ]
+    },
+    {
+      "id": "wei-jin",
+      "name": { "zh": "魏晋南北朝", "en": "Wei–Jin & Southern/Northern" },
+      "lane": "ea", "color": "#946854", "from": 220, "to": 589, "peak": [280, 300], "split": 316,
+      "capital": [34.62, 112.45, "洛阳/建康", "Luoyang / Jiankang"],
+      "core": [33.5, 111.5, 11.5, 8.0],
+      "predecessors": ["han"], "successors": ["sui"],
+      "endCause": "conquest",
+      "endNote": { "zh": "隋灭陈，结束近四百年分裂", "en": "Reunified by Sui" },
+      "stages": [
+        { "year": 220, "phase": "founding", "scale": 0.82, "note": { "zh": "三国鼎立", "en": "Three Kingdoms" } },
+        { "year": 280, "phase": "peak", "scale": 0.96, "note": { "zh": "西晋短暂统一", "en": "Brief Western Jin unity" } },
+        { "year": 420, "phase": "fragmentation", "scale": 0.88, "note": { "zh": "南北朝对峙", "en": "Northern & Southern Dynasties" } },
+        { "year": 589, "phase": "fall", "scale": 0.65, "note": { "zh": "隋平南陈", "en": "End of division" } }
+      ]
+    },
+    {
+      "id": "sui",
+      "name": { "zh": "隋", "en": "Sui Dynasty" },
+      "lane": "ea", "color": "#9a6c3a", "from": 581, "to": 618, "peak": [589, 611], "split": 613,
+      "capital": [34.27, 108.95, "大兴", "Daxing"],
+      "core": [34.2, 111.5, 11.5, 8.5],
+      "predecessors": ["wei-jin"], "successors": ["tang"],
+      "endCause": "uprising",
+      "endNote": { "zh": "三征高句丽与隋末民变，唐代隋", "en": "Collapsed amid rebellions" },
+      "stages": [
+        { "year": 581, "phase": "founding", "scale": 0.72, "note": { "zh": "杨坚代周建隋", "en": "Sui founded" } },
+        { "year": 609, "phase": "peak", "scale": 1.02, "note": { "zh": "开凿大运河，设科举", "en": "Grand Canal & imperial exams" } },
+        { "year": 618, "phase": "fall", "scale": 0.5, "note": { "zh": "江都兵变，隋亡", "en": "Fall of Sui" } }
+      ]
+    },
+    {
+      "id": "tang",
+      "name": { "zh": "唐", "en": "Tang Dynasty" },
+      "lane": "ea", "color": "#c25b32", "from": 618, "to": 907, "peak": [640, 755], "split": 755,
+      "capital": [34.27, 108.95, "长安", "Chang'an"],
+      "core": [36.0, 103.0, 17.5, 10.5],
+      "predecessors": ["sui"], "successors": ["five-dynasties"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "藩镇割据与黄巢起义，朱温代唐", "en": "Regional warlords; replaced by Five Dynasties" },
+      "stages": [
+        { "year": 618, "phase": "founding", "scale": 0.78, "note": { "zh": "李渊太原起兵定长安", "en": "Tang founded" } },
+        { "year": 668, "phase": "expansion", "scale": 1.15, "note": { "zh": "置安西北庭，疆域极盛", "en": "Protectorates across Central Asia" } },
+        { "year": 742, "phase": "peak", "scale": 1.1, "note": { "zh": "开元盛世 · 万国来朝", "en": "Kaiyuan Golden Age" } },
+        { "year": 755, "phase": "fragmentation", "scale": 0.85, "note": { "zh": "安史之乱，由盛转衰", "en": "An Lushan Rebellion" } },
+        { "year": 907, "phase": "fall", "scale": 0.42, "note": { "zh": "朱温废唐称帝", "en": "End of Tang" } }
+      ]
+    },
+    {
+      "id": "five-dynasties",
+      "name": { "zh": "五代十国", "en": "Five Dynasties & Ten Kingdoms" },
+      "lane": "ea", "color": "#8e644a", "from": 907, "to": 960, "peak": [930, 955], "split": 907,
+      "capital": [34.79, 114.3, "开封", "Kaifeng"],
+      "core": [32.0, 114.0, 9.5, 7.2],
+      "predecessors": ["tang"], "successors": ["song"],
+      "endCause": "dissolution",
+      "endNote": { "zh": "陈桥兵变，赵匡胤建宋", "en": "Succeeded by Song" },
+      "stages": [
+        { "year": 907, "phase": "fragmentation", "scale": 0.78, "note": { "zh": "中原五代更迭，南方十国并立", "en": "Fragmented post-Tang realms" } },
+        { "year": 954, "phase": "expansion", "scale": 0.88, "note": { "zh": "后周整军奠基统一", "en": "Later Zhou revival" } },
+        { "year": 960, "phase": "fall", "scale": 0.8, "note": { "zh": "陈桥兵变归宋", "en": "Replaced by Song" } }
+      ]
+    },
+    {
+      "id": "liao",
+      "name": { "zh": "辽", "en": "Liao Dynasty" },
+      "lane": "ea", "color": "#7b6c4a", "from": 916, "to": 1125, "peak": [1004, 1080], "split": null,
+      "capital": [43.95, 119.38, "上京", "Shangjing"],
+      "core": [44.0, 116.0, 13.0, 5.2],
+      "predecessors": [], "successors": ["jin-jurchen"],
+      "endCause": "conquest",
+      "endNote": { "zh": "金军灭辽，余部西迁建西辽", "en": "Conquered by Jurchen Jin" },
+      "stages": [
+        { "year": 916, "phase": "founding", "scale": 0.75, "note": { "zh": "耶律阿保机建契丹国", "en": "Khitan state founded" } },
+        { "year": 1004, "phase": "peak", "scale": 1.0, "note": { "zh": "澶渊之盟与宋并立", "en": "Treaty of Chanyuan parity" } },
+        { "year": 1125, "phase": "fall", "scale": 0.45, "note": { "zh": "辽天祚帝被俘", "en": "Fell to Jin" } }
+      ]
+    },
+    {
+      "id": "song",
+      "name": { "zh": "宋", "en": "Song Dynasty" },
+      "lane": "ea", "color": "#4f7f74", "from": 960, "to": 1279, "peak": [1004, 1120], "split": 1127,
+      "capital": [34.79, 114.3, "开封/临安", "Kaifeng / Lin'an"],
+      "core": [31.0, 113.5, 10.5, 8.0],
+      "predecessors": ["five-dynasties"], "successors": ["yuan"],
+      "endCause": "conquest",
+      "endNote": { "zh": "1127 靖康南渡，1279 崖山亡于元", "en": "Jingkang 1127; fell to Yuan 1279" },
+      "stages": [
+        { "year": 960, "phase": "founding", "scale": 0.85, "note": { "zh": "北宋立国重文抑武", "en": "Northern Song founded" } },
+        { "year": 1080, "phase": "peak", "scale": 1.0, "note": { "zh": "商贸科技与印刷极盛", "en": "Economic & cultural peak" } },
+        { "year": 1127, "phase": "fragmentation", "scale": 0.65, "note": { "zh": "靖康之变，南宋偏安临安", "en": "Southern Song retreat" } },
+        { "year": 1279, "phase": "fall", "scale": 0.3, "note": { "zh": "崖山海战宋亡", "en": "Battle of Yamen" } }
+      ]
+    },
+    {
+      "id": "jin-jurchen",
+      "name": { "zh": "金", "en": "Jin Dynasty (Jurchen)" },
+      "lane": "ea", "color": "#9b7a38", "from": 1115, "to": 1234, "peak": [1141, 1190], "split": 1214,
+      "capital": [39.9, 116.4, "中都", "Zhongdu"],
+      "core": [40.0, 116.5, 10.5, 6.2],
+      "predecessors": ["liao"], "successors": ["yuan"],
+      "endCause": "conquest",
+      "endNote": { "zh": "蒙宋联合灭金于蔡州", "en": "Conquered by Mongols & Song" },
+      "stages": [
+        { "year": 1115, "phase": "founding", "scale": 0.72, "note": { "zh": "完颜阿骨打建金", "en": "Jurchen Jin founded" } },
+        { "year": 1141, "phase": "peak", "scale": 1.02, "note": { "zh": "绍兴和议以淮河为界", "en": "Frontier stabilized at Huai" } },
+        { "year": 1234, "phase": "fall", "scale": 0.35, "note": { "zh": "蔡州城破金亡", "en": "Fell at Caizhou" } }
+      ]
+    },
+    {
+      "id": "yuan",
+      "name": { "zh": "元", "en": "Yuan Dynasty" },
+      "lane": "ea", "color": "#5b7191", "from": 1271, "to": 1368, "peak": [1279, 1320], "split": 1351,
+      "capital": [39.91, 116.4, "大都", "Dadu"],
+      "core": [39.0, 107.0, 21.0, 13.0],
+      "predecessors": ["mongol-empire", "song", "jin-jurchen"], "successors": ["ming"],
+      "endCause": "uprising",
+      "endNote": { "zh": "红巾起义与明军北伐，元廷北迁", "en": "Red Turban rebellions; driven north by Ming" },
+      "stages": [
+        { "year": 1271, "phase": "founding", "scale": 0.92, "note": { "zh": "忽必烈改国号大元", "en": "Kublai proclaims Yuan" } },
+        { "year": 1279, "phase": "peak", "scale": 1.15, "note": { "zh": "灭南宋一统中原与行省制", "en": "Reunified China; province system" } },
+        { "year": 1351, "phase": "fragmentation", "scale": 0.78, "note": { "zh": "红巾军起义", "en": "Red Turban uprising" } },
+        { "year": 1368, "phase": "fall", "scale": 0.48, "note": { "zh": "明军克大都", "en": "Dadu fell to Ming" } }
+      ]
+    },
+    {
+      "id": "ming",
+      "name": { "zh": "明", "en": "Ming Dynasty" },
+      "lane": "ea", "color": "#b4432e", "from": 1368, "to": 1644, "peak": [1403, 1435], "split": 1627,
+      "capital": [39.91, 116.4, "南京/北京", "Nanjing / Beijing"],
+      "core": [33.5, 112.5, 14.5, 10.5],
+      "predecessors": ["yuan"], "successors": ["qing"],
+      "endCause": "uprising",
+      "endNote": { "zh": "李自成入京崇祯自尽，清军入关", "en": "Beijing fell; replaced by Qing" },
+      "stages": [
+        { "year": 1368, "phase": "founding", "scale": 0.85, "note": { "zh": "朱元璋南京称帝", "en": "Ming founded" } },
+        { "year": 1421, "phase": "peak", "scale": 1.08, "note": { "zh": "迁都北京 · 郑和下西洋", "en": "Yongle peak & treasure voyages" } },
+        { "year": 1627, "phase": "fragmentation", "scale": 0.8, "note": { "zh": "内乱与辽东战事并发", "en": "Peasant & frontier crises" } },
+        { "year": 1644, "phase": "fall", "scale": 0.45, "note": { "zh": "甲申之变，明亡", "en": "End of Ming" } }
+      ]
+    },
+    {
+      "id": "qing",
+      "name": { "zh": "清", "en": "Qing Dynasty" },
+      "lane": "ea", "color": "#b98a34", "from": 1644, "to": 1912, "peak": [1759, 1795], "split": 1840,
+      "capital": [39.91, 116.4, "北京", "Beijing"],
+      "core": [37.0, 104.0, 22.0, 13.5],
+      "predecessors": ["ming"], "successors": ["roc"],
+      "endCause": "revolution",
+      "endNote": { "zh": "辛亥革命，宣统退位", "en": "Xinhai Revolution; abdication" },
+      "stages": [
+        { "year": 1644, "phase": "founding", "scale": 0.8, "note": { "zh": "清军入关定鼎北京", "en": "Qing enters Beijing" } },
+        { "year": 1759, "phase": "peak", "scale": 1.15, "note": { "zh": "康乾盛世，疆域定型", "en": "High Qing maximal borders" } },
+        { "year": 1840, "phase": "fragmentation", "scale": 0.9, "note": { "zh": "鸦片战争与列强侵逼", "en": "Opium War & decline" } },
+        { "year": 1912, "phase": "fall", "scale": 0.65, "note": { "zh": "清帝退位，帝制终结", "en": "Imperial era ends" } }
+      ]
+    },
+    {
+      "id": "roc",
+      "name": { "zh": "中华民国", "en": "Republic of China (1912–1949)" },
+      "lane": "ea", "color": "#42627a", "from": 1912, "to": 1949, "peak": [1928, 1936], "split": 1937,
+      "capital": [32.06, 118.8, "南京", "Nanjing"],
+      "core": [34.0, 108.0, 18.0, 11.5],
+      "predecessors": ["qing"], "successors": ["prc"],
+      "endCause": "revolution",
+      "endNote": { "zh": "1949 年中华人民共和国成立", "en": "Succeeded by PRC in 1949" },
+      "stages": [
+        { "year": 1912, "phase": "founding", "scale": 0.88, "note": { "zh": "亚洲首个共和国成立", "en": "Republic established" } },
+        { "year": 1928, "phase": "peak", "scale": 0.95, "note": { "zh": "北伐后形式统一", "en": "Nominal reunification" } },
+        { "year": 1949, "phase": "fall", "scale": 0.45, "note": { "zh": "历史转折", "en": "Ended on mainland" } }
+      ]
+    },
+    {
+      "id": "prc",
+      "name": { "zh": "中华人民共和国", "en": "People's Republic of China" },
+      "lane": "ea", "color": "#b03a2e", "from": 1949, "to": 2026, "peak": [1978, 2026], "split": null,
+      "capital": [39.91, 116.4, "北京", "Beijing"],
+      "core": [35.8, 104.2, 20.5, 13.0],
+      "predecessors": ["roc"], "successors": [],
+      "endCause": "ongoing",
+      "endNote": { "zh": "存续中", "en": "Ongoing" },
+      "stages": [
+        { "year": 1949, "phase": "founding", "scale": 0.95, "note": { "zh": "开国大典成立", "en": "PRC founded" } },
+        { "year": 1978, "phase": "expansion", "scale": 1.0, "note": { "zh": "改革开放", "en": "Reform & Opening-up" } },
+        { "year": 2001, "phase": "peak", "scale": 1.05, "note": { "zh": "加入 WTO · 现代崛起", "en": "WTO & global growth" } }
+      ]
+    },
+    {
+      "id": "joseon",
+      "name": { "zh": "朝鲜王朝", "en": "Joseon Dynasty" },
+      "lane": "ea", "color": "#4f7484", "from": 1392, "to": 1897, "peak": [1418, 1500], "split": null,
+      "capital": [37.57, 126.98, "汉阳", "Hanyang"],
+      "core": [37.5, 127.3, 2.8, 4.5],
+      "predecessors": [], "successors": [],
+      "endCause": "dissolution",
+      "endNote": { "zh": "1897 改号大韩帝国", "en": "Renamed Korean Empire" },
+      "stages": [
+        { "year": 1392, "phase": "founding", "scale": 0.85, "note": { "zh": "李成桂建朝鲜", "en": "Joseon founded" } },
+        { "year": 1443, "phase": "peak", "scale": 1.0, "note": { "zh": "世宗创制训民正音", "en": "Hangul created" } },
+        { "year": 1897, "phase": "fall", "scale": 0.8, "note": { "zh": "改称大韩帝国", "en": "Transitioned" } }
+      ]
+    },
+    {
+      "id": "tokugawa",
+      "name": { "zh": "江户幕府", "en": "Tokugawa Shogunate" },
+      "lane": "ea", "color": "#6f5b72", "from": 1603, "to": 1868, "peak": [1650, 1750], "split": null,
+      "capital": [35.68, 139.77, "江户", "Edo"],
+      "core": [36.0, 138.0, 3.8, 5.2],
+      "predecessors": [], "successors": [],
+      "endCause": "revolution",
+      "endNote": { "zh": "大政奉还与明治维新", "en": "Meiji Restoration" },
+      "stages": [
+        { "year": 1603, "phase": "founding", "scale": 0.9, "note": { "zh": "德川家康开府", "en": "Shogunate founded" } },
+        { "year": 1700, "phase": "peak", "scale": 1.0, "note": { "zh": "元禄繁盛与锁国秩序", "en": "Genroku stability" } },
+        { "year": 1868, "phase": "fall", "scale": 0.85, "note": { "zh": "幕府终结，明治维新", "en": "End of shogunate" } }
+      ]
+    },
+    {
+      "id": "macedon",
+      "name": { "zh": "马其顿帝国", "en": "Macedonian Empire" },
+      "lane": "eu", "color": "#6c5c8a", "from": -336, "to": -323, "peak": [-330, -323], "split": -323,
+      "capital": [40.76, 22.52, "佩拉/巴比伦", "Pella / Babylon"],
+      "core": [35.5, 45.0, 22.0, 9.0],
+      "predecessors": ["achaemenid"], "successors": [],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "亚历山大骤逝，继业者瓜分", "en": "Split among Diadochi" },
+      "stages": [
+        { "year": -336, "phase": "founding", "scale": 0.35, "note": { "zh": "亚历山大即位", "en": "Alexander ascends" } },
+        { "year": -330, "phase": "peak", "scale": 1.15, "note": { "zh": "横跨希腊至印度河", "en": "Height of conquest" } },
+        { "year": -323, "phase": "fall", "scale": 0.8, "note": { "zh": "巴比伦崩逝后分裂", "en": "Empire fractured" } }
+      ]
+    },
+    {
+      "id": "roman-republic",
+      "name": { "zh": "罗马共和国", "en": "Roman Republic" },
+      "lane": "eu", "color": "#8c4a42", "from": -509, "to": -27, "peak": [-146, -44], "split": -49,
+      "capital": [41.9, 12.5, "罗马", "Rome"],
+      "core": [41.0, 11.0, 14.0, 7.5],
+      "predecessors": [], "successors": ["roman-empire"],
+      "endCause": "dissolution",
+      "endNote": { "zh": "屋大维称奥古斯都，转为帝国", "en": "Transformed into Roman Empire" },
+      "stages": [
+        { "year": -509, "phase": "founding", "scale": 0.3, "note": { "zh": "驱逐王政建共和国", "en": "Republic founded" } },
+        { "year": -146, "phase": "peak", "scale": 0.95, "note": { "zh": "灭迦太基称霸西地中海", "en": "Mediterranean mastery" } },
+        { "year": -27, "phase": "fall", "scale": 1.0, "note": { "zh": "共和落幕，元首制确立", "en": "Empire proclaimed" } }
+      ]
+    },
+    {
+      "id": "roman-empire",
+      "name": { "zh": "罗马帝国", "en": "Roman Empire" },
+      "lane": "eu", "color": "#a83e2c", "from": -27, "to": 395, "peak": [98, 180], "split": 285,
+      "capital": [41.9, 12.5, "罗马", "Rome"],
+      "core": [41.5, 14.0, 22.0, 10.0],
+      "predecessors": ["roman-republic"], "successors": ["western-rome", "byzantium"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "395 年狄奥多西分帝国为东西两部", "en": "Split permanently into East & West" },
+      "stages": [
+        { "year": -27, "phase": "founding", "scale": 0.92, "note": { "zh": "奥古斯都开启罗马和平", "en": "Pax Romana begins" } },
+        { "year": 117, "phase": "peak", "scale": 1.15, "note": { "zh": "图拉真时期版图极盛", "en": "Trajan maximal reach" } },
+        { "year": 285, "phase": "fragmentation", "scale": 1.0, "note": { "zh": "四帝共治与东西分治", "en": "Diocletian division" } },
+        { "year": 395, "phase": "fall", "scale": 0.95, "note": { "zh": "永久分裂为东西罗马", "en": "Permanent East-West split" } }
+      ]
+    },
+    {
+      "id": "western-rome",
+      "name": { "zh": "西罗马帝国", "en": "Western Roman Empire" },
+      "lane": "eu", "color": "#8f4e45", "from": 395, "to": 476, "peak": [395, 410], "split": 410,
+      "capital": [44.42, 12.2, "拉文纳", "Ravenna"],
+      "core": [44.0, 6.0, 12.0, 7.5],
+      "predecessors": ["roman-empire"], "successors": ["frankish"],
+      "endCause": "conquest",
+      "endNote": { "zh": "日耳曼将领废黜末代皇帝", "en": "Last emperor deposed (476)" },
+      "stages": [
+        { "year": 395, "phase": "founding", "scale": 0.95, "note": { "zh": "帝国分治", "en": "Western division" } },
+        { "year": 410, "phase": "fragmentation", "scale": 0.72, "note": { "zh": "西哥特人洗劫罗马", "en": "Sack of Rome" } },
+        { "year": 476, "phase": "fall", "scale": 0.35, "note": { "zh": "西罗马灭亡", "en": "Fall of West Rome" } }
+      ]
+    },
+    {
+      "id": "byzantium",
+      "name": { "zh": "拜占庭帝国", "en": "Byzantine Empire" },
+      "lane": "eu", "color": "#7b4f74", "from": 395, "to": 1453, "peak": [527, 565], "split": 1204,
+      "capital": [41.01, 28.98, "君士坦丁堡", "Constantinople"],
+      "core": [40.0, 27.0, 11.5, 6.8],
+      "predecessors": ["roman-empire"], "successors": ["ottoman"],
+      "endCause": "conquest",
+      "endNote": { "zh": "1453 君士坦丁堡陷落于奥斯曼", "en": "Fell to Ottomans in 1453" },
+      "stages": [
+        { "year": 395, "phase": "founding", "scale": 0.9, "note": { "zh": "东罗马承袭法统", "en": "Eastern Rome continues" } },
+        { "year": 555, "phase": "peak", "scale": 1.12, "note": { "zh": "查士丁尼收复地中海", "en": "Justinian reconquest" } },
+        { "year": 1204, "phase": "fragmentation", "scale": 0.55, "note": { "zh": "第四次十字军洗劫首都", "en": "Fourth Crusade sack" } },
+        { "year": 1453, "phase": "fall", "scale": 0.25, "note": { "zh": "巨炮破城，千年帝国终结", "en": "Fall of Constantinople" } }
+      ]
+    },
+    {
+      "id": "frankish",
+      "name": { "zh": "法兰克 / 加洛林", "en": "Frankish / Carolingian" },
+      "lane": "eu", "color": "#4f688a", "from": 481, "to": 843, "peak": [768, 814], "split": 843,
+      "capital": [50.78, 6.08, "亚琛", "Aachen"],
+      "core": [47.5, 5.5, 9.5, 6.8],
+      "predecessors": ["western-rome"], "successors": ["france", "hre"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "843 凡尔登条约三分帝国", "en": "Treaty of Verdun partition" },
+      "stages": [
+        { "year": 481, "phase": "founding", "scale": 0.55, "note": { "zh": "克洛维统一法兰克", "en": "Clovis unifies Franks" } },
+        { "year": 800, "phase": "peak", "scale": 1.05, "note": { "zh": "查理曼加冕为罗马人的皇帝", "en": "Charlemagne crowned" } },
+        { "year": 843, "phase": "fall", "scale": 0.85, "note": { "zh": "凡尔登条约一分为三", "en": "Split into three realms" } }
+      ]
+    },
+    {
+      "id": "hre",
+      "name": { "zh": "神圣罗马帝国", "en": "Holy Roman Empire" },
+      "lane": "eu", "color": "#7b6e56", "from": 962, "to": 1806, "peak": [1050, 1250], "split": 1648,
+      "capital": [48.21, 16.37, "维也纳", "Vienna"],
+      "core": [49.5, 11.5, 7.5, 5.8],
+      "predecessors": ["frankish"], "successors": ["german-empire", "austria-hungary"],
+      "endCause": "dissolution",
+      "endNote": { "zh": "拿破仑逼迫弗朗茨二世解散帝国", "en": "Dissolved under Napoleon" },
+      "stages": [
+        { "year": 962, "phase": "founding", "scale": 0.85, "note": { "zh": "奥托一世加冕", "en": "Otto I crowned" } },
+        { "year": 1200, "phase": "peak", "scale": 1.0, "note": { "zh": "霍亨斯陶芬全盛", "en": "Hohenstaufen zenith" } },
+        { "year": 1648, "phase": "fragmentation", "scale": 0.78, "note": { "zh": "威斯特伐利亚后彻底邦国化", "en": "Fragmented post-1648" } },
+        { "year": 1806, "phase": "fall", "scale": 0.5, "note": { "zh": "帝国解散", "en": "Dissolved" } }
+      ]
+    },
+    {
+      "id": "france",
+      "name": { "zh": "法兰西王国 / 帝国", "en": "Kingdom / Empire of France" },
+      "lane": "eu", "color": "#45638f", "from": 987, "to": 1870, "peak": [1805, 1812], "split": 1789,
+      "capital": [48.86, 2.35, "巴黎", "Paris"],
+      "core": [46.8, 2.5, 7.0, 5.8],
+      "predecessors": ["frankish"], "successors": [],
+      "endCause": "defeat",
+      "endNote": { "zh": "普法战争色当惨败，第三共和国建立", "en": "Fell at Sedan; Third Republic" },
+      "stages": [
+        { "year": 987, "phase": "founding", "scale": 0.65, "note": { "zh": "卡佩王朝开启法国", "en": "Capetian France" } },
+        { "year": 1685, "phase": "expansion", "scale": 0.92, "note": { "zh": "太阳王路易十四时代", "en": "Louis XIV zenith" } },
+        { "year": 1811, "phase": "peak", "scale": 1.15, "note": { "zh": "拿破仑第一帝国霸权", "en": "Napoleonic Empire" } },
+        { "year": 1870, "phase": "fall", "scale": 0.78, "note": { "zh": "第二帝国覆灭", "en": "End of Second Empire" } }
+      ]
+    },
+    {
+      "id": "spain-empire",
+      "name": { "zh": "西班牙帝国", "en": "Spanish Empire" },
+      "lane": "eu", "color": "#9b6d34", "from": 1492, "to": 1898, "peak": [1550, 1640], "split": 1810,
+      "capital": [40.42, -3.7, "马德里", "Madrid"],
+      "core": [40.2, -3.8, 5.8, 4.2],
+      "predecessors": [], "successors": [],
+      "endCause": "defeat",
+      "endNote": { "zh": "美西战争失去古巴与菲律宾", "en": "Loss of colonies in 1898" },
+      "stages": [
+        { "year": 1492, "phase": "founding", "scale": 0.72, "note": { "zh": "收复格拉纳达并抵达美洲", "en": "1492 watershed" } },
+        { "year": 1580, "phase": "peak", "scale": 1.1, "note": { "zh": "腓力二世“日不落”", "en": "Philip II peak" } },
+        { "year": 1898, "phase": "fall", "scale": 0.55, "note": { "zh": "殖民帝国终结", "en": "End of overseas empire" } }
+      ]
+    },
+    {
+      "id": "british-empire",
+      "name": { "zh": "大英帝国", "en": "British Empire" },
+      "lane": "eu", "color": "#3d5e7a", "from": 1707, "to": 1997, "peak": [1918, 1939], "split": 1947,
+      "capital": [51.51, -0.13, "伦敦", "London"],
+      "core": [54.0, -2.5, 5.5, 4.5],
+      "predecessors": [], "successors": [],
+      "endCause": "dissolution",
+      "endNote": { "zh": "二战后非殖民化逐步解体", "en": "Post-war decolonization" },
+      "stages": [
+        { "year": 1707, "phase": "founding", "scale": 0.7, "note": { "zh": "英苏联合法案", "en": "Acts of Union" } },
+        { "year": 1922, "phase": "peak", "scale": 1.12, "note": { "zh": "领土覆盖全球四分之一", "en": "Maximal global extent" } },
+        { "year": 1947, "phase": "fragmentation", "scale": 0.78, "note": { "zh": "印巴独立，殖民潮退", "en": "Indian partition" } },
+        { "year": 1997, "phase": "fall", "scale": 0.5, "note": { "zh": "香港回归，帝国谢幕", "en": "End of empire era" } }
+      ]
+    },
+    {
+      "id": "russian-empire",
+      "name": { "zh": "俄罗斯帝国", "en": "Russian Empire" },
+      "lane": "eu", "color": "#5d6f5f", "from": 1721, "to": 1917, "peak": [1860, 1914], "split": 1905,
+      "capital": [59.93, 30.33, "圣彼得堡", "St. Petersburg"],
+      "core": [57.0, 58.0, 28.0, 12.0],
+      "predecessors": [], "successors": ["ussr"],
+      "endCause": "revolution",
+      "endNote": { "zh": "1917 二月/十月革命推翻沙皇", "en": "1917 Revolutions ended Tsardom" },
+      "stages": [
+        { "year": 1721, "phase": "founding", "scale": 0.8, "note": { "zh": "彼得大帝称皇帝", "en": "Peter proclaims Empire" } },
+        { "year": 1867, "phase": "peak", "scale": 1.1, "note": { "zh": "横跨欧亚最大陆权", "en": "Eurasian land peak" } },
+        { "year": 1917, "phase": "fall", "scale": 0.6, "note": { "zh": "罗曼诺夫王朝终结", "en": "Fall of Romanovs" } }
+      ]
+    },
+    {
+      "id": "austria-hungary",
+      "name": { "zh": "奥匈帝国", "en": "Austria-Hungary" },
+      "lane": "eu", "color": "#8f7548", "from": 1867, "to": 1918, "peak": [1878, 1914], "split": 1914,
+      "capital": [48.21, 16.37, "维也纳", "Vienna"],
+      "core": [47.5, 18.0, 7.2, 4.2],
+      "predecessors": ["hre"], "successors": [],
+      "endCause": "defeat",
+      "endNote": { "zh": "一战战败，多民族帝国解体", "en": "Dissolved after WWI defeat" },
+      "stages": [
+        { "year": 1867, "phase": "founding", "scale": 0.9, "note": { "zh": "奥匈妥协建立二元帝国", "en": "Dual Monarchy formed" } },
+        { "year": 1908, "phase": "peak", "scale": 1.0, "note": { "zh": "吞并波斯尼亚", "en": "Bosnian annexation" } },
+        { "year": 1918, "phase": "fall", "scale": 0.35, "note": { "zh": "帝国解体为多国", "en": "Empire collapsed" } }
+      ]
+    },
+    {
+      "id": "german-empire",
+      "name": { "zh": "德意志帝国", "en": "German Empire" },
+      "lane": "eu", "color": "#55606e", "from": 1871, "to": 1918, "peak": [1890, 1914], "split": 1914,
+      "capital": [52.52, 13.4, "柏林", "Berlin"],
+      "core": [51.8, 12.2, 6.2, 4.2],
+      "predecessors": ["hre"], "successors": [],
+      "endCause": "revolution",
+      "endNote": { "zh": "一战战败与十一月革命，威廉二世退位", "en": "1918 defeat & revolution" },
+      "stages": [
+        { "year": 1871, "phase": "founding", "scale": 0.9, "note": { "zh": "凡尔赛镜厅建国", "en": "Proclaimed at Versailles" } },
+        { "year": 1905, "phase": "peak", "scale": 1.0, "note": { "zh": "欧陆工业强权", "en": "Industrial peak" } },
+        { "year": 1918, "phase": "fall", "scale": 0.4, "note": { "zh": "德皇退位，帝国覆灭", "en": "Kaiser abdicates" } }
+      ]
+    },
+    {
+      "id": "ussr",
+      "name": { "zh": "苏联", "en": "Soviet Union" },
+      "lane": "eu", "color": "#a3392e", "from": 1922, "to": 1991, "peak": [1945, 1975], "split": 1989,
+      "capital": [55.76, 37.62, "莫斯科", "Moscow"],
+      "core": [58.0, 68.0, 32.0, 12.5],
+      "predecessors": ["russian-empire"], "successors": [],
+      "endCause": "dissolution",
+      "endNote": { "zh": "1991 年正式解体为 15 国", "en": "Dissolved into 15 republics" },
+      "stages": [
+        { "year": 1922, "phase": "founding", "scale": 0.92, "note": { "zh": "苏维埃联盟成立", "en": "USSR founded" } },
+        { "year": 1957, "phase": "peak", "scale": 1.1, "note": { "zh": "冷战超级大国", "en": "Superpower peak" } },
+        { "year": 1991, "phase": "fall", "scale": 0.55, "note": { "zh": "苏联解体", "en": "Collapse of USSR" } }
+      ]
+    },
+    {
+      "id": "achaemenid",
+      "name": { "zh": "阿契美尼德波斯", "en": "Achaemenid Persia" },
+      "lane": "me", "color": "#b08a3a", "from": -550, "to": -330, "peak": [-500, -480], "split": null,
+      "capital": [29.93, 52.89, "波斯波利斯", "Persepolis"],
+      "core": [33.0, 50.0, 19.0, 8.8],
+      "predecessors": [], "successors": ["macedon"],
+      "endCause": "conquest",
+      "endNote": { "zh": "高加米拉战败，亡于亚历山大", "en": "Conquered by Alexander" },
+      "stages": [
+        { "year": -550, "phase": "founding", "scale": 0.72, "note": { "zh": "居鲁士大帝立国", "en": "Cyrus founds empire" } },
+        { "year": -490, "phase": "peak", "scale": 1.12, "note": { "zh": "横跨埃及至印度河", "en": "First world empire peak" } },
+        { "year": -330, "phase": "fall", "scale": 0.42, "note": { "zh": "大流士三世败亡", "en": "Fall of Persia" } }
+      ]
+    },
+    {
+      "id": "sasanian",
+      "name": { "zh": "萨珊波斯", "en": "Sasanian Empire" },
+      "lane": "me", "color": "#a47a38", "from": 224, "to": 651, "peak": [531, 620], "split": 628,
+      "capital": [33.09, 44.58, "泰西封", "Ctesiphon"],
+      "core": [32.5, 53.0, 12.5, 7.5],
+      "predecessors": [], "successors": ["umayyad"],
+      "endCause": "conquest",
+      "endNote": { "zh": "阿拉伯哈里发征服波斯", "en": "Arab conquest of Persia" },
+      "stages": [
+        { "year": 224, "phase": "founding", "scale": 0.78, "note": { "zh": "阿尔达希尔复兴波斯", "en": "Sasanian restoration" } },
+        { "year": 615, "phase": "peak", "scale": 1.05, "note": { "zh": "抗衡拜占庭极盛期", "en": "Peak vs. Byzantium" } },
+        { "year": 651, "phase": "fall", "scale": 0.35, "note": { "zh": "末代波斯王遇害", "en": "Empire ended" } }
+      ]
+    },
+    {
+      "id": "turkic",
+      "name": { "zh": "突厥汗国", "en": "Turkic Khaganate" },
+      "lane": "me", "color": "#8a7a52", "from": 552, "to": 744, "peak": [565, 581], "split": 583,
+      "capital": [47.5, 102.8, "鄂尔浑河谷", "Orkhon Valley"],
+      "core": [45.0, 86.0, 22.0, 7.5],
+      "predecessors": [], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "后突厥亡于回鹘与唐", "en": "Replaced by Uyghur Khaganate" },
+      "stages": [
+        { "year": 552, "phase": "founding", "scale": 0.85, "note": { "zh": "土门建突厥汗国", "en": "First Khaganate" } },
+        { "year": 572, "phase": "peak", "scale": 1.1, "note": { "zh": "横贯欧亚草原", "en": "Steppe-spanning reach" } },
+        { "year": 583, "phase": "fragmentation", "scale": 0.82, "note": { "zh": "东西突厥分裂", "en": "East-West split" } },
+        { "year": 744, "phase": "fall", "scale": 0.4, "note": { "zh": "回鹘汗国兴起", "en": "Fall of Khaganate" } }
+      ]
+    },
+    {
+      "id": "umayyad",
+      "name": { "zh": "倭马亚王朝", "en": "Umayyad Caliphate" },
+      "lane": "me", "color": "#4f7a68", "from": 661, "to": 750, "peak": [711, 740], "split": 747,
+      "capital": [33.51, 36.29, "大马士革", "Damascus"],
+      "core": [32.0, 32.0, 28.0, 9.5],
+      "predecessors": ["sasanian"], "successors": ["abbasid"],
+      "endCause": "revolution",
+      "endNote": { "zh": "阿拔斯革命推翻大马士革政权", "en": "Overthrown by Abbasid Revolution" },
+      "stages": [
+        { "year": 661, "phase": "founding", "scale": 0.82, "note": { "zh": "定都大马士革", "en": "Damascus Caliphate" } },
+        { "year": 732, "phase": "peak", "scale": 1.15, "note": { "zh": "西达伊比利亚，东抵中亚", "en": "Spain to Transoxiana" } },
+        { "year": 750, "phase": "fall", "scale": 0.55, "note": { "zh": "扎卜河战败被取代", "en": "Defeated at Zab" } }
+      ]
+    },
+    {
+      "id": "abbasid",
+      "name": { "zh": "阿拔斯王朝", "en": "Abbasid Caliphate" },
+      "lane": "me", "color": "#3d7a70", "from": 750, "to": 1258, "peak": [762, 833], "split": 945,
+      "capital": [33.31, 44.36, "巴格达", "Baghdad"],
+      "core": [32.5, 45.0, 18.0, 8.5],
+      "predecessors": ["umayyad"], "successors": ["mongol-empire"],
+      "endCause": "conquest",
+      "endNote": { "zh": "1258 旭烈兀攻陷巴格达", "en": "Sack of Baghdad by Mongols" },
+      "stages": [
+        { "year": 750, "phase": "founding", "scale": 0.85, "note": { "zh": "黑衣大食立国", "en": "Abbasids founded" } },
+        { "year": 786, "phase": "peak", "scale": 1.08, "note": { "zh": "巴格达智慧宫黄金时代", "en": "Islamic Golden Age" } },
+        { "year": 945, "phase": "fragmentation", "scale": 0.65, "note": { "zh": "白益王朝入城，地方割据", "en": "Political fragmentation" } },
+        { "year": 1258, "phase": "fall", "scale": 0.28, "note": { "zh": "蒙古陷巴格达", "en": "Baghdad sacked" } }
+      ]
+    },
+    {
+      "id": "mongol-empire",
+      "name": { "zh": "蒙古帝国", "en": "Mongol Empire" },
+      "lane": "me", "color": "#8a6a3f", "from": 1206, "to": 1271, "peak": [1241, 1260], "split": 1260,
+      "capital": [47.2, 102.83, "哈拉和林", "Karakorum"],
+      "core": [46.0, 86.0, 36.0, 13.0],
+      "predecessors": ["abbasid"], "successors": ["yuan"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "四大汗国与元朝各自成体", "en": "Split into Yuan & four khanates" },
+      "stages": [
+        { "year": 1206, "phase": "founding", "scale": 0.45, "note": { "zh": "成吉思汗统一草原", "en": "Genghis Khan proclaimed" } },
+        { "year": 1258, "phase": "peak", "scale": 1.18, "note": { "zh": "欧亚大陆史无前例疆域", "en": "Largest contiguous land empire" } },
+        { "year": 1271, "phase": "fragmentation", "scale": 0.9, "note": { "zh": "分裂为元与四大汗国", "en": "Divided into khanates" } }
+      ]
+    },
+    {
+      "id": "ottoman",
+      "name": { "zh": "奥斯曼帝国", "en": "Ottoman Empire" },
+      "lane": "me", "color": "#9b4d32", "from": 1299, "to": 1922, "peak": [1520, 1683], "split": 1829,
+      "capital": [41.01, 28.98, "伊斯坦布尔", "Istanbul"],
+      "core": [39.0, 33.0, 17.5, 9.0],
+      "predecessors": ["byzantium"], "successors": ["turkey"],
+      "endCause": "dissolution",
+      "endNote": { "zh": "一战战败后废除苏丹制，土耳其成立", "en": "Sultanate abolished in 1922" },
+      "stages": [
+        { "year": 1299, "phase": "founding", "scale": 0.25, "note": { "zh": "奥斯曼一世建国", "en": "Beylik founded" } },
+        { "year": 1453, "phase": "expansion", "scale": 0.72, "note": { "zh": "攻占君士坦丁堡", "en": "Conquest of Constantinople" } },
+        { "year": 1566, "phase": "peak", "scale": 1.12, "note": { "zh": "苏莱曼大帝极盛", "en": "Suleiman peak" } },
+        { "year": 1829, "phase": "fragmentation", "scale": 0.78, "note": { "zh": "巴尔干独立与领土收缩", "en": "Territorial contraction" } },
+        { "year": 1922, "phase": "fall", "scale": 0.42, "note": { "zh": "苏丹制废除", "en": "End of Sultanate" } }
+      ]
+    },
+    {
+      "id": "turkey",
+      "name": { "zh": "土耳其共和国", "en": "Republic of Turkey" },
+      "lane": "me", "color": "#b0553a", "from": 1923, "to": 2026, "peak": [1938, 2026], "split": null,
+      "capital": [39.93, 32.86, "安卡拉", "Ankara"],
+      "core": [39.0, 35.0, 7.5, 3.2],
+      "predecessors": ["ottoman"], "successors": [],
+      "endCause": "ongoing",
+      "endNote": { "zh": "存续中", "en": "Ongoing" },
+      "stages": [
+        { "year": 1923, "phase": "founding", "scale": 0.95, "note": { "zh": "凯末尔建共和国", "en": "Republic proclaimed" } },
+        { "year": 1938, "phase": "peak", "scale": 1.0, "note": { "zh": "世俗现代国家定型", "en": "Modern state consolidated" } }
+      ]
+    },
+    {
+      "id": "maurya",
+      "name": { "zh": "孔雀王朝", "en": "Maurya Empire" },
+      "lane": "sa", "color": "#9a6a45", "from": -322, "to": -185, "peak": [-268, -232], "split": null,
+      "capital": [25.61, 85.14, "华氏城", "Pataliputra"],
+      "core": [23.0, 79.0, 10.0, 9.0],
+      "predecessors": [], "successors": [],
+      "endCause": "uprising",
+      "endNote": { "zh": "将军政变推翻末代君主", "en": "Ended by Shunga coup" },
+      "stages": [
+        { "year": -322, "phase": "founding", "scale": 0.72, "note": { "zh": "旃陀罗笈多立国", "en": "Maurya founded" } },
+        { "year": -250, "phase": "peak", "scale": 1.08, "note": { "zh": "阿育王统一印度次大陆大部", "en": "Ashoka peak" } },
+        { "year": -185, "phase": "fall", "scale": 0.5, "note": { "zh": "孔雀王朝终结", "en": "End of Maurya" } }
+      ]
+    },
+    {
+      "id": "gupta",
+      "name": { "zh": "笈多帝国", "en": "Gupta Empire" },
+      "lane": "sa", "color": "#b47b42", "from": 320, "to": 550, "peak": [380, 455], "split": 467,
+      "capital": [25.61, 85.14, "华氏城", "Pataliputra"],
+      "core": [24.8, 80.5, 9.0, 5.8],
+      "predecessors": [], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "嚈哒冲击与地方割据", "en": "Huna invasions & decline" },
+      "stages": [
+        { "year": 320, "phase": "founding", "scale": 0.65, "note": { "zh": "笈多王朝建立", "en": "Gupta founded" } },
+        { "year": 400, "phase": "peak", "scale": 1.0, "note": { "zh": "印度古典黄金时代", "en": "Classical Golden Age" } },
+        { "year": 550, "phase": "fall", "scale": 0.4, "note": { "zh": "帝国瓦解", "en": "Gupta ended" } }
+      ]
+    },
+    {
+      "id": "delhi-sultanate",
+      "name": { "zh": "德里苏丹国", "en": "Delhi Sultanate" },
+      "lane": "sa", "color": "#6f684e", "from": 1206, "to": 1526, "peak": [1325, 1340], "split": 1398,
+      "capital": [28.61, 77.21, "德里", "Delhi"],
+      "core": [25.0, 78.5, 8.5, 6.8],
+      "predecessors": [], "successors": ["mughal"],
+      "endCause": "conquest",
+      "endNote": { "zh": "帕尼帕特战败亡于巴布尔", "en": "Defeated by Babur (1526)" },
+      "stages": [
+        { "year": 1206, "phase": "founding", "scale": 0.65, "note": { "zh": "库特卜丁立德里苏丹", "en": "Sultanate founded" } },
+        { "year": 1330, "phase": "peak", "scale": 1.02, "note": { "zh": "图格鲁克最大疆域", "en": "Maximum extent" } },
+        { "year": 1526, "phase": "fall", "scale": 0.45, "note": { "zh": "帕尼帕特战役易主", "en": "Replaced by Mughals" } }
+      ]
+    },
+    {
+      "id": "mughal",
+      "name": { "zh": "莫卧儿帝国", "en": "Mughal Empire" },
+      "lane": "sa", "color": "#8f5440", "from": 1526, "to": 1857, "peak": [1630, 1707], "split": 1739,
+      "capital": [28.61, 77.21, "德里/阿格拉", "Delhi / Agra"],
+      "core": [23.0, 78.5, 10.5, 9.2],
+      "predecessors": ["delhi-sultanate"], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "1857 印度起义后英国废黜末代皇帝", "en": "Ended by British Crown (1857)" },
+      "stages": [
+        { "year": 1526, "phase": "founding", "scale": 0.62, "note": { "zh": "巴布尔火炮定鼎德里", "en": "Mughal founded" } },
+        { "year": 1690, "phase": "peak", "scale": 1.12, "note": { "zh": "阿克巴至奥朗则布极盛", "en": "Subcontinent peak" } },
+        { "year": 1857, "phase": "fall", "scale": 0.25, "note": { "zh": "莫卧儿终结", "en": "Empire abolished" } }
+      ]
+    },
+    {
+      "id": "ancient-egypt",
+      "name": { "zh": "古埃及", "en": "Ancient Egypt" },
+      "lane": "af", "color": "#c09342", "from": -3100, "to": -30, "peak": [-1500, -1200], "split": -1070,
+      "capital": [29.85, 31.25, "孟斐斯/底比斯", "Memphis / Thebes"],
+      "core": [26.8, 31.5, 4.5, 6.2],
+      "predecessors": [], "successors": ["roman-empire"],
+      "endCause": "conquest",
+      "endNote": { "zh": "前 30 年托勒密王朝并入罗马", "en": "Annexed by Rome" },
+      "stages": [
+        { "year": -3100, "phase": "founding", "scale": 0.8, "note": { "zh": "美尼斯统一上下埃及", "en": "Unification of Egypt" } },
+        { "year": -1450, "phase": "peak", "scale": 1.08, "note": { "zh": "新王国极盛", "en": "New Kingdom peak" } },
+        { "year": -30, "phase": "fall", "scale": 0.65, "note": { "zh": "克娄巴特拉逝世，并入罗马", "en": "Roman annexation" } }
+      ]
+    },
+    {
+      "id": "mali",
+      "name": { "zh": "马里帝国", "en": "Mali Empire" },
+      "lane": "af", "color": "#b07a3a", "from": 1235, "to": 1600, "peak": [1312, 1360], "split": 1464,
+      "capital": [11.37, -8.35, "尼亚尼", "Niani"],
+      "core": [13.5, -5.5, 8.8, 4.5],
+      "predecessors": [], "successors": ["songhai"],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "被桑海取代后逐步收缩", "en": "Eclipsed by Songhai" },
+      "stages": [
+        { "year": 1235, "phase": "founding", "scale": 0.72, "note": { "zh": "松迪亚塔建立马里", "en": "Sundiata founds Mali" } },
+        { "year": 1324, "phase": "peak", "scale": 1.08, "note": { "zh": "曼萨·穆萨朝觐震动地中海", "en": "Mansa Musa golden age" } },
+        { "year": 1600, "phase": "fall", "scale": 0.35, "note": { "zh": "退化为地方小国", "en": "Decline & breakup" } }
+      ]
+    },
+    {
+      "id": "songhai",
+      "name": { "zh": "桑海帝国", "en": "Songhai Empire" },
+      "lane": "af", "color": "#946432", "from": 1464, "to": 1591, "peak": [1493, 1528], "split": null,
+      "capital": [16.27, -0.04, "加奥", "Gao"],
+      "core": [15.5, -1.5, 9.2, 4.6],
+      "predecessors": ["mali"], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "摩洛哥火绳枪远征军击溃", "en": "Moroccan gunpowder invasion" },
+      "stages": [
+        { "year": 1464, "phase": "founding", "scale": 0.75, "note": { "zh": "逊尼·阿里崛起", "en": "Sonni Ali expansion" } },
+        { "year": 1515, "phase": "peak", "scale": 1.05, "note": { "zh": "廷巴克图学术繁盛", "en": "Timbuktu scholarship peak" } },
+        { "year": 1591, "phase": "fall", "scale": 0.35, "note": { "zh": "通迪比战役败亡", "en": "Battle of Tondibi" } }
+      ]
+    },
+    {
+      "id": "maya",
+      "name": { "zh": "玛雅古典城邦", "en": "Classic Maya" },
+      "lane": "am", "color": "#5f7a5a", "from": 250, "to": 900, "peak": [600, 790], "split": 800,
+      "capital": [17.22, -89.62, "蒂卡尔", "Tikal"],
+      "core": [17.5, -89.5, 4.0, 3.8],
+      "predecessors": [], "successors": [],
+      "endCause": "fragmentation",
+      "endNote": { "zh": "干旱与战争导致低地城邦衰弃", "en": "Classic Maya collapse" },
+      "stages": [
+        { "year": 250, "phase": "founding", "scale": 0.7, "note": { "zh": "蒂卡尔等城邦兴起", "en": "Classic era begins" } },
+        { "year": 700, "phase": "peak", "scale": 1.0, "note": { "zh": "天文历法与神庙极盛", "en": "Height of city-states" } },
+        { "year": 900, "phase": "fall", "scale": 0.35, "note": { "zh": "古典低地城邦废弃", "en": "Lowland collapse" } }
+      ]
+    },
+    {
+      "id": "aztec",
+      "name": { "zh": "阿兹特克帝国", "en": "Aztec Empire" },
+      "lane": "am", "color": "#7c5f48", "from": 1428, "to": 1521, "peak": [1486, 1519], "split": null,
+      "capital": [19.43, -99.13, "特诺奇蒂特兰", "Tenochtitlan"],
+      "core": [19.0, -98.2, 4.5, 3.0],
+      "predecessors": [], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "科尔特斯联军攻陷首都", "en": "Spanish conquest (1521)" },
+      "stages": [
+        { "year": 1428, "phase": "founding", "scale": 0.7, "note": { "zh": "三城同盟确立", "en": "Triple Alliance" } },
+        { "year": 1502, "phase": "peak", "scale": 1.02, "note": { "zh": "掌控墨西哥高原", "en": "Imperial zenith" } },
+        { "year": 1521, "phase": "fall", "scale": 0.3, "note": { "zh": "首都陷落", "en": "Fall of Tenochtitlan" } }
+      ]
+    },
+    {
+      "id": "inca",
+      "name": { "zh": "印加帝国", "en": "Inca Empire" },
+      "lane": "am", "color": "#9a6c3a", "from": 1438, "to": 1533, "peak": [1493, 1527], "split": 1529,
+      "capital": [-13.53, -71.97, "库斯科", "Cusco"],
+      "core": [-15.0, -73.0, 5.5, 14.0],
+      "predecessors": [], "successors": [],
+      "endCause": "conquest",
+      "endNote": { "zh": "皮萨罗趁内战征服印加", "en": "Spanish conquest (1533)" },
+      "stages": [
+        { "year": 1438, "phase": "founding", "scale": 0.6, "note": { "zh": "帕查库蒂开启扩张", "en": "Inca expansion begins" } },
+        { "year": 1520, "phase": "peak", "scale": 1.08, "note": { "zh": "安第斯山路网极盛", "en": "Andean road peak" } },
+        { "year": 1533, "phase": "fall", "scale": 0.3, "note": { "zh": "阿塔瓦尔帕遇害", "en": "End of Inca state" } }
+      ]
+    },
+    {
+      "id": "usa",
+      "name": { "zh": "美利坚合众国", "en": "United States" },
+      "lane": "am", "color": "#456488", "from": 1776, "to": 2026, "peak": [1945, 2026], "split": 1861,
+      "capital": [38.9, -77.04, "华盛顿", "Washington, D.C."],
+      "core": [39.0, -98.0, 22.0, 10.5],
+      "predecessors": [], "successors": [],
+      "endCause": "ongoing",
+      "endNote": { "zh": "存续中", "en": "Ongoing" },
+      "stages": [
+        { "year": 1776, "phase": "founding", "scale": 0.45, "note": { "zh": "十三殖民地独立宣言", "en": "Declaration of Independence" } },
+        { "year": 1865, "phase": "expansion", "scale": 0.92, "note": { "zh": "南北战争结束，联邦稳固", "en": "Post-Civil War union" } },
+        { "year": 1945, "phase": "peak", "scale": 1.05, "note": { "zh": "战后全球超级大国", "en": "Global superpower" } }
+      ]
+    }
+  ]
+}
