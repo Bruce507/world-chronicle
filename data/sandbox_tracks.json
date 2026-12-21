@@ -5,434 +5,3949 @@
     "treasure-ship": {
       "id": "treasure-ship",
       "category": "naval",
-      "name": { "zh": "明代宝船（多桅硬帆）", "en": "Ming Treasure Ship" },
+      "name": {
+        "zh": "明代宝船（多桅硬帆）",
+        "en": "Ming Treasure Ship"
+      },
       "minYear": 1368,
       "maxYear": 1644,
       "spriteUrl": null,
-      "spec": { "zh": "宽体多桅竹骨横肋硬帆，用于远洋朝贡与示威航行。注：《明史》记“修四十四丈”，现代造船史界对大船实际尺度存在较大争议。", "en": "Multi-masted battened-lug junk. Note: Ming History cites 44 zhang, though modern naval historians debate actual hull length." }
+      "spec": {
+        "zh": "宽体多桅竹骨横肋硬帆，用于远洋朝贡与示威航行。注：《明史》记“修四十四丈”，现代造船史界对大船实际尺度存在较大争议。",
+        "en": "Multi-masted battened-lug junk. Note: Ming History cites 44 zhang, though modern naval historians debate actual hull length."
+      },
+      "sublayer": "cold",
+      "rangeClass": "naval"
     },
     "fuchuan": {
       "id": "fuchuan",
       "category": "naval",
-      "name": { "zh": "明代福船（伴航战船）", "en": "Fuchuan Escort Vessel" },
+      "name": {
+        "zh": "明代福船（伴航战船）",
+        "en": "Fuchuan Escort Vessel"
+      },
       "minYear": 1000,
       "maxYear": 1850,
       "spriteUrl": null,
-      "spec": { "zh": "尖底高艏双至三桅海船，吃水较深、抗风浪强，适合护航与远洋分遣。", "en": "Deep-V keeled, high-bowed escort ship suited for rough blue-water patrols and detachments." }
+      "spec": {
+        "zh": "尖底高艏双至三桅海船，吃水较深、抗风浪强，适合护航与远洋分遣。",
+        "en": "Deep-V keeled, high-bowed escort ship suited for rough blue-water patrols and detachments."
+      },
+      "sublayer": "cold",
+      "rangeClass": "naval"
     },
     "carrack": {
       "id": "carrack",
       "category": "naval",
-      "name": { "zh": "卡拉克大帆船", "en": "Carrack (Nao)" },
+      "name": {
+        "zh": "卡拉克大帆船",
+        "en": "Carrack (Nao)"
+      },
       "minYear": 1400,
       "maxYear": 1650,
       "spriteUrl": null,
-      "spec": { "zh": "高大艏尾楼、横帆为主的三桅远洋货战船，代表为圣玛丽亚号与维多利亚号。", "en": "High-castled, square-rigged ocean ship exemplified by Santa María and Victoria." }
+      "spec": {
+        "zh": "高大艏尾楼、横帆为主的三桅远洋货战船，代表为圣玛丽亚号与维多利亚号。",
+        "en": "High-castled, square-rigged ocean ship exemplified by Santa María and Victoria."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "naval"
     },
     "caravel": {
       "id": "caravel",
       "category": "naval",
-      "name": { "zh": "卡拉维尔轻帆船", "en": "Caravel" },
+      "name": {
+        "zh": "卡拉维尔轻帆船",
+        "en": "Caravel"
+      },
       "minYear": 1430,
       "maxYear": 1650,
       "spriteUrl": null,
-      "spec": { "zh": "轻捷浅吃水，配拉丁三角帆便于逆风抢航，代表为尼尼亚号与平塔号。", "en": "Nimble shallow-draft vessel with lateen sails able to tack windward (Niña, Pinta)." }
+      "spec": {
+        "zh": "轻捷浅吃水，配拉丁三角帆便于逆风抢航，代表为尼尼亚号与平塔号。",
+        "en": "Nimble shallow-draft vessel with lateen sails able to tack windward (Niña, Pinta)."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "naval"
     },
     "ottoman-bombard": {
       "id": "ottoman-bombard",
       "category": "artillery",
-      "name": { "zh": "乌尔班巨炮阵地", "en": "Urban Super-Bombard" },
+      "name": {
+        "zh": "乌尔班巨炮阵地",
+        "en": "Urban Super-Bombard"
+      },
       "minYear": 1440,
       "maxYear": 1650,
       "spriteUrl": null,
-      "spec": { "zh": "早期青铜铸造超重型臼炮，发射石弹轰击砖石城墙，标志着冷热兵器交替转折。", "en": "Cast-bronze siege bombard firing heavy stone shot — a watershed in gunpowder warfare." }
+      "spec": {
+        "zh": "早期青铜铸造超重型臼炮，发射石弹轰击砖石城墙，标志着冷热兵器交替转折。",
+        "en": "Cast-bronze siege bombard firing heavy stone shot — a watershed in gunpowder warfare."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "artillery"
     },
     "ottoman-galley": {
       "id": "ottoman-galley",
       "category": "naval",
-      "name": { "zh": "奥斯曼桨帆战舰", "en": "Ottoman Galley" },
+      "name": {
+        "zh": "奥斯曼桨帆战舰",
+        "en": "Ottoman Galley"
+      },
       "minYear": 1300,
       "maxYear": 1750,
       "spriteUrl": null,
-      "spec": { "zh": "狭长低舷桨帆船，1453 年曾借油脂滚木自陆路拖越佩拉山绕过金角湾铁链。", "en": "Long oared warship famously hauled overland on greased logs into the Golden Horn in 1453." }
+      "spec": {
+        "zh": "狭长低舷桨帆船，1453 年曾借油脂滚木自陆路拖越佩拉山绕过金角湾铁链。",
+        "en": "Long oared warship famously hauled overland on greased logs into the Golden Horn in 1453."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "naval"
     },
     "janissary-corps": {
       "id": "janissary-corps",
       "category": "land",
-      "name": { "zh": "耶尼切里军团", "en": "Janissary Corps" },
+      "name": {
+        "zh": "耶尼切里军团",
+        "en": "Janissary Corps"
+      },
       "minYear": 1440,
       "maxYear": 1826,
       "spriteUrl": null,
-      "spec": { "zh": "奥斯曼常备精锐步兵，与早期火铳及攻城炮兵协同突击圣罗马努斯门缺口。", "en": "Standing Ottoman elite infantry pairing early firearms and assault tactics with siege guns." }
+      "spec": {
+        "zh": "奥斯曼常备精锐步兵，与早期火铳及攻城炮兵协同突击圣罗马努斯门缺口。",
+        "en": "Standing Ottoman elite infantry pairing early firearms and assault tactics with siege guns."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "musket"
     },
     "byzantine-garrison": {
       "id": "byzantine-garrison",
       "category": "land",
-      "name": { "zh": "拜占庭守军", "en": "Byzantine Garrison" },
+      "name": {
+        "zh": "拜占庭守军",
+        "en": "Byzantine Garrison"
+      },
       "minYear": 395,
       "maxYear": 1453,
       "spriteUrl": null,
-      "spec": { "zh": "依托狄奥多西三重城墙与金角湾铁链坚守，兵力约七千余人。", "en": "Roughly 7,000 defenders holding the Theodosian triple walls and Golden Horn boom." }
+      "spec": {
+        "zh": "依托狄奥多西三重城墙与金角湾铁链坚守，兵力约七千余人。",
+        "en": "Roughly 7,000 defenders holding the Theodosian triple walls and Golden Horn boom."
+      },
+      "sublayer": "cold",
+      "rangeClass": "melee"
     },
     "pilgrim-caravan": {
       "id": "pilgrim-caravan",
       "category": "land",
-      "name": { "zh": "求法驼马队", "en": "Pilgrim Caravan" },
+      "name": {
+        "zh": "求法驼马队",
+        "en": "Pilgrim Caravan"
+      },
       "minYear": 200,
       "maxYear": 1500,
       "spriteUrl": null,
-      "spec": { "zh": "西行轻装独行与绿洲商旅结伴，归程据载以二十匹白马驮负梵文佛经 657 部返长安。", "en": "Silk Road pilgrim band; returned east with 20 horses carrying 657 Sanskrit scriptures." }
+      "spec": {
+        "zh": "西行轻装独行与绿洲商旅结伴，归程据载以二十匹白马驮负梵文佛经 657 部返长安。",
+        "en": "Silk Road pilgrim band; returned east with 20 horses carrying 657 Sanskrit scriptures."
+      },
+      "sublayer": "cold",
+      "rangeClass": "melee"
     },
     "tank": {
       "id": "tank",
       "category": "land",
-      "name": { "zh": "早期/现代坦克", "en": "Tank" },
+      "name": {
+        "zh": "早期/现代坦克",
+        "en": "Tank"
+      },
       "minYear": 1916,
       "maxYear": 2026,
       "spriteUrl": null,
-      "spec": { "zh": "一战索姆河首现的履带装甲战车（错代检查基线）。", "en": "Tracked armored fighting vehicle (first deployed 1916)." }
+      "spec": {
+        "zh": "一战索姆河首现的履带装甲战车（错代检查基线）。",
+        "en": "Tracked armored fighting vehicle (first deployed 1916)."
+      },
+      "sublayer": "gunpowder",
+      "rangeClass": "artillery"
     },
     "matchlock-eu": {
       "id": "matchlock-eu",
       "category": "land",
-      "name": { "zh": "欧洲火绳枪", "en": "European Matchlock" },
+      "name": {
+        "zh": "欧洲火绳枪",
+        "en": "European Matchlock"
+      },
       "minYear": 1450,
       "maxYear": 1720,
       "spriteUrl": null,
-      "spec": { "zh": "15 世纪中叶后于欧洲普及，常与长矛方阵协同（错代检查基线）。", "en": "Early European matchlock paired with pike formations." }
+      "spec": {
+        "zh": "15 世纪中叶后于欧洲普及，常与长矛方阵协同（错代检查基线）。",
+        "en": "Early European matchlock paired with pike formations."
+      },
+      "sublayer": "transitional",
+      "rangeClass": "musket"
     },
     "counterweight-trebuchet": {
       "id": "counterweight-trebuchet",
       "category": "artillery",
-      "name": { "zh": "配重投石机", "en": "Counterweight Trebuchet" },
+      "name": {
+        "zh": "配重投石机",
+        "en": "Counterweight Trebuchet"
+      },
       "minYear": 1150,
       "maxYear": 1550,
-      "forbidRegions": ["am"],
+      "forbidRegions": [
+        "am"
+      ],
       "spriteUrl": null,
-      "spec": { "zh": "欧亚中世纪重型攻城抛石器械，美洲前哥伦布时期不存在（错代检查基线）。", "en": "Medieval Eurasian siege engine; absent in pre-Columbian Americas." }
+      "spec": {
+        "zh": "欧亚中世纪重型攻城抛石器械，美洲前哥伦布时期不存在（错代检查基线）。",
+        "en": "Medieval Eurasian siege engine; absent in pre-Columbian Americas."
+      },
+      "sublayer": "cold",
+      "rangeClass": "artillery"
+    },
+    "mongol-horse-archer": {
+      "id": "mongol-horse-archer",
+      "category": "cavalry",
+      "sublayer": "cold",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "蒙古骑射手",
+        "en": "Mongol Horse Archer"
+      },
+      "minYear": 1200,
+      "maxYear": 1500,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "复合角弓与高机动双马轮换，擅长佯败诱敌与大纵深两翼包抄。",
+        "en": "Composite bow cavalry excelling at feigned retreats and deep envelopment."
+      }
+    },
+    "heavy-knight": {
+      "id": "heavy-knight",
+      "category": "cavalry",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "西欧重甲骑士",
+        "en": "European Heavy Knight"
+      },
+      "minYear": 1000,
+      "maxYear": 1560,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "锁子甲、鸢盾与骑枪重装冲击编队，配合步兵围城。",
+        "en": "Armored lance cavalry with kite shields forming the shock arm of medieval armies."
+      }
+    },
+    "siege-tower-mangonel": {
+      "id": "siege-tower-mangonel",
+      "category": "artillery",
+      "sublayer": "cold",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "木构攻城塔与人力抛石机",
+        "en": "Siege Tower & Mangonel"
+      },
+      "minYear": -400,
+      "maxYear": 1450,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "1099 年耶路撒冷围城使用木构攻城塔与人力抛石机（区别于 1150 年后普及的配重投石机）。",
+        "en": "Timber siege towers and traction mangonels used in 1099 (pre-counterweight trebuchet)."
+      }
+    },
+    "musket-line": {
+      "id": "musket-line",
+      "category": "land",
+      "sublayer": "gunpowder",
+      "rangeClass": "musket",
+      "name": {
+        "zh": "线列燧发枪方阵",
+        "en": "Musket Line & Square"
+      },
+      "minYear": 1680,
+      "maxYear": 1865,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "横队齐射火力输出，遭遇重骑兵冲锋时迅速变阵为空心方阵刺刀拒马。",
+        "en": "Flintlock volley line able to form anti-cavalry bayonet squares."
+      }
+    },
+    "heavy-cavalry": {
+      "id": "heavy-cavalry",
+      "category": "cavalry",
+      "sublayer": "gunpowder",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "近世胸甲重骑兵",
+        "en": "Cuirassier Heavy Cavalry"
+      },
+      "minYear": 1600,
+      "maxYear": 1918,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "铁质胸甲冲击骑兵，负责撕开松动步兵阵线与追击。",
+        "en": "Armored shock cavalry deployed to shatter weakened lines."
+      }
+    },
+    "field-artillery": {
+      "id": "field-artillery",
+      "category": "artillery",
+      "sublayer": "gunpowder",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "线列野战炮兵连",
+        "en": "Field Artillery Battery"
+      },
+      "minYear": 1700,
+      "maxYear": 1890,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "前装青铜野战炮发射实心弹与霰弹，形成扇形火力覆盖区。",
+        "en": "Bronze field guns firing roundshot and canister in sweeping arcs."
+      }
+    },
+    "trench-infantry": {
+      "id": "trench-infantry",
+      "category": "land",
+      "sublayer": "gunpowder",
+      "rangeClass": "musket",
+      "name": {
+        "zh": "一战堑壕机枪阵地",
+        "en": "Trench & Machine-Gun Unit"
+      },
+      "minYear": 1914,
+      "maxYear": 1918,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "锯齿形深壕、混凝土堡垒与铁丝网交叉火力构成的工业化消耗防线。",
+        "en": "Zigzag trenches, barbed wire, and interlocking machine-gun fire."
+      }
+    },
+    "heavy-howitzer": {
+      "id": "heavy-howitzer",
+      "category": "artillery",
+      "sublayer": "gunpowder",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "工业化重炮徐进弹幕",
+        "en": "Heavy Howitzer Barrage"
+      },
+      "minYear": 1914,
+      "maxYear": 1945,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "大口径榴弹炮连续推进弹幕掩护步兵突击，凡尔登发射炮弹逾千万发。",
+        "en": "Creeping artillery barrage paving infantry assaults across no-man's land."
+      }
+    },
+    "carrier-group": {
+      "id": "carrier-group",
+      "category": "naval",
+      "sublayer": "gunpowder",
+      "rangeClass": "air",
+      "name": {
+        "zh": "二战航母机动舰队",
+        "en": "Carrier Task Force"
+      },
+      "minYear": 1935,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "平直飞行甲板航空母舰为核心，海战主决胜距离扩展至数百公里超视距。",
+        "en": "Fleet carrier core projecting decisive naval power beyond the horizon."
+      }
+    },
+    "dive-bomber": {
+      "id": "dive-bomber",
+      "category": "air",
+      "sublayer": "gunpowder",
+      "rangeClass": "air",
+      "name": {
+        "zh": "舰载俯冲/鱼雷机群",
+        "en": "Carrier Dive Bombers"
+      },
+      "minYear": 1935,
+      "maxYear": 1955,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "自航母起飞实施超视距精密俯冲投弹与低空鱼雷突击。",
+        "en": "Carrier-launched dive and torpedo bombers executing precision strikes."
+      }
+    },
+    "b29-bomber": {
+      "id": "b29-bomber",
+      "category": "air",
+      "sublayer": "gunpowder",
+      "rangeClass": "strategic",
+      "name": {
+        "zh": "B-29 远程战略轰炸机",
+        "en": "B-29 Heavy Bomber"
+      },
+      "minYear": 1944,
+      "maxYear": 1960,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "增压四发远程重轰炸机（仅作客观历史航迹与纪念标注，不含炫酷特效）。",
+        "en": "Long-range pressurized four-engine bomber (historical memorial record)."
+      }
     }
   },
   "demos": {
     "zheng-hes-voyages": {
-      "title": { "zh": "郑和下西洋 · 宝船船队", "en": "Zheng He's Voyages" },
-      "spanLabel": { "zh": "1405年7月 — 1433年7月", "en": "Jul 1405 — Jul 1433" },
+      "title": {
+        "zh": "郑和下西洋 · 宝船船队",
+        "en": "Zheng He's Voyages"
+      },
+      "spanLabel": {
+        "zh": "1405年7月 — 1433年7月",
+        "en": "Jul 1405 — Jul 1433"
+      },
       "durationSec": 40,
-      "camera": [12, 82, 1.85],
+      "camera": [
+        12,
+        82,
+        1.85
+      ],
       "chapters": [
-        { "t": 0.0, "date": { "zh": "1405年7月", "en": "Jul 1405" }, "title": { "zh": "龙江启航", "en": "Sail from Nanjing" }, "caption": { "zh": "约 62 艘主力大船与护航船队自苏州刘家港出海。", "en": "Main fleet departs the Yangtze estuary." }, "focus": [22, 114, 2.2] },
-        { "t": 0.25, "date": { "zh": "1406年", "en": "1406" }, "title": { "zh": "满剌加中转", "en": "Malacca Hub" }, "caption": { "zh": "依托季风经占城、爪哇，建立马六甲补给官厂。", "en": "Monsoon staging hub along the Strait of Malacca." }, "focus": [8, 102, 2.3] },
-        { "t": 0.55, "date": { "zh": "1407年", "en": "1407" }, "title": { "zh": "横渡印度洋", "en": "Calicut & Ceylon" }, "caption": { "zh": "抵达古里（卡利卡特），连接印度洋贸易网络。", "en": "Fleet calls at Ceylon and Calicut." }, "focus": [11, 78, 2.1] },
-        { "t": 0.8, "date": { "zh": "1417–1433", "en": "1417–1433" }, "title": { "zh": "忽鲁谟斯与东非", "en": "Hormuz & East Africa" }, "caption": { "zh": "分遣船队远达木骨都束、麻林迪，确立朝贡与商贸往来。", "en": "Detachments reach Hormuz, Mogadishu, and Malindi." }, "focus": [9, 60, 1.9] }
+        {
+          "t": 0,
+          "date": {
+            "zh": "1405年7月",
+            "en": "Jul 1405"
+          },
+          "title": {
+            "zh": "龙江启航",
+            "en": "Sail from Nanjing"
+          },
+          "caption": {
+            "zh": "约 62 艘主力大船与护航船队自苏州刘家港出海。",
+            "en": "Main fleet departs the Yangtze estuary."
+          },
+          "focus": [
+            22,
+            114,
+            2.2
+          ]
+        },
+        {
+          "t": 0.25,
+          "date": {
+            "zh": "1406年",
+            "en": "1406"
+          },
+          "title": {
+            "zh": "满剌加中转",
+            "en": "Malacca Hub"
+          },
+          "caption": {
+            "zh": "依托季风经占城、爪哇，建立马六甲补给官厂。",
+            "en": "Monsoon staging hub along the Strait of Malacca."
+          },
+          "focus": [
+            8,
+            102,
+            2.3
+          ]
+        },
+        {
+          "t": 0.55,
+          "date": {
+            "zh": "1407年",
+            "en": "1407"
+          },
+          "title": {
+            "zh": "横渡印度洋",
+            "en": "Calicut & Ceylon"
+          },
+          "caption": {
+            "zh": "抵达古里（卡利卡特），连接印度洋贸易网络。",
+            "en": "Fleet calls at Ceylon and Calicut."
+          },
+          "focus": [
+            11,
+            78,
+            2.1
+          ]
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "1417–1433",
+            "en": "1417–1433"
+          },
+          "title": {
+            "zh": "忽鲁谟斯与东非",
+            "en": "Hormuz & East Africa"
+          },
+          "caption": {
+            "zh": "分遣船队远达木骨都束、麻林迪，确立朝贡与商贸往来。",
+            "en": "Detachments reach Hormuz, Mogadishu, and Malindi."
+          },
+          "focus": [
+            9,
+            60,
+            1.9
+          ]
+        }
       ],
       "waypoints": [
-        { "at": 0.0, "lat": 32.06, "lon": 118.8, "name": { "zh": "南京 · 龙江", "en": "Nanjing" } },
-        { "at": 0.18, "lat": 12.24, "lon": 109.19, "name": { "zh": "占城", "en": "Champa" } },
-        { "at": 0.30, "lat": 2.2, "lon": 102.25, "name": { "zh": "满剌加", "en": "Malacca" } },
-        { "at": 0.50, "lat": 6.93, "lon": 79.85, "name": { "zh": "锡兰", "en": "Ceylon" } },
-        { "at": 0.62, "lat": 11.25, "lon": 75.78, "name": { "zh": "古里", "en": "Calicut" } },
-        { "at": 0.82, "lat": 27.07, "lon": 56.45, "name": { "zh": "忽鲁谟斯", "en": "Hormuz" } },
-        { "at": 0.90, "lat": 2.05, "lon": 45.32, "name": { "zh": "木骨都束", "en": "Mogadishu" } }
+        {
+          "at": 0,
+          "lat": 32.06,
+          "lon": 118.8,
+          "name": {
+            "zh": "南京 · 龙江",
+            "en": "Nanjing"
+          }
+        },
+        {
+          "at": 0.18,
+          "lat": 12.24,
+          "lon": 109.19,
+          "name": {
+            "zh": "占城",
+            "en": "Champa"
+          }
+        },
+        {
+          "at": 0.3,
+          "lat": 2.2,
+          "lon": 102.25,
+          "name": {
+            "zh": "满剌加",
+            "en": "Malacca"
+          }
+        },
+        {
+          "at": 0.5,
+          "lat": 6.93,
+          "lon": 79.85,
+          "name": {
+            "zh": "锡兰",
+            "en": "Ceylon"
+          }
+        },
+        {
+          "at": 0.62,
+          "lat": 11.25,
+          "lon": 75.78,
+          "name": {
+            "zh": "古里",
+            "en": "Calicut"
+          }
+        },
+        {
+          "at": 0.82,
+          "lat": 27.07,
+          "lon": 56.45,
+          "name": {
+            "zh": "忽鲁谟斯",
+            "en": "Hormuz"
+          }
+        },
+        {
+          "at": 0.9,
+          "lat": 2.05,
+          "lon": 45.32,
+          "name": {
+            "zh": "木骨都束",
+            "en": "Mogadishu"
+          }
+        }
       ],
       "entities": [
         {
           "id": "zh-main",
-          "name": { "zh": "郑和主力船队", "en": "Zheng He Main Fleet" },
+          "name": {
+            "zh": "郑和主力船队",
+            "en": "Zheng He Main Fleet"
+          },
           "archetype": "treasure-ship",
           "faction": "ming",
           "color": "#a83e2c",
-          "commander": { "zh": "郑和 / 王景弘", "en": "Zheng He / Wang Jinghong" },
-          "count": { "zh": "主力约 62 艘 · 27,800 人", "en": "~62 main ships · 27,800 crew" },
-          "countBasis": { "zh": "通说（《明史》）", "en": "Traditional (Ming History)" },
-          "origin": { "zh": "南京龙江", "en": "Nanjing" },
-          "dest": { "zh": "忽鲁谟斯", "en": "Hormuz" },
+          "commander": {
+            "zh": "郑和 / 王景弘",
+            "en": "Zheng He / Wang Jinghong"
+          },
+          "count": {
+            "zh": "主力约 62 艘 · 27,800 人",
+            "en": "~62 main ships · 27,800 crew"
+          },
+          "countBasis": {
+            "zh": "通说（《明史》）",
+            "en": "Traditional (Ming History)"
+          },
+          "origin": {
+            "zh": "南京龙江",
+            "en": "Nanjing"
+          },
+          "dest": {
+            "zh": "忽鲁谟斯",
+            "en": "Hormuz"
+          },
           "certainty": "probable",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "pts": [
-            [0.0, 32.06, 118.8], [0.06, 31.5, 122.4], [0.14, 21.5, 116.5],
-            [0.20, 12.24, 109.19], [0.30, 2.2, 102.25], [0.40, 5.5, 95.3],
-            [0.50, 6.93, 79.85], [0.62, 11.25, 75.78], [0.74, 20.0, 66.5],
-            [0.84, 26.8, 56.6], [1.0, 27.07, 56.45]
+            [
+              0,
+              32.06,
+              118.8
+            ],
+            [
+              0.06,
+              31.5,
+              122.4
+            ],
+            [
+              0.14,
+              21.5,
+              116.5
+            ],
+            [
+              0.2,
+              12.24,
+              109.19
+            ],
+            [
+              0.3,
+              2.2,
+              102.25
+            ],
+            [
+              0.4,
+              5.5,
+              95.3
+            ],
+            [
+              0.5,
+              6.93,
+              79.85
+            ],
+            [
+              0.62,
+              11.25,
+              75.78
+            ],
+            [
+              0.74,
+              20,
+              66.5
+            ],
+            [
+              0.84,
+              26.8,
+              56.6
+            ],
+            [
+              1,
+              27.07,
+              56.45
+            ]
           ],
-          "note": { "zh": "各次航程略有差异，本线示意主力北印度洋主干航线（通说虚线）。", "en": "Representative trunk route across seven voyages (probable)." }
+          "note": {
+            "zh": "各次航程略有差异，本线示意主力北印度洋主干航线（通说虚线）。",
+            "en": "Representative trunk route across seven voyages (probable)."
+          }
         },
         {
           "id": "zh-africa",
-          "name": { "zh": "东非分遣舰队", "en": "East Africa Detachment" },
+          "name": {
+            "zh": "东非分遣舰队",
+            "en": "East Africa Detachment"
+          },
           "archetype": "fuchuan",
           "faction": "ming",
           "color": "#c27a2e",
-          "commander": { "zh": "分遣正副使", "en": "Squadron Envoys" },
-          "count": { "zh": "分遣数艘", "en": "Several escort ships" },
-          "countBasis": { "zh": "史料综合推断", "en": "Composite sources" },
-          "origin": { "zh": "古里", "en": "Calicut" },
-          "dest": { "zh": "木骨都束", "en": "Mogadishu" },
+          "commander": {
+            "zh": "分遣正副使",
+            "en": "Squadron Envoys"
+          },
+          "count": {
+            "zh": "分遣数艘",
+            "en": "Several escort ships"
+          },
+          "countBasis": {
+            "zh": "史料综合推断",
+            "en": "Composite sources"
+          },
+          "origin": {
+            "zh": "古里",
+            "en": "Calicut"
+          },
+          "dest": {
+            "zh": "木骨都束",
+            "en": "Mogadishu"
+          },
           "certainty": "probable",
           "appearAt": 0.62,
           "pts": [
-            [0.62, 11.25, 75.78], [0.75, 12.78, 45.03], [0.88, 2.05, 45.32], [1.0, -3.22, 40.12]
+            [
+              0.62,
+              11.25,
+              75.78
+            ],
+            [
+              0.75,
+              12.78,
+              45.03
+            ],
+            [
+              0.88,
+              2.05,
+              45.32
+            ],
+            [
+              1,
+              -3.22,
+              40.12
+            ]
           ],
-          "note": { "zh": "自古里分航至亚丁、木骨都束与麻林迪。", "en": "Branch fleet reaching Aden, Mogadishu, and Malindi." }
+          "note": {
+            "zh": "自古里分航至亚丁、木骨都束与麻林迪。",
+            "en": "Branch fleet reaching Aden, Mogadishu, and Malindi."
+          }
         }
-      ]
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·远洋航海",
+          "en": "Cold-Era Maritime"
+        },
+        "doctrine": {
+          "zh": "宝船主力 + 福船护航分遣",
+          "en": "Treasure-ship flagship & escort"
+        },
+        "sequence": {
+          "zh": "季风编队出航 → 枢纽补给 → 分遣远航",
+          "en": "Monsoon convoy → staging hub → detachments"
+        },
+        "fixtureNote": {
+          "zh": "七处主要港口驿站按时间顺序点亮",
+          "en": "Seven staged maritime waypoints"
+        },
+        "memorial": false
+      }
     },
     "columbus-reaches-the-americas": {
-      "title": { "zh": "哥伦布首航 · 三船对照", "en": "Columbus's First Voyage" },
-      "spanLabel": { "zh": "1492年8月3日 — 1493年3月15日", "en": "Aug 3, 1492 — Mar 15, 1493" },
+      "title": {
+        "zh": "哥伦布首航 · 三船对照",
+        "en": "Columbus's First Voyage"
+      },
+      "spanLabel": {
+        "zh": "1492年8月3日 — 1493年3月15日",
+        "en": "Aug 3, 1492 — Mar 15, 1493"
+      },
       "durationSec": 36,
-      "camera": [26, -42, 1.9],
+      "camera": [
+        26,
+        -42,
+        1.9
+      ],
       "chapters": [
-        { "t": 0.0, "date": { "zh": "1492年8月3日", "en": "Aug 3, 1492" }, "title": { "zh": "帕洛斯启航", "en": "Depart Palos" }, "caption": { "zh": "一艘卡拉克旗舰与两艘卡拉维尔轻帆船南下加那利。", "en": "One carrack flagship and two caravels leave Spain." }, "focus": [33, -12, 2.5] },
-        { "t": 0.22, "date": { "zh": "1492年9月6日", "en": "Sep 6, 1492" }, "title": { "zh": "改帆西渡", "en": "Leave Canaries" }, "caption": { "zh": "将尼尼亚号改挂方帆，乘信风横渡未知大西洋。", "en": "Catch the northeast trade winds west." }, "focus": [27, -34, 2.0] },
-        { "t": 0.55, "date": { "zh": "1492年10月12日", "en": "Oct 12, 1492" }, "title": { "zh": "抵达圣萨尔瓦多", "en": "San Salvador" }, "caption": { "zh": "抵达巴哈马与古巴、伊斯帕尼奥拉岛。", "en": "Landfall in the Bahamas and Hispaniola." }, "focus": [22, -72, 2.6] },
-        { "t": 0.76, "date": { "zh": "1492年12月—1493年3月", "en": "Dec 1492–Mar 1493" }, "title": { "zh": "旗舰搁浅与返航", "en": "Wreck & Return" }, "caption": { "zh": "圣玛丽亚号圣诞夜触礁，尼尼亚与平塔号乘西风带归西班牙。", "en": "Santa María runs aground; caravels sail home." }, "focus": [31, -40, 1.9] }
+        {
+          "t": 0,
+          "date": {
+            "zh": "1492年8月3日",
+            "en": "Aug 3, 1492"
+          },
+          "title": {
+            "zh": "帕洛斯启航",
+            "en": "Depart Palos"
+          },
+          "caption": {
+            "zh": "一艘卡拉克旗舰与两艘卡拉维尔轻帆船南下加那利。",
+            "en": "One carrack flagship and two caravels leave Spain."
+          },
+          "focus": [
+            33,
+            -12,
+            2.5
+          ]
+        },
+        {
+          "t": 0.22,
+          "date": {
+            "zh": "1492年9月6日",
+            "en": "Sep 6, 1492"
+          },
+          "title": {
+            "zh": "改帆西渡",
+            "en": "Leave Canaries"
+          },
+          "caption": {
+            "zh": "将尼尼亚号改挂方帆，乘信风横渡未知大西洋。",
+            "en": "Catch the northeast trade winds west."
+          },
+          "focus": [
+            27,
+            -34,
+            2
+          ]
+        },
+        {
+          "t": 0.55,
+          "date": {
+            "zh": "1492年10月12日",
+            "en": "Oct 12, 1492"
+          },
+          "title": {
+            "zh": "抵达圣萨尔瓦多",
+            "en": "San Salvador"
+          },
+          "caption": {
+            "zh": "抵达巴哈马与古巴、伊斯帕尼奥拉岛。",
+            "en": "Landfall in the Bahamas and Hispaniola."
+          },
+          "focus": [
+            22,
+            -72,
+            2.6
+          ]
+        },
+        {
+          "t": 0.76,
+          "date": {
+            "zh": "1492年12月—1493年3月",
+            "en": "Dec 1492–Mar 1493"
+          },
+          "title": {
+            "zh": "旗舰搁浅与返航",
+            "en": "Wreck & Return"
+          },
+          "caption": {
+            "zh": "圣玛丽亚号圣诞夜触礁，尼尼亚与平塔号乘西风带归西班牙。",
+            "en": "Santa María runs aground; caravels sail home."
+          },
+          "focus": [
+            31,
+            -40,
+            1.9
+          ]
+        }
       ],
       "waypoints": [
-        { "at": 0.0, "lat": 37.23, "lon": -6.89, "name": { "zh": "帕洛斯", "en": "Palos" } },
-        { "at": 0.20, "lat": 28.09, "lon": -17.11, "name": { "zh": "加那利群岛", "en": "Canaries" } },
-        { "at": 0.55, "lat": 24.05, "lon": -74.53, "name": { "zh": "圣萨尔瓦多", "en": "San Salvador" } },
-        { "at": 0.72, "lat": 19.72, "lon": -72.18, "name": { "zh": "圣诞夜搁浅", "en": "La Navidad" } },
-        { "at": 0.90, "lat": 37.74, "lon": -25.67, "name": { "zh": "亚速尔", "en": "Azores" } }
+        {
+          "at": 0,
+          "lat": 37.23,
+          "lon": -6.89,
+          "name": {
+            "zh": "帕洛斯",
+            "en": "Palos"
+          }
+        },
+        {
+          "at": 0.2,
+          "lat": 28.09,
+          "lon": -17.11,
+          "name": {
+            "zh": "加那利群岛",
+            "en": "Canaries"
+          }
+        },
+        {
+          "at": 0.55,
+          "lat": 24.05,
+          "lon": -74.53,
+          "name": {
+            "zh": "圣萨尔瓦多",
+            "en": "San Salvador"
+          }
+        },
+        {
+          "at": 0.72,
+          "lat": 19.72,
+          "lon": -72.18,
+          "name": {
+            "zh": "圣诞夜搁浅",
+            "en": "La Navidad"
+          }
+        },
+        {
+          "at": 0.9,
+          "lat": 37.74,
+          "lon": -25.67,
+          "name": {
+            "zh": "亚速尔",
+            "en": "Azores"
+          }
+        }
       ],
       "entities": [
         {
           "id": "col-santa-maria",
-          "name": { "zh": "圣玛丽亚号（旗舰）", "en": "Santa María (Flagship)" },
+          "name": {
+            "zh": "圣玛丽亚号（旗舰）",
+            "en": "Santa María (Flagship)"
+          },
           "archetype": "carrack",
           "faction": "castile",
           "color": "#8f3b2c",
-          "commander": { "zh": "克里斯托弗·哥伦布", "en": "Christopher Columbus" },
-          "count": { "zh": "1 艘 · 约 40 人", "en": "1 carrack · ~40 crew" },
-          "countBasis": { "zh": "航海日志（确证）", "en": "Ship log (confirmed)" },
-          "origin": { "zh": "帕洛斯", "en": "Palos" },
-          "dest": { "zh": "伊斯帕尼奥拉", "en": "Hispaniola" },
+          "commander": {
+            "zh": "克里斯托弗·哥伦布",
+            "en": "Christopher Columbus"
+          },
+          "count": {
+            "zh": "1 艘 · 约 40 人",
+            "en": "1 carrack · ~40 crew"
+          },
+          "countBasis": {
+            "zh": "航海日志（确证）",
+            "en": "Ship log (confirmed)"
+          },
+          "origin": {
+            "zh": "帕洛斯",
+            "en": "Palos"
+          },
+          "dest": {
+            "zh": "伊斯帕尼奥拉",
+            "en": "Hispaniola"
+          },
           "certainty": "confirmed",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "retireAt": 0.72,
           "pts": [
-            [0.0, 37.23, -6.89], [0.18, 28.09, -17.11], [0.36, 26.8, -46.0],
-            [0.55, 24.05, -74.53], [0.65, 21.1, -76.0], [0.72, 19.72, -72.18]
+            [
+              0,
+              37.23,
+              -6.89
+            ],
+            [
+              0.18,
+              28.09,
+              -17.11
+            ],
+            [
+              0.36,
+              26.8,
+              -46
+            ],
+            [
+              0.55,
+              24.05,
+              -74.53
+            ],
+            [
+              0.65,
+              21.1,
+              -76
+            ],
+            [
+              0.72,
+              19.72,
+              -72.18
+            ]
           ],
-          "note": { "zh": "高船楼方帆卡拉克，1492年12月25日在伊斯帕尼奥拉北岸触礁弃船。", "en": "High-castled carrack wrecked off Hispaniola on Dec 25, 1492." }
+          "note": {
+            "zh": "高船楼方帆卡拉克，1492年12月25日在伊斯帕尼奥拉北岸触礁弃船。",
+            "en": "High-castled carrack wrecked off Hispaniola on Dec 25, 1492."
+          }
         },
         {
           "id": "col-caravels",
-          "name": { "zh": "尼尼亚 / 平塔号", "en": "Niña & Pinta" },
+          "name": {
+            "zh": "尼尼亚 / 平塔号",
+            "en": "Niña & Pinta"
+          },
           "archetype": "caravel",
           "faction": "castile",
           "color": "#3d6a7c",
-          "commander": { "zh": "平松兄弟", "en": "Pinzón brothers" },
-          "count": { "zh": "2 艘 · 约 50 人", "en": "2 caravels · ~50 crew" },
-          "countBasis": { "zh": "航海日志（确证）", "en": "Ship log (confirmed)" },
-          "origin": { "zh": "帕洛斯", "en": "Palos" },
-          "dest": { "zh": "帕洛斯（返航）", "en": "Palos (return)" },
+          "commander": {
+            "zh": "平松兄弟",
+            "en": "Pinzón brothers"
+          },
+          "count": {
+            "zh": "2 艘 · 约 50 人",
+            "en": "2 caravels · ~50 crew"
+          },
+          "countBasis": {
+            "zh": "航海日志（确证）",
+            "en": "Ship log (confirmed)"
+          },
+          "origin": {
+            "zh": "帕洛斯",
+            "en": "Palos"
+          },
+          "dest": {
+            "zh": "帕洛斯（返航）",
+            "en": "Palos (return)"
+          },
           "certainty": "confirmed",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "pts": [
-            [0.0, 37.23, -6.89], [0.18, 28.09, -17.11], [0.36, 26.4, -47.0],
-            [0.55, 24.05, -74.53], [0.70, 19.9, -71.8], [0.80, 33.5, -54.0],
-            [0.90, 37.74, -25.67], [1.0, 37.23, -6.89]
+            [
+              0,
+              37.23,
+              -6.89
+            ],
+            [
+              0.18,
+              28.09,
+              -17.11
+            ],
+            [
+              0.36,
+              26.4,
+              -47
+            ],
+            [
+              0.55,
+              24.05,
+              -74.53
+            ],
+            [
+              0.7,
+              19.9,
+              -71.8
+            ],
+            [
+              0.8,
+              33.5,
+              -54
+            ],
+            [
+              0.9,
+              37.74,
+              -25.67
+            ],
+            [
+              1,
+              37.23,
+              -6.89
+            ]
           ],
-          "note": { "zh": "轻捷三角帆卡拉维尔，逆风机动性强，完成跨洋返航。", "en": "Nimble caravels that completed the return voyage to Spain." }
+          "note": {
+            "zh": "轻捷三角帆卡拉维尔，逆风机动性强，完成跨洋返航。",
+            "en": "Nimble caravels that completed the return voyage to Spain."
+          }
         }
-      ]
+      ],
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·大航海",
+          "en": "Transitional Maritime"
+        },
+        "doctrine": {
+          "zh": "卡拉克方帆旗舰 + 卡拉维尔三角帆",
+          "en": "Carrack flagship & caravels"
+        },
+        "sequence": {
+          "zh": "加那利改帆 → 信风西渡 → 触礁弃船/轻帆返航",
+          "en": "Re-rig → trade winds → return"
+        },
+        "fixtureNote": {
+          "zh": "实线确证大西洋往返航迹",
+          "en": "Confirmed Atlantic crossing log"
+        },
+        "memorial": false
+      }
     },
     "magellans-circumnavigation": {
-      "title": { "zh": "麦哲伦–埃尔卡诺环球航行", "en": "Magellan–Elcano Circumnavigation" },
-      "spanLabel": { "zh": "1519年9月20日 — 1522年9月6日", "en": "Sep 1519 — Sep 1522" },
+      "title": {
+        "zh": "麦哲伦–埃尔卡诺环球航行",
+        "en": "Magellan–Elcano Circumnavigation"
+      },
+      "spanLabel": {
+        "zh": "1519年9月20日 — 1522年9月6日",
+        "en": "Sep 1519 — Sep 1522"
+      },
       "durationSec": 44,
-      "camera": [4, 22, 1.15],
+      "camera": [
+        4,
+        22,
+        1.15
+      ],
       "chapters": [
-        { "t": 0.0, "date": { "zh": "1519年9月", "en": "Sep 1519" }, "title": { "zh": "五船启航", "en": "Five Ships Sail" }, "caption": { "zh": "约 270 人自圣卢卡尔出发寻找通往香料群岛的西航道。", "en": "Five carracks seek a western passage to the Spice Islands." }, "focus": [12, -28, 1.5] },
-        { "t": 0.28, "date": { "zh": "1520年11月", "en": "Nov 1520" }, "title": { "zh": "突破麦哲伦海峡", "en": "Magellan Strait" }, "caption": { "zh": "克服哗变与失船，穿越惊涛海峡进入太平洋。", "en": "Fleet threads the southern strait into the Pacific." }, "focus": [-45, -68, 2.2] },
-        { "t": 0.56, "date": { "zh": "1521年4月", "en": "Apr 1521" }, "title": { "zh": "宿务与麦哲伦殒命", "en": "Cebu & Mactan" }, "caption": { "zh": "横渡太平洋 99 天后抵宿务；麦哲伦阵亡于麦克坦岛。", "en": "After 99 days on the Pacific, Magellan falls at Mactan." }, "focus": [10, 128, 2.0] },
-        { "t": 0.78, "date": { "zh": "1522年9月6日", "en": "Sep 6, 1522" }, "title": { "zh": "维多利亚号归港", "en": "Victoria Returns" }, "caption": { "zh": "埃尔卡诺率仅存 1 艘维多利亚号与 18 人绕好望角返抵西班牙。", "en": "Elcano brings Victoria home with 18 survivors." }, "focus": [-15, 22, 1.4] }
+        {
+          "t": 0,
+          "date": {
+            "zh": "1519年9月",
+            "en": "Sep 1519"
+          },
+          "title": {
+            "zh": "五船启航",
+            "en": "Five Ships Sail"
+          },
+          "caption": {
+            "zh": "约 270 人自圣卢卡尔出发寻找通往香料群岛的西航道。",
+            "en": "Five carracks seek a western passage to the Spice Islands."
+          },
+          "focus": [
+            12,
+            -28,
+            1.5
+          ]
+        },
+        {
+          "t": 0.28,
+          "date": {
+            "zh": "1520年11月",
+            "en": "Nov 1520"
+          },
+          "title": {
+            "zh": "突破麦哲伦海峡",
+            "en": "Magellan Strait"
+          },
+          "caption": {
+            "zh": "克服哗变与失船，穿越惊涛海峡进入太平洋。",
+            "en": "Fleet threads the southern strait into the Pacific."
+          },
+          "focus": [
+            -45,
+            -68,
+            2.2
+          ]
+        },
+        {
+          "t": 0.56,
+          "date": {
+            "zh": "1521年4月",
+            "en": "Apr 1521"
+          },
+          "title": {
+            "zh": "宿务与麦哲伦殒命",
+            "en": "Cebu & Mactan"
+          },
+          "caption": {
+            "zh": "横渡太平洋 99 天后抵宿务；麦哲伦阵亡于麦克坦岛。",
+            "en": "After 99 days on the Pacific, Magellan falls at Mactan."
+          },
+          "focus": [
+            10,
+            128,
+            2
+          ]
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1522年9月6日",
+            "en": "Sep 6, 1522"
+          },
+          "title": {
+            "zh": "维多利亚号归港",
+            "en": "Victoria Returns"
+          },
+          "caption": {
+            "zh": "埃尔卡诺率仅存 1 艘维多利亚号与 18 人绕好望角返抵西班牙。",
+            "en": "Elcano brings Victoria home with 18 survivors."
+          },
+          "focus": [
+            -15,
+            22,
+            1.4
+          ]
+        }
       ],
       "waypoints": [
-        { "at": 0.0, "lat": 36.78, "lon": -6.35, "name": { "zh": "圣卢卡尔", "en": "Sanlúcar" } },
-        { "at": 0.30, "lat": -53.0, "lon": -70.9, "name": { "zh": "麦哲伦海峡", "en": "Magellan Strait" } },
-        { "at": 0.54, "lat": 13.44, "lon": 144.79, "name": { "zh": "关岛", "en": "Guam" } },
-        { "at": 0.62, "lat": 10.31, "lon": 123.89, "name": { "zh": "宿务 · 1521", "en": "Cebu" } },
-        { "at": 0.80, "lat": -34.36, "lon": 18.47, "name": { "zh": "好望角", "en": "Cape of Good Hope" } }
+        {
+          "at": 0,
+          "lat": 36.78,
+          "lon": -6.35,
+          "name": {
+            "zh": "圣卢卡尔",
+            "en": "Sanlúcar"
+          }
+        },
+        {
+          "at": 0.3,
+          "lat": -53,
+          "lon": -70.9,
+          "name": {
+            "zh": "麦哲伦海峡",
+            "en": "Magellan Strait"
+          }
+        },
+        {
+          "at": 0.54,
+          "lat": 13.44,
+          "lon": 144.79,
+          "name": {
+            "zh": "关岛",
+            "en": "Guam"
+          }
+        },
+        {
+          "at": 0.62,
+          "lat": 10.31,
+          "lon": 123.89,
+          "name": {
+            "zh": "宿务 · 1521",
+            "en": "Cebu"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": -34.36,
+          "lon": 18.47,
+          "name": {
+            "zh": "好望角",
+            "en": "Cape of Good Hope"
+          }
+        }
       ],
       "entities": [
         {
           "id": "mag-victoria",
-          "name": { "zh": "麦哲伦船队 → 维多利亚号", "en": "Magellan Fleet → Victoria" },
+          "name": {
+            "zh": "麦哲伦船队 → 维多利亚号",
+            "en": "Magellan Fleet → Victoria"
+          },
           "archetype": "carrack",
           "faction": "castile",
           "color": "#5b7191",
-          "commander": { "zh": "麦哲伦 / 埃尔卡诺", "en": "Magellan / Elcano" },
-          "count": { "zh": "5 艘 270 人 → 1 艘 18 人", "en": "5 ships (270) → 1 ship (18)" },
-          "countBasis": { "zh": "皮加费塔航行记（确证）", "en": "Pigafetta log (confirmed)" },
-          "origin": { "zh": "圣卢卡尔", "en": "Sanlúcar" },
-          "dest": { "zh": "圣卢卡尔（环球）", "en": "Sanlúcar (global)" },
+          "commander": {
+            "zh": "麦哲伦 / 埃尔卡诺",
+            "en": "Magellan / Elcano"
+          },
+          "count": {
+            "zh": "5 艘 270 人 → 1 艘 18 人",
+            "en": "5 ships (270) → 1 ship (18)"
+          },
+          "countBasis": {
+            "zh": "皮加费塔航行记（确证）",
+            "en": "Pigafetta log (confirmed)"
+          },
+          "origin": {
+            "zh": "圣卢卡尔",
+            "en": "Sanlúcar"
+          },
+          "dest": {
+            "zh": "圣卢卡尔（环球）",
+            "en": "Sanlúcar (global)"
+          },
           "certainty": "confirmed",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "pts": [
-            [0.0, 36.78, -6.35], [0.10, -22.9, -43.2], [0.22, -46.0, -64.0],
-            [0.30, -53.0, -70.9], [0.36, -42.0, -82.0], [0.43, -10.0, -135.0],
-            [0.48, 4.0, -172.0], [0.51, 8.0, 168.0], [0.54, 13.44, 144.79],
-            [0.62, 10.31, 123.89], [0.68, 0.78, 127.37], [0.74, -22.0, 72.0],
-            [0.80, -34.36, 18.47], [0.90, 14.9, -23.5], [1.0, 36.78, -6.35]
+            [
+              0,
+              36.78,
+              -6.35
+            ],
+            [
+              0.1,
+              -22.9,
+              -43.2
+            ],
+            [
+              0.22,
+              -46,
+              -64
+            ],
+            [
+              0.3,
+              -53,
+              -70.9
+            ],
+            [
+              0.36,
+              -42,
+              -82
+            ],
+            [
+              0.43,
+              -10,
+              -135
+            ],
+            [
+              0.48,
+              4,
+              -172
+            ],
+            [
+              0.51,
+              8,
+              168
+            ],
+            [
+              0.54,
+              13.44,
+              144.79
+            ],
+            [
+              0.62,
+              10.31,
+              123.89
+            ],
+            [
+              0.68,
+              0.78,
+              127.37
+            ],
+            [
+              0.74,
+              -22,
+              72
+            ],
+            [
+              0.8,
+              -34.36,
+              18.47
+            ],
+            [
+              0.9,
+              14.9,
+              -23.5
+            ],
+            [
+              1,
+              36.78,
+              -6.35
+            ]
           ],
-          "note": { "zh": "跨越 180° 国际日期变更线处自动分段绘制，避免错误横穿地图。", "en": "Route automatically splits cleanly across the 180° antimeridian." }
+          "note": {
+            "zh": "跨越 180° 国际日期变更线处自动分段绘制，避免错误横穿地图。",
+            "en": "Route automatically splits cleanly across the 180° antimeridian."
+          }
         }
-      ]
+      ],
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·环球",
+          "en": "Transitional Global"
+        },
+        "doctrine": {
+          "zh": "五艘卡拉克编队 → 单船归港",
+          "en": "Five-carrack fleet → solo Victoria"
+        },
+        "sequence": {
+          "zh": "南下探海峡 → 横渡太平洋 → 绕好望角返航",
+          "en": "Strait passage → Pacific → Cape return"
+        },
+        "fixtureNote": {
+          "zh": "跨 180° 经线自动分段",
+          "en": "Clean antimeridian split"
+        },
+        "memorial": false
+      }
     },
     "fall-of-constantinople": {
-      "title": { "zh": "君士坦丁堡陷落 · 1453 破城", "en": "Fall of Constantinople (1453)" },
-      "spanLabel": { "zh": "1453年4月6日 — 5月29日", "en": "Apr 6 — May 29, 1453" },
+      "title": {
+        "zh": "君士坦丁堡陷落 · 1453 破城",
+        "en": "Fall of Constantinople (1453)"
+      },
+      "spanLabel": {
+        "zh": "1453年4月6日 — 5月29日",
+        "en": "Apr 6 — May 29, 1453"
+      },
       "durationSec": 36,
-      "camera": [41.03, 28.96, 8.2],
+      "camera": [
+        41.03,
+        28.96,
+        8.2
+      ],
       "chapters": [
-        { "t": 0.0, "date": { "zh": "1453年4月6日", "en": "Apr 6, 1453" }, "title": { "zh": "乌尔班巨炮开火", "en": "Bombardment" }, "caption": { "zh": "奥斯曼巨炮日夜轰击狄奥多西三重城墙。", "en": "Super-bombards pound the triple Theodosian Walls." }, "focus": [41.02, 28.94, 8.2] },
-        { "t": 0.42, "date": { "zh": "1453年4月22日", "en": "Apr 22, 1453" }, "title": { "zh": "陆路拖船入金角湾", "en": "Overland Galley Haul" }, "caption": { "zh": "约 70 艘桨帆战舰铺设油脂滚木翻越佩拉山，绕过铁链封锁。", "en": "~70 galleys hauled over Pera behind the Golden Horn chain." }, "focus": [41.04, 28.98, 8.4] },
-        { "t": 0.78, "date": { "zh": "1453年5月29日", "en": "May 29, 1453" }, "title": { "zh": "圣罗马努斯门破城", "en": "Final Breach" }, "caption": { "zh": "耶尼切里精锐突入城墙缺口，千年东罗马帝国落幕。", "en": "Janissaries storm the breach; Eastern Rome ends." }, "focus": [41.015, 28.95, 8.5] }
+        {
+          "t": 0,
+          "date": {
+            "zh": "1453年4月6日",
+            "en": "Apr 6, 1453"
+          },
+          "title": {
+            "zh": "乌尔班巨炮开火",
+            "en": "Bombardment"
+          },
+          "caption": {
+            "zh": "奥斯曼巨炮日夜轰击狄奥多西三重城墙。",
+            "en": "Super-bombards pound the triple Theodosian Walls."
+          },
+          "focus": [
+            41.02,
+            28.94,
+            8.2
+          ]
+        },
+        {
+          "t": 0.42,
+          "date": {
+            "zh": "1453年4月22日",
+            "en": "Apr 22, 1453"
+          },
+          "title": {
+            "zh": "陆路拖船入金角湾",
+            "en": "Overland Galley Haul"
+          },
+          "caption": {
+            "zh": "约 70 艘桨帆战舰铺设油脂滚木翻越佩拉山，绕过铁链封锁。",
+            "en": "~70 galleys hauled over Pera behind the Golden Horn chain."
+          },
+          "focus": [
+            41.04,
+            28.98,
+            8.4
+          ]
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1453年5月29日",
+            "en": "May 29, 1453"
+          },
+          "title": {
+            "zh": "圣罗马努斯门破城",
+            "en": "Final Breach"
+          },
+          "caption": {
+            "zh": "耶尼切里精锐突入城墙缺口，千年东罗马帝国落幕。",
+            "en": "Janissaries storm the breach; Eastern Rome ends."
+          },
+          "focus": [
+            41.015,
+            28.95,
+            8.5
+          ]
+        }
       ],
       "fixtures": [
-        { "type": "theodosian-wall", "pts": [[41.039, 28.938], [41.020, 28.926], [40.996, 28.921]], "breach": [41.019, 28.925], "bombard": [41.018, 28.898] },
-        { "type": "golden-horn-chain", "pts": [[41.017, 28.984], [41.024, 28.986]] }
+        {
+          "type": "theodosian-wall",
+          "pts": [
+            [
+              41.039,
+              28.938
+            ],
+            [
+              41.02,
+              28.926
+            ],
+            [
+              40.996,
+              28.921
+            ]
+          ],
+          "breach": [
+            41.019,
+            28.925
+          ],
+          "bombard": [
+            41.018,
+            28.898
+          ]
+        },
+        {
+          "type": "golden-horn-chain",
+          "pts": [
+            [
+              41.017,
+              28.984
+            ],
+            [
+              41.024,
+              28.986
+            ]
+          ]
+        }
       ],
       "waypoints": [
-        { "at": 0.0, "lat": 41.019, "lon": 28.925, "name": { "zh": "圣罗马努斯门", "en": "St. Romanus Gate" } },
-        { "at": 0.35, "lat": 41.024, "lon": 28.986, "name": { "zh": "金角湾铁链", "en": "Golden Horn Chain" } },
-        { "at": 0.50, "lat": 41.040, "lon": 28.992, "name": { "zh": "佩拉高地", "en": "Pera Ridge" } },
-        { "at": 0.85, "lat": 41.008, "lon": 28.980, "name": { "zh": "圣索菲亚", "en": "Hagia Sophia" } }
+        {
+          "at": 0,
+          "lat": 41.019,
+          "lon": 28.925,
+          "name": {
+            "zh": "圣罗马努斯门",
+            "en": "St. Romanus Gate"
+          }
+        },
+        {
+          "at": 0.35,
+          "lat": 41.024,
+          "lon": 28.986,
+          "name": {
+            "zh": "金角湾铁链",
+            "en": "Golden Horn Chain"
+          }
+        },
+        {
+          "at": 0.5,
+          "lat": 41.04,
+          "lon": 28.992,
+          "name": {
+            "zh": "佩拉高地",
+            "en": "Pera Ridge"
+          }
+        },
+        {
+          "at": 0.85,
+          "lat": 41.008,
+          "lon": 28.98,
+          "name": {
+            "zh": "圣索菲亚",
+            "en": "Hagia Sophia"
+          }
+        }
       ],
       "entities": [
         {
           "id": "c1453-bombard",
-          "name": { "zh": "乌尔班巨炮阵地", "en": "Urban Bombard Battery" },
+          "name": {
+            "zh": "乌尔班巨炮阵地",
+            "en": "Urban Bombard Battery"
+          },
           "archetype": "ottoman-bombard",
           "faction": "ottoman",
           "color": "#a83e2c",
-          "commander": { "zh": "穆罕默德二世", "en": "Mehmed II" },
-          "count": { "zh": "重炮阵地十余门", "en": "Heavy siege battery" },
-          "countBasis": { "zh": "围城目击记录", "en": "Eyewitness accounts" },
-          "origin": { "zh": "色雷斯", "en": "Thrace" },
-          "dest": { "zh": "圣罗马努斯门", "en": "St. Romanus Gate" },
+          "commander": {
+            "zh": "穆罕默德二世",
+            "en": "Mehmed II"
+          },
+          "count": {
+            "zh": "重炮阵地十余门",
+            "en": "Heavy siege battery"
+          },
+          "countBasis": {
+            "zh": "围城目击记录",
+            "en": "Eyewitness accounts"
+          },
+          "origin": {
+            "zh": "色雷斯",
+            "en": "Thrace"
+          },
+          "dest": {
+            "zh": "圣罗马努斯门",
+            "en": "St. Romanus Gate"
+          },
           "certainty": "confirmed",
-          "appearAt": 0.0,
-          "pts": [[0.0, 41.018, 28.898], [1.0, 41.018, 28.902]],
-          "note": { "zh": "巨型青铜臼炮持续轰击 53 天，彻底改变欧洲筑城史。", "en": "53-day bombardment ending the age of medieval stone walls." }
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              41.018,
+              28.898
+            ],
+            [
+              1,
+              41.018,
+              28.902
+            ]
+          ],
+          "note": {
+            "zh": "巨型青铜臼炮持续轰击 53 天，彻底改变欧洲筑城史。",
+            "en": "53-day bombardment ending the age of medieval stone walls."
+          }
         },
         {
           "id": "c1453-galley",
-          "name": { "zh": "陆路拖运桨帆船队", "en": "Overland Galley Squadron" },
+          "name": {
+            "zh": "陆路拖运桨帆船队",
+            "en": "Overland Galley Squadron"
+          },
           "archetype": "ottoman-galley",
           "faction": "ottoman",
           "color": "#9b5a2e",
-          "commander": { "zh": "奥斯曼水师", "en": "Ottoman Navy" },
-          "count": { "zh": "约 70 艘", "en": "~70 galleys" },
-          "countBasis": { "zh": "通说（多方纪事）", "en": "Probable (chronicles)" },
-          "origin": { "zh": "博斯普鲁斯西岸", "en": "Bosphorus" },
-          "dest": { "zh": "金角湾内港", "en": "Inner Golden Horn" },
+          "commander": {
+            "zh": "奥斯曼水师",
+            "en": "Ottoman Navy"
+          },
+          "count": {
+            "zh": "约 70 艘",
+            "en": "~70 galleys"
+          },
+          "countBasis": {
+            "zh": "通说（多方纪事）",
+            "en": "Probable (chronicles)"
+          },
+          "origin": {
+            "zh": "博斯普鲁斯西岸",
+            "en": "Bosphorus"
+          },
+          "dest": {
+            "zh": "金角湾内港",
+            "en": "Inner Golden Horn"
+          },
           "certainty": "probable",
           "appearAt": 0.36,
           "pts": [
-            [0.36, 41.036, 29.000], [0.46, 41.045, 28.993],
-            [0.58, 41.040, 28.972], [0.72, 41.031, 28.958], [1.0, 41.028, 28.955]
+            [
+              0.36,
+              41.036,
+              29
+            ],
+            [
+              0.46,
+              41.045,
+              28.993
+            ],
+            [
+              0.58,
+              41.04,
+              28.972
+            ],
+            [
+              0.72,
+              41.031,
+              28.958
+            ],
+            [
+              1,
+              41.028,
+              28.955
+            ]
           ],
-          "note": { "zh": "4月22日一夜绕过金角湾铁链，迫使守军分兵北线。", "en": "Bypassed the defensive chain, stretching defenders thin." }
+          "note": {
+            "zh": "4月22日一夜绕过金角湾铁链，迫使守军分兵北线。",
+            "en": "Bypassed the defensive chain, stretching defenders thin."
+          }
         },
         {
           "id": "c1453-janissary",
-          "name": { "zh": "耶尼切里突击队", "en": "Janissary Assault Corps" },
+          "name": {
+            "zh": "耶尼切里突击队",
+            "en": "Janissary Assault Corps"
+          },
           "archetype": "janissary-corps",
           "faction": "ottoman",
           "color": "#b0432c",
-          "commander": { "zh": "穆罕默德二世亲率", "en": "Mehmed II" },
-          "count": { "zh": "精锐约 5,000–10,000", "en": "~5,000–10,000 elite" },
-          "countBasis": { "zh": "现代学界区间", "en": "Scholarly estimate" },
-          "origin": { "zh": "城外大营", "en": "Ottoman Camp" },
-          "dest": { "zh": "城内中心", "en": "City Center" },
+          "commander": {
+            "zh": "穆罕默德二世亲率",
+            "en": "Mehmed II"
+          },
+          "count": {
+            "zh": "精锐约 5,000–10,000",
+            "en": "~5,000–10,000 elite"
+          },
+          "countBasis": {
+            "zh": "现代学界区间",
+            "en": "Scholarly estimate"
+          },
+          "origin": {
+            "zh": "城外大营",
+            "en": "Ottoman Camp"
+          },
+          "dest": {
+            "zh": "城内中心",
+            "en": "City Center"
+          },
           "certainty": "probable",
           "appearAt": 0.65,
           "pts": [
-            [0.65, 41.026, 28.905], [0.78, 41.019, 28.926], [0.92, 41.014, 28.956], [1.0, 41.008, 28.978]
+            [
+              0.65,
+              41.026,
+              28.905
+            ],
+            [
+              0.78,
+              41.019,
+              28.926
+            ],
+            [
+              0.92,
+              41.014,
+              28.956
+            ],
+            [
+              1,
+              41.008,
+              28.978
+            ]
           ],
-          "note": { "zh": "5月29日黎明发起总攻，自中段缺口突破进入市区。", "en": "Dawn assault broke through the middle wall breach." }
+          "note": {
+            "zh": "5月29日黎明发起总攻，自中段缺口突破进入市区。",
+            "en": "Dawn assault broke through the middle wall breach."
+          }
         },
         {
           "id": "c1453-byz",
-          "name": { "zh": "拜占庭守军", "en": "Byzantine Defenders" },
+          "name": {
+            "zh": "拜占庭守军",
+            "en": "Byzantine Defenders"
+          },
           "archetype": "byzantine-garrison",
           "faction": "byzantium",
           "color": "#6f4a7a",
-          "commander": { "zh": "君士坦丁十一世", "en": "Constantine XI" },
-          "count": { "zh": "约 7,000 人", "en": "~7,000 defenders" },
-          "countBasis": { "zh": "通说（弗朗茨纪事）", "en": "Traditional estimate" },
-          "origin": { "zh": "君士坦丁堡", "en": "Constantinople" },
-          "dest": { "zh": "狄奥多西墙", "en": "Theodosian Wall" },
+          "commander": {
+            "zh": "君士坦丁十一世",
+            "en": "Constantine XI"
+          },
+          "count": {
+            "zh": "约 7,000 人",
+            "en": "~7,000 defenders"
+          },
+          "countBasis": {
+            "zh": "通说（弗朗茨纪事）",
+            "en": "Traditional estimate"
+          },
+          "origin": {
+            "zh": "君士坦丁堡",
+            "en": "Constantinople"
+          },
+          "dest": {
+            "zh": "狄奥多西墙",
+            "en": "Theodosian Wall"
+          },
           "certainty": "probable",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "retireAt": 0.9,
-          "pts": [[0.0, 41.021, 28.940], [0.9, 41.019, 28.932]],
-          "note": { "zh": "依托三重石墙与热那亚援军顽强抵御近两月。", "en": "Held the walls with Genoese allies for 53 days." }
+          "pts": [
+            [
+              0,
+              41.021,
+              28.94
+            ],
+            [
+              0.9,
+              41.019,
+              28.932
+            ]
+          ],
+          "note": {
+            "zh": "依托三重石墙与热那亚援军顽强抵御近两月。",
+            "en": "Held the walls with Genoese allies for 53 days."
+          }
         }
-      ]
+      ],
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替",
+          "en": "Transitional"
+        },
+        "doctrine": {
+          "zh": "乌尔班巨炮破城 + 陆路拖船 + 耶尼切里突击",
+          "en": "Bombardment + overland haul + assault"
+        },
+        "sequence": {
+          "zh": "巨炮连轰削墙 → 绕越金角湾铁链 → 缺口总攻",
+          "en": "Bombard → bypass chain → breach assault"
+        },
+        "fixtureNote": {
+          "zh": "城防详图：狄奥多西三重城墙与金角湾铁链",
+          "en": "Theodosian triple walls & boom chain"
+        },
+        "memorial": false
+      }
     },
     "xuanzangs-journey-to-the-west": {
-      "title": { "zh": "玄奘西行往返 · 时间透镜", "en": "Xuanzang Round Trip" },
-      "spanLabel": { "zh": "629年8月 — 645年正月", "en": "629 CE — 645 CE" },
+      "title": {
+        "zh": "玄奘西行往返 · 时间透镜",
+        "en": "Xuanzang Round Trip"
+      },
+      "spanLabel": {
+        "zh": "629年8月 — 645年正月",
+        "en": "629 CE — 645 CE"
+      },
       "durationSec": 42,
-      "camera": [33, 84, 1.75],
+      "camera": [
+        33,
+        84,
+        1.75
+      ],
       "chapters": [
-        { "t": 0.0, "date": { "zh": "629年秋", "en": "Autumn 629" }, "title": { "zh": "长安西行出玉门", "en": "Leave Chang'an" }, "caption": { "zh": "冒禁令沿河西走廊出瓜州、高昌，王礼相送西进。", "en": "Crosses Hexi Corridor to Gaochang." }, "focus": [40, 96, 2.1] },
-        { "t": 0.28, "date": { "zh": "630年", "en": "630 CE" }, "title": { "zh": "天山北道与梵衍那", "en": "Central Asia & Bamiyan" }, "caption": { "zh": "翻凌山、过素叶城与飒秣建，瞻礼梵衍那大佛。", "en": "Crosses Tianshan, Suyab, Samarkand, and Bamiyan." }, "focus": [39, 71, 2.1] },
-        { "t": 0.52, "date": { "zh": "631–642年", "en": "631–642 CE" }, "title": { "zh": "那烂陀与曲女城", "en": "Nalanda & Kannauj" }, "caption": { "zh": "从戒贤法师习唯识论，曲女城法会名震五印。", "en": "Studies at Nalanda; triumphs at Kannauj debate." }, "focus": [26, 82, 2.3] },
-        { "t": 0.72, "date": { "zh": "643–645年", "en": "643–645 CE" }, "title": { "zh": "南道东归长安", "en": "Southern Return" }, "caption": { "zh": "越帕米尔、经于阗敦煌，二十匹白马驮 657 部佛经抵长安。", "en": "Returns via Pamirs, Khotan & Dunhuang with 657 texts." }, "focus": [38, 86, 2.0] }
+        {
+          "t": 0,
+          "date": {
+            "zh": "629年秋",
+            "en": "Autumn 629"
+          },
+          "title": {
+            "zh": "长安西行出玉门",
+            "en": "Leave Chang'an"
+          },
+          "caption": {
+            "zh": "冒禁令沿河西走廊出瓜州、高昌，王礼相送西进。",
+            "en": "Crosses Hexi Corridor to Gaochang."
+          },
+          "focus": [
+            40,
+            96,
+            2.1
+          ]
+        },
+        {
+          "t": 0.28,
+          "date": {
+            "zh": "630年",
+            "en": "630 CE"
+          },
+          "title": {
+            "zh": "天山北道与梵衍那",
+            "en": "Central Asia & Bamiyan"
+          },
+          "caption": {
+            "zh": "翻凌山、过素叶城与飒秣建，瞻礼梵衍那大佛。",
+            "en": "Crosses Tianshan, Suyab, Samarkand, and Bamiyan."
+          },
+          "focus": [
+            39,
+            71,
+            2.1
+          ]
+        },
+        {
+          "t": 0.52,
+          "date": {
+            "zh": "631–642年",
+            "en": "631–642 CE"
+          },
+          "title": {
+            "zh": "那烂陀与曲女城",
+            "en": "Nalanda & Kannauj"
+          },
+          "caption": {
+            "zh": "从戒贤法师习唯识论，曲女城法会名震五印。",
+            "en": "Studies at Nalanda; triumphs at Kannauj debate."
+          },
+          "focus": [
+            26,
+            82,
+            2.3
+          ]
+        },
+        {
+          "t": 0.72,
+          "date": {
+            "zh": "643–645年",
+            "en": "643–645 CE"
+          },
+          "title": {
+            "zh": "南道东归长安",
+            "en": "Southern Return"
+          },
+          "caption": {
+            "zh": "越帕米尔、经于阗敦煌，二十匹白马驮 657 部佛经抵长安。",
+            "en": "Returns via Pamirs, Khotan & Dunhuang with 657 texts."
+          },
+          "focus": [
+            38,
+            86,
+            2
+          ]
+        }
       ],
       "waypoints": [
-        { "at": 0.0, "lat": 34.27, "lon": 108.95, "name": { "zh": "长安 · 629/645", "en": "Chang'an" } },
-        { "at": 0.14, "lat": 42.85, "lon": 89.53, "name": { "zh": "高昌", "en": "Gaochang" } },
-        { "at": 0.28, "lat": 42.8, "lon": 75.2, "name": { "zh": "素叶城", "en": "Suyab" } },
-        { "at": 0.40, "lat": 34.82, "lon": 67.83, "name": { "zh": "梵衍那", "en": "Bamiyan" } },
-        { "at": 0.54, "lat": 25.14, "lon": 85.44, "name": { "zh": "那烂陀", "en": "Nalanda" } },
-        { "at": 0.64, "lat": 27.05, "lon": 79.92, "name": { "zh": "曲女城 · 642", "en": "Kannauj" } },
-        { "at": 0.80, "lat": 37.11, "lon": 79.92, "name": { "zh": "于阗", "en": "Khotan" } },
-        { "at": 0.90, "lat": 40.14, "lon": 94.66, "name": { "zh": "敦煌", "en": "Dunhuang" } }
+        {
+          "at": 0,
+          "lat": 34.27,
+          "lon": 108.95,
+          "name": {
+            "zh": "长安 · 629/645",
+            "en": "Chang'an"
+          }
+        },
+        {
+          "at": 0.14,
+          "lat": 42.85,
+          "lon": 89.53,
+          "name": {
+            "zh": "高昌",
+            "en": "Gaochang"
+          }
+        },
+        {
+          "at": 0.28,
+          "lat": 42.8,
+          "lon": 75.2,
+          "name": {
+            "zh": "素叶城",
+            "en": "Suyab"
+          }
+        },
+        {
+          "at": 0.4,
+          "lat": 34.82,
+          "lon": 67.83,
+          "name": {
+            "zh": "梵衍那",
+            "en": "Bamiyan"
+          }
+        },
+        {
+          "at": 0.54,
+          "lat": 25.14,
+          "lon": 85.44,
+          "name": {
+            "zh": "那烂陀",
+            "en": "Nalanda"
+          }
+        },
+        {
+          "at": 0.64,
+          "lat": 27.05,
+          "lon": 79.92,
+          "name": {
+            "zh": "曲女城 · 642",
+            "en": "Kannauj"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 37.11,
+          "lon": 79.92,
+          "name": {
+            "zh": "于阗",
+            "en": "Khotan"
+          }
+        },
+        {
+          "at": 0.9,
+          "lat": 40.14,
+          "lon": 94.66,
+          "name": {
+            "zh": "敦煌",
+            "en": "Dunhuang"
+          }
+        }
       ],
       "entities": [
         {
           "id": "xz-out",
-          "name": { "zh": "玄奘西行（北道去程）", "en": "Xuanzang Outbound (North)" },
+          "name": {
+            "zh": "玄奘西行（北道去程）",
+            "en": "Xuanzang Outbound (North)"
+          },
           "archetype": "pilgrim-caravan",
           "faction": "tang",
           "color": "#b98a34",
-          "commander": { "zh": "玄奘法师", "en": "Xuanzang" },
-          "count": { "zh": "轻装求法，历时 4 年抵印", "en": "Solo pilgrim + oasis escorts" },
-          "countBasis": { "zh": "《大唐西域记》", "en": "Great Tang Records" },
-          "origin": { "zh": "长安", "en": "Chang'an" },
-          "dest": { "zh": "那烂陀", "en": "Nalanda" },
+          "commander": {
+            "zh": "玄奘法师",
+            "en": "Xuanzang"
+          },
+          "count": {
+            "zh": "轻装求法，历时 4 年抵印",
+            "en": "Solo pilgrim + oasis escorts"
+          },
+          "countBasis": {
+            "zh": "《大唐西域记》",
+            "en": "Great Tang Records"
+          },
+          "origin": {
+            "zh": "长安",
+            "en": "Chang'an"
+          },
+          "dest": {
+            "zh": "那烂陀",
+            "en": "Nalanda"
+          },
           "certainty": "probable",
-          "appearAt": 0.0,
+          "appearAt": 0,
           "retireAt": 0.58,
           "pts": [
-            [0.0, 34.27, 108.95], [0.07, 40.52, 95.78], [0.14, 42.85, 89.53],
-            [0.21, 41.72, 82.96], [0.28, 42.8, 75.2], [0.34, 39.65, 66.96],
-            [0.40, 34.82, 67.83], [0.46, 34.01, 71.58], [0.54, 25.14, 85.44]
+            [
+              0,
+              34.27,
+              108.95
+            ],
+            [
+              0.07,
+              40.52,
+              95.78
+            ],
+            [
+              0.14,
+              42.85,
+              89.53
+            ],
+            [
+              0.21,
+              41.72,
+              82.96
+            ],
+            [
+              0.28,
+              42.8,
+              75.2
+            ],
+            [
+              0.34,
+              39.65,
+              66.96
+            ],
+            [
+              0.4,
+              34.82,
+              67.83
+            ],
+            [
+              0.46,
+              34.01,
+              71.58
+            ],
+            [
+              0.54,
+              25.14,
+              85.44
+            ]
           ],
-          "note": { "zh": "天山北道经碎叶、撒马尔罕与巴米扬（主要节点据行记，路段虚线示意）。", "en": "Northern outbound route via Tianshan, Samarkand & Bamiyan." }
+          "note": {
+            "zh": "天山北道经碎叶、撒马尔罕与巴米扬（主要节点据行记，路段虚线示意）。",
+            "en": "Northern outbound route via Tianshan, Samarkand & Bamiyan."
+          }
         },
         {
           "id": "xz-ret",
-          "name": { "zh": "玄奘东归（南道载经）", "en": "Xuanzang Return (South)" },
+          "name": {
+            "zh": "玄奘东归（南道载经）",
+            "en": "Xuanzang Return (South)"
+          },
           "archetype": "pilgrim-caravan",
           "faction": "tang",
           "color": "#8e3b2f",
-          "commander": { "zh": "玄奘法师", "en": "Xuanzang" },
-          "count": { "zh": "20 匹白马 · 657 部佛经", "en": "20 white horses · 657 texts" },
-          "countBasis": { "zh": "《大慈恩寺三藏法师传》", "en": "Biography of Xuanzang" },
-          "origin": { "zh": "曲女城", "en": "Kannauj" },
-          "dest": { "zh": "长安", "en": "Chang'an" },
+          "commander": {
+            "zh": "玄奘法师",
+            "en": "Xuanzang"
+          },
+          "count": {
+            "zh": "20 匹白马 · 657 部佛经",
+            "en": "20 white horses · 657 texts"
+          },
+          "countBasis": {
+            "zh": "《大慈恩寺三藏法师传》",
+            "en": "Biography of Xuanzang"
+          },
+          "origin": {
+            "zh": "曲女城",
+            "en": "Kannauj"
+          },
+          "dest": {
+            "zh": "长安",
+            "en": "Chang'an"
+          },
           "certainty": "probable",
           "appearAt": 0.62,
           "pts": [
-            [0.62, 27.05, 79.92], [0.68, 34.96, 69.29], [0.74, 37.45, 73.7],
-            [0.78, 39.47, 75.99], [0.83, 37.11, 79.92], [0.91, 40.14, 94.66], [1.0, 34.27, 108.95]
+            [
+              0.62,
+              27.05,
+              79.92
+            ],
+            [
+              0.68,
+              34.96,
+              69.29
+            ],
+            [
+              0.74,
+              37.45,
+              73.7
+            ],
+            [
+              0.78,
+              39.47,
+              75.99
+            ],
+            [
+              0.83,
+              37.11,
+              79.92
+            ],
+            [
+              0.91,
+              40.14,
+              94.66
+            ],
+            [
+              1,
+              34.27,
+              108.95
+            ]
           ],
-          "note": { "zh": "越瓦罕与帕米尔经于阗、敦煌返回长安，开启大唐译经盛业。", "en": "Southern return across Pamirs, Khotan & Dunhuang to Chang'an." }
+          "note": {
+            "zh": "越瓦罕与帕米尔经于阗、敦煌返回长安，开启大唐译经盛业。",
+            "en": "Southern return across Pamirs, Khotan & Dunhuang to Chang'an."
+          }
+        }
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·行旅求法",
+          "en": "Silk Road Journey"
+        },
+        "doctrine": {
+          "zh": "天山北道去程 / 帕米尔南道东归",
+          "en": "Northern outbound / Southern return"
+        },
+        "sequence": {
+          "zh": "西出玉门 → 翻凌山抵印 → 越帕米尔载经返唐",
+          "en": "Hexi → Tianshan/Nalanda → Pamirs/Dunhuang"
+        },
+        "fixtureNote": {
+          "zh": "八处绿洲驿站按到达进度点亮",
+          "en": "Eight oasis waypoints staged over time"
+        },
+        "memorial": false
+      }
+    },
+    "genghis-khan": {
+      "title": {
+        "zh": "成吉思汗西征 · 骑射包抄",
+        "en": "Genghis Khan & Mongol Envelopment"
+      },
+      "spanLabel": {
+        "zh": "1206年 — 1227年",
+        "en": "1206 — 1227 CE"
+      },
+      "durationSec": 38,
+      "camera": [
+        41,
+        72,
+        1.55
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器",
+          "en": "Cold Steel"
+        },
+        "doctrine": {
+          "zh": "蒙古骑射 + 草原大纵深迂回包抄",
+          "en": "Horse archers & deep envelopment"
+        },
+        "sequence": {
+          "zh": "箭雨骚扰消耗 → 佯败拉长 → 两翼骑兵合围",
+          "en": "Arrow harass → feigned retreat → pincer"
+        },
+        "fixtureNote": {
+          "zh": "草原机动补给与数千公里双路钳形",
+          "en": "Multi-thousand-km dual pincer"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1206年",
+            "en": "1206"
+          },
+          "title": {
+            "zh": "鄂嫩河建国",
+            "en": "Unify the Steppe"
+          },
+          "caption": {
+            "zh": "铁木真统一蒙古诸部，整编千户万户骑兵。",
+            "en": "Temüjin unifies the steppe into decimal cavalry tumens."
+          },
+          "focus": [
+            47,
+            102,
+            2
+          ]
+        },
+        {
+          "t": 0.35,
+          "date": {
+            "zh": "1219–1221年",
+            "en": "1219–1221"
+          },
+          "title": {
+            "zh": "破花剌子模",
+            "en": "Khwarazm Campaign"
+          },
+          "caption": {
+            "zh": "分路穿越克孜勒库姆沙漠，迂回奇袭布哈拉与撒马尔罕。",
+            "en": "Multi-column desert crossing strikes Bukhara and Samarkand."
+          },
+          "focus": [
+            40,
+            65,
+            2.1
+          ]
+        },
+        {
+          "t": 0.72,
+          "date": {
+            "zh": "1223年",
+            "en": "1223"
+          },
+          "title": {
+            "zh": "里海北绕与迦勒迦河",
+            "en": "Kalka River Raid"
+          },
+          "caption": {
+            "zh": "哲别与速不台大纵深侦察西进，绕里海击溃东欧联军。",
+            "en": "Jebe & Subutai loop the Caspian to win at the Kalka River."
+          },
+          "focus": [
+            45,
+            44,
+            1.9
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 47.2,
+          "lon": 102.8,
+          "name": {
+            "zh": "哈拉和林",
+            "en": "Karakorum"
+          }
+        },
+        {
+          "at": 0.28,
+          "lat": 43.25,
+          "lon": 76.95,
+          "name": {
+            "zh": "阿力麻里",
+            "en": "Almalik"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 39.65,
+          "lon": 66.96,
+          "name": {
+            "zh": "撒马尔罕",
+            "en": "Samarkand"
+          }
+        },
+        {
+          "at": 0.62,
+          "lat": 37.9,
+          "lon": 58.4,
+          "name": {
+            "zh": "玉龙杰赤/梅尔夫",
+            "en": "Merv"
+          }
+        },
+        {
+          "at": 0.85,
+          "lat": 47.2,
+          "lon": 37.6,
+          "name": {
+            "zh": "迦勒迦河",
+            "en": "Kalka River"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "gk-main",
+          "name": {
+            "zh": "蒙古主力西征军",
+            "en": "Mongol Main Army"
+          },
+          "archetype": "mongol-horse-archer",
+          "faction": "mongol",
+          "color": "#9c622b",
+          "commander": {
+            "zh": "成吉思汗",
+            "en": "Genghis Khan"
+          },
+          "count": {
+            "zh": "主力十余万骑",
+            "en": "~100,000+ cavalry"
+          },
+          "countBasis": {
+            "zh": "现代学界区间估算",
+            "en": "Scholarly estimate"
+          },
+          "origin": {
+            "zh": "鄂嫩河/哈拉和林",
+            "en": "Orkhon Valley"
+          },
+          "dest": {
+            "zh": "撒马尔罕/内沙布尔",
+            "en": "Transoxiana"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              47.2,
+              102.8
+            ],
+            [
+              0.22,
+              45.2,
+              86
+            ],
+            [
+              0.38,
+              43.25,
+              76.95
+            ],
+            [
+              0.52,
+              39.65,
+              66.96
+            ],
+            [
+              0.68,
+              37.6,
+              62.2
+            ],
+            [
+              1,
+              36.2,
+              58.8
+            ]
+          ],
+          "note": {
+            "zh": "以高速骑射与沙漠迂回粉碎花剌子模防线。",
+            "en": "High-speed desert envelopment shattered Khwarazmian defenses."
+          }
+        },
+        {
+          "id": "gk-raid",
+          "name": {
+            "zh": "哲别 / 速不台远征支队",
+            "en": "Jebe & Subutai Corps"
+          },
+          "archetype": "mongol-horse-archer",
+          "faction": "mongol",
+          "color": "#b8452e",
+          "commander": {
+            "zh": "哲别 · 速不台",
+            "en": "Jebe & Subutai"
+          },
+          "count": {
+            "zh": "约 2 万精锐骑兵",
+            "en": "~20,000 riders"
+          },
+          "countBasis": {
+            "zh": "通说（约二万户）",
+            "en": "Traditional (2 tumens)"
+          },
+          "origin": {
+            "zh": "呼罗珊",
+            "en": "Khorasan"
+          },
+          "dest": {
+            "zh": "迦勒迦河",
+            "en": "Kalka River"
+          },
+          "certainty": "probable",
+          "appearAt": 0.55,
+          "pts": [
+            [
+              0.55,
+              36.2,
+              58.8
+            ],
+            [
+              0.68,
+              38,
+              46.3
+            ],
+            [
+              0.8,
+              41.7,
+              44.8
+            ],
+            [
+              0.92,
+              47.2,
+              37.6
+            ],
+            [
+              1,
+              52,
+              46
+            ]
+          ],
+          "note": {
+            "zh": "军事史上罕见的大纵深跨洲侦察包抄。",
+            "en": "Unprecedented multi-thousand-kilometer reconnaissance raid."
+          }
+        }
+      ]
+    },
+    "first-crusade": {
+      "title": {
+        "zh": "第一次十字军 · 骑士围城",
+        "en": "First Crusade Siege"
+      },
+      "spanLabel": {
+        "zh": "1096年 — 1099年7月15日",
+        "en": "1096 — Jul 15, 1099"
+      },
+      "durationSec": 36,
+      "camera": [
+        37,
+        24,
+        1.9
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器",
+          "en": "Cold Steel"
+        },
+        "doctrine": {
+          "zh": "重甲骑士野战 + 木构攻城塔/人力抛石机",
+          "en": "Heavy knights + siege towers/mangonels"
+        },
+        "sequence": {
+          "zh": "长途东进 → 安条克围困反击 → 攻城塔破城",
+          "en": "March east → Antioch siege → tower breach"
+        },
+        "fixtureNote": {
+          "zh": "1099 年采用人力抛石机（早于配重投石机）",
+          "en": "Traction mangonels (no counterweight yet)"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1096年",
+            "en": "1096"
+          },
+          "title": {
+            "zh": "君士坦丁堡集结",
+            "en": "Rally at Bosphorus"
+          },
+          "caption": {
+            "zh": "西欧诸侯重甲骑士分路抵君士坦丁堡渡海。",
+            "en": "Western knightly contingents converge on Constantinople."
+          },
+          "focus": [
+            42,
+            24,
+            2.2
+          ]
+        },
+        {
+          "t": 0.42,
+          "date": {
+            "zh": "1097–1098年",
+            "en": "1097–1098"
+          },
+          "title": {
+            "zh": "安条克会战",
+            "en": "Siege of Antioch"
+          },
+          "caption": {
+            "zh": "越安纳托利亚高原苦战攻克安条克。",
+            "en": "Costly highland march and victory at Antioch."
+          },
+          "focus": [
+            36.5,
+            34,
+            2.4
+          ]
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1099年7月15日",
+            "en": "Jul 15, 1099"
+          },
+          "title": {
+            "zh": "攻克耶路撒冷",
+            "en": "Jerusalem Falls"
+          },
+          "caption": {
+            "zh": "架设木构攻城塔与抛石机突破北墙。",
+            "en": "Timber siege towers breach the northern wall."
+          },
+          "focus": [
+            32,
+            35.2,
+            2.6
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 48.86,
+          "lon": 2.35,
+          "name": {
+            "zh": "法兰克出发地",
+            "en": "France"
+          }
+        },
+        {
+          "at": 0.25,
+          "lat": 41.01,
+          "lon": 28.98,
+          "name": {
+            "zh": "君士坦丁堡",
+            "en": "Constantinople"
+          }
+        },
+        {
+          "at": 0.55,
+          "lat": 36.2,
+          "lon": 36.16,
+          "name": {
+            "zh": "安条克",
+            "en": "Antioch"
+          }
+        },
+        {
+          "at": 0.85,
+          "lat": 31.78,
+          "lon": 35.23,
+          "name": {
+            "zh": "耶路撒冷 · 1099",
+            "en": "Jerusalem"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "cr-knights",
+          "name": {
+            "zh": "十字军重甲骑士团",
+            "en": "Crusader Knight Column"
+          },
+          "archetype": "heavy-knight",
+          "faction": "crusader",
+          "color": "#5b7191",
+          "commander": {
+            "zh": "戈弗雷 · 博希蒙德",
+            "en": "Godfrey & Bohemond"
+          },
+          "count": {
+            "zh": "数千重骑 / 数万步众",
+            "en": "Thousands of knights"
+          },
+          "countBasis": {
+            "zh": "现代史学区间",
+            "en": "Scholarly estimate"
+          },
+          "origin": {
+            "zh": "西欧",
+            "en": "Western Europe"
+          },
+          "dest": {
+            "zh": "耶路撒冷",
+            "en": "Jerusalem"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              48.86,
+              2.35
+            ],
+            [
+              0.15,
+              45.8,
+              15.9
+            ],
+            [
+              0.28,
+              41.01,
+              28.98
+            ],
+            [
+              0.42,
+              39.7,
+              30.5
+            ],
+            [
+              0.58,
+              36.2,
+              36.16
+            ],
+            [
+              0.85,
+              31.78,
+              35.23
+            ],
+            [
+              1,
+              31.78,
+              35.23
+            ]
+          ],
+          "note": {
+            "zh": "西欧重骑兵冲击配合沿途补给围城。",
+            "en": "Shock cavalry spearheading a multi-year eastern march."
+          }
+        },
+        {
+          "id": "cr-siege",
+          "name": {
+            "zh": "攻城塔与人力抛石机",
+            "en": "Siege Tower & Mangonel"
+          },
+          "archetype": "siege-tower-mangonel",
+          "faction": "crusader",
+          "color": "#8c5c32",
+          "commander": {
+            "zh": "热那亚工兵支援",
+            "en": "Genoese Engineers"
+          },
+          "count": {
+            "zh": "攻城塔 2 座 + 抛石机",
+            "en": "2 towers + mangonels"
+          },
+          "countBasis": {
+            "zh": "围城编年史",
+            "en": "Siege chronicles"
+          },
+          "origin": {
+            "zh": "安条克/海岸",
+            "en": "Antioch / Jaffa"
+          },
+          "dest": {
+            "zh": "耶路撒冷北墙",
+            "en": "Jerusalem Wall"
+          },
+          "certainty": "probable",
+          "appearAt": 0.58,
+          "pts": [
+            [
+              0.58,
+              36.2,
+              36.16
+            ],
+            [
+              0.76,
+              32.05,
+              34.75
+            ],
+            [
+              0.9,
+              31.82,
+              35.22
+            ],
+            [
+              1,
+              31.78,
+              35.23
+            ]
+          ],
+          "note": {
+            "zh": "依托拆解船木现场拼装攻城塔突破高墙。",
+            "en": "Built from dismantled ships to scale Jerusalem's walls."
+          }
+        }
+      ]
+    },
+    "battle-of-waterloo": {
+      "title": {
+        "zh": "滑铁卢战役 · 线列与方阵",
+        "en": "Battle of Waterloo (1815)"
+      },
+      "spanLabel": {
+        "zh": "1815年6月18日 11:30 — 21:00",
+        "en": "Jun 18, 1815 · 11:30–21:00"
+      },
+      "durationSec": 36,
+      "camera": [
+        50.68,
+        4.41,
+        4.5
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·线列",
+          "en": "Line-Era Gunpowder"
+        },
+        "doctrine": {
+          "zh": "野战大炮轰击 + 重骑冲锋 vs 空心方阵 + 侧翼合围",
+          "en": "Battery + cuirassiers vs squares + flank"
+        },
+        "sequence": {
+          "zh": "炮兵压制 → 骑兵冲方阵受阻 → 普军东翼合围",
+          "en": "Barrage → cavalry vs squares → Prussian flank"
+        },
+        "fixtureNote": {
+          "zh": "详图：圣让山反斜面、乌古蒙/拉海圣农庄与炮兵扇域",
+          "en": "Ridge reverse slope, farm strongpoints & arcs"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1815年6月18日 11:30",
+            "en": "11:30"
+          },
+          "title": {
+            "zh": "大炮轰击乌古蒙",
+            "en": "Grand Battery Opens"
+          },
+          "caption": {
+            "zh": "法军 80 门野战炮轰击圣让山反斜面与前沿农庄据点。",
+            "en": "French Grand Battery opens on Hougoumont and the ridge."
+          }
+        },
+        {
+          "t": 0.42,
+          "date": {
+            "zh": "16:00",
+            "en": "16:00"
+          },
+          "title": {
+            "zh": "胸甲骑兵冲空心方阵",
+            "en": "Cavalry vs Squares"
+          },
+          "caption": {
+            "zh": "奈伊率重骑兵反复冲击英荷联军燧发枪空心方阵。",
+            "en": "Ney hurls cuirassiers against Allied bayonet squares."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "19:30",
+            "en": "19:30"
+          },
+          "title": {
+            "zh": "普军东翼合围",
+            "en": "Prussian Flank Arrives"
+          },
+          "caption": {
+            "zh": "布吕歇尔普军自普朗斯努瓦切入侧后，法军全线崩溃。",
+            "en": "Blücher's Prussians crush the French right flank."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 50.671,
+          "lon": 4.395,
+          "name": {
+            "zh": "乌古蒙农庄",
+            "en": "Hougoumont"
+          }
+        },
+        {
+          "at": 0.25,
+          "lat": 50.678,
+          "lon": 4.412,
+          "name": {
+            "zh": "拉海圣",
+            "en": "La Haye Sainte"
+          }
+        },
+        {
+          "at": 0.55,
+          "lat": 50.684,
+          "lon": 4.405,
+          "name": {
+            "zh": "圣让山方阵",
+            "en": "Mont-St-Jean"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 50.668,
+          "lon": 4.432,
+          "name": {
+            "zh": "普朗斯努瓦",
+            "en": "Plancenoit"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "wl-anglo",
+          "name": {
+            "zh": "威灵顿联军空心方阵",
+            "en": "Wellington's Squares"
+          },
+          "archetype": "musket-line",
+          "faction": "allies",
+          "color": "#3d5e7a",
+          "commander": {
+            "zh": "威灵顿公爵",
+            "en": "Duke of Wellington"
+          },
+          "count": {
+            "zh": "约 68,000 人",
+            "en": "~68,000 troops"
+          },
+          "countBasis": {
+            "zh": "战役编制档案",
+            "en": "Order of battle"
+          },
+          "origin": {
+            "zh": "圣让山反斜面",
+            "en": "Mont-St-Jean"
+          },
+          "dest": {
+            "zh": "坚守北脊",
+            "en": "Hold Ridge"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              50.685,
+              4.408
+            ],
+            [
+              1,
+              50.683,
+              4.408
+            ]
+          ],
+          "note": {
+            "zh": "利用反斜面规避直瞄炮火，结方阵抗住骑兵波次冲锋。",
+            "en": "Reverse slope & bayonet squares absorbed relentless assaults."
+          }
+        },
+        {
+          "id": "wl-art",
+          "name": {
+            "zh": "法军大炮兵连",
+            "en": "French Grand Battery"
+          },
+          "archetype": "field-artillery",
+          "faction": "france",
+          "color": "#a83e2c",
+          "commander": {
+            "zh": "拿破仑一世",
+            "en": "Napoleon Bonaparte"
+          },
+          "count": {
+            "zh": "主力约 80 门野战炮",
+            "en": "~80 heavy field guns"
+          },
+          "countBasis": {
+            "zh": "战役编制档案",
+            "en": "Order of battle"
+          },
+          "origin": {
+            "zh": "拉贝勒阿利扬斯",
+            "en": "La Belle Alliance"
+          },
+          "dest": {
+            "zh": "覆盖北脊",
+            "en": "Ridge Barrage"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              50.665,
+              4.412
+            ],
+            [
+              1,
+              50.667,
+              4.412
+            ]
+          ],
+          "note": {
+            "zh": "因雨后泥地湿软，实心弹弹跳杀伤力大减。",
+            "en": "Muddy ground reduced ricochet effectiveness of roundshot."
+          }
+        },
+        {
+          "id": "wl-cav",
+          "name": {
+            "zh": "法军胸甲骑兵冲锋",
+            "en": "Ney's Cuirassiers"
+          },
+          "archetype": "heavy-cavalry",
+          "faction": "france",
+          "color": "#b85038",
+          "commander": {
+            "zh": "米歇尔·奈伊元帅",
+            "en": "Marshal Ney"
+          },
+          "count": {
+            "zh": "逾 9,000 骑兵",
+            "en": "~9,000 cavalry"
+          },
+          "countBasis": {
+            "zh": "军史通说",
+            "en": "Standard history"
+          },
+          "origin": {
+            "zh": "法军中线",
+            "en": "French Center"
+          },
+          "dest": {
+            "zh": "英军方阵",
+            "en": "Allied Squares"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.35,
+          "pts": [
+            [
+              0.35,
+              50.668,
+              4.401
+            ],
+            [
+              0.58,
+              50.68,
+              4.402
+            ],
+            [
+              0.85,
+              50.674,
+              4.403
+            ],
+            [
+              1,
+              50.666,
+              4.402
+            ]
+          ],
+          "note": {
+            "zh": "缺少步炮密切协同，无法击穿严整刺刀方阵。",
+            "en": "Unsupported charges could not break steady infantry squares."
+          }
+        },
+        {
+          "id": "wl-prus",
+          "name": {
+            "zh": "普军东翼援军",
+            "en": "Blücher's Prussians"
+          },
+          "archetype": "musket-line",
+          "faction": "prussia",
+          "color": "#3d6d58",
+          "commander": {
+            "zh": "布吕歇尔元帅",
+            "en": "Marshal Blücher"
+          },
+          "count": {
+            "zh": "约 50,000 人",
+            "en": "~50,000 troops"
+          },
+          "countBasis": {
+            "zh": "战役编制档案",
+            "en": "Order of battle"
+          },
+          "origin": {
+            "zh": "瓦夫尔",
+            "en": "Wavre"
+          },
+          "dest": {
+            "zh": "普朗斯努瓦",
+            "en": "Plancenoit"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.62,
+          "pts": [
+            [
+              0.62,
+              50.682,
+              4.455
+            ],
+            [
+              0.78,
+              50.672,
+              4.438
+            ],
+            [
+              1,
+              50.666,
+              4.422
+            ]
+          ],
+          "note": {
+            "zh": "普军决定性侧翼切入，终结拿破仑百日王朝。",
+            "en": "Decisive eastern flank arrival sealed Napoleon's defeat."
+          }
+        }
+      ]
+    },
+    "battle-of-verdun": {
+      "title": {
+        "zh": "凡尔登战役 · 堑壕与弹幕",
+        "en": "Battle of Verdun (1916)"
+      },
+      "spanLabel": {
+        "zh": "1916年2月21日 — 12月18日",
+        "en": "Feb 21 — Dec 18, 1916"
+      },
+      "durationSec": 36,
+      "camera": [
+        49.21,
+        5.38,
+        4.5
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·工业化",
+          "en": "Industrial War"
+        },
+        "doctrine": {
+          "zh": "千门重炮徐进弹幕 + 锯齿堑壕与铁丝网",
+          "en": "Creeping barrage + trenches & wire"
+        },
+        "sequence": {
+          "zh": "毁灭性炮火覆盖 → 步兵夺要塞 → 补给线拉锯反攻",
+          "en": "Heavy barrage → fort capture → counterattack"
+        },
+        "fixtureNote": {
+          "zh": "详图：默兹河、杜奥蒙要塞与双线锯齿铁丝网壕带",
+          "en": "Meuse River, Fort Douaumont & trench lines"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1916年2月21日",
+            "en": "Feb 21, 1916"
+          },
+          "title": {
+            "zh": "重炮覆盖与失守",
+            "en": "German Barrage"
+          },
+          "caption": {
+            "zh": "德军 1,200 余门火炮发起炮击，杜奥蒙要塞陷落。",
+            "en": "Over 1,200 guns hammer Verdun; Fort Douaumont falls."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "1916年6月",
+            "en": "Jun 1916"
+          },
+          "title": {
+            "zh": "圣路补给与惨烈消耗",
+            "en": "Voie Sacrée"
+          },
+          "caption": {
+            "zh": "法军靠「圣路」车队维持补给，双方在铁丝网与弹坑拉锯。",
+            "en": "French convoys sustain attrition along the Sacred Way."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1916年10–12月",
+            "en": "Oct–Dec 1916"
+          },
+          "title": {
+            "zh": "徐进弹幕反攻收复",
+            "en": "French Counterattack"
+          },
+          "caption": {
+            "zh": "法军精准炮幕掩护收复杜奥蒙与沃要塞，历时十月回归原线。",
+            "en": "French creeping barrage recaptures the forts."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 49.216,
+          "lon": 5.439,
+          "name": {
+            "zh": "杜奥蒙要塞",
+            "en": "Fort Douaumont"
+          }
+        },
+        {
+          "at": 0.35,
+          "lat": 49.201,
+          "lon": 5.47,
+          "name": {
+            "zh": "沃要塞",
+            "en": "Fort Vaux"
+          }
+        },
+        {
+          "at": 0.55,
+          "lat": 49.16,
+          "lon": 5.382,
+          "name": {
+            "zh": "凡尔登 · 圣路",
+            "en": "Verdun"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "vd-ger-art",
+          "name": {
+            "zh": "德军重炮群",
+            "en": "German Heavy Artillery"
+          },
+          "archetype": "heavy-howitzer",
+          "faction": "germany",
+          "color": "#5c5d58",
+          "commander": {
+            "zh": "法金汉",
+            "en": "Erich von Falkenhayn"
+          },
+          "count": {
+            "zh": "1,200+ 门火炮",
+            "en": "1,200+ guns"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archival records"
+          },
+          "origin": {
+            "zh": "北翼阵地",
+            "en": "North Ridge"
+          },
+          "dest": {
+            "zh": "法军要塞带",
+            "en": "Verdun Forts"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              49.255,
+              5.415
+            ],
+            [
+              1,
+              49.252,
+              5.42
+            ]
+          ],
+          "note": {
+            "zh": "首日倾泻约百万发炮弹，开启工业化消耗战。",
+            "en": "~1 million shells fired on day one alone."
+          }
+        },
+        {
+          "id": "vd-ger-inf",
+          "name": {
+            "zh": "德军堑壕突击兵",
+            "en": "German Trench Corps"
+          },
+          "archetype": "trench-infantry",
+          "faction": "germany",
+          "color": "#6d5b4e",
+          "commander": {
+            "zh": "皇太子威廉集团军",
+            "en": "Fifth Army"
+          },
+          "count": {
+            "zh": "数十万兵力轮换",
+            "en": "Hundreds of thousands"
+          },
+          "countBasis": {
+            "zh": "战役统计",
+            "en": "Campaign records"
+          },
+          "origin": {
+            "zh": "北壕防线",
+            "en": "Northern Line"
+          },
+          "dest": {
+            "zh": "杜奥蒙/沃",
+            "en": "Douaumont / Vaux"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              49.242,
+              5.43
+            ],
+            [
+              0.4,
+              49.216,
+              5.439
+            ],
+            [
+              0.68,
+              49.203,
+              5.45
+            ],
+            [
+              1,
+              49.236,
+              5.435
+            ]
+          ],
+          "note": {
+            "zh": "在炮坑与毒气、机枪火力网中艰难推进后被逼回。",
+            "en": "Ground forward through shell craters before falling back."
+          }
+        },
+        {
+          "id": "vd-fr-inf",
+          "name": {
+            "zh": "法军守军与反攻线",
+            "en": "French Defenders"
+          },
+          "archetype": "trench-infantry",
+          "faction": "france",
+          "color": "#416382",
+          "commander": {
+            "zh": "贝当 · 尼韦勒",
+            "en": "Pétain & Nivelle"
+          },
+          "count": {
+            "zh": "近四分之三法军轮战",
+            "en": "~75% of French Army rotated"
+          },
+          "countBasis": {
+            "zh": "法军战史",
+            "en": "French archives"
+          },
+          "origin": {
+            "zh": "凡尔登城塞",
+            "en": "Verdun"
+          },
+          "dest": {
+            "zh": "收复杜奥蒙",
+            "en": "Recapture Forts"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.15,
+          "pts": [
+            [
+              0.15,
+              49.17,
+              5.39
+            ],
+            [
+              0.55,
+              49.192,
+              5.415
+            ],
+            [
+              0.85,
+              49.216,
+              5.439
+            ],
+            [
+              1,
+              49.222,
+              5.442
+            ]
+          ],
+          "note": {
+            "zh": "依托铁丝网纵深与徐进弹幕完成反攻。",
+            "en": "Rotated continuously via Voie Sacrée to retake the forts."
+          }
+        }
+      ]
+    },
+    "pearl-harbor": {
+      "title": {
+        "zh": "珍珠港事件 · 航母奇袭",
+        "en": "Attack on Pearl Harbor (1941)"
+      },
+      "spanLabel": {
+        "zh": "1941年11月26日 — 12月7日",
+        "en": "Nov 26 — Dec 7, 1941"
+      },
+      "durationSec": 36,
+      "camera": [
+        32,
+        178,
+        1.45
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·二战海空",
+          "en": "WWII Air-Sea"
+        },
+        "doctrine": {
+          "zh": "航母机动舰队隐蔽逼近 + 舰载机两波奇袭",
+          "en": "Stealth carrier strike & dive bombers"
+        },
+        "sequence": {
+          "zh": "无线电静默横渡 → 230海里放飞 → 两波低空突击",
+          "en": "Silent approach → launch → dual air waves"
+        },
+        "fixtureNote": {
+          "zh": "六艘航母超视距打击，宣告战列舰时代谢幕",
+          "en": "Six carriers ended the battleship era"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1941年11月26日",
+            "en": "Nov 26, 1941"
+          },
+          "title": {
+            "zh": "单冠湾启航",
+            "en": "Sortie from Hitokappu"
+          },
+          "caption": {
+            "zh": "南云机动舰队（6航母）保持无线电静默沿北太平洋东进。",
+            "en": "Six carriers depart the Kurils in radio silence."
+          },
+          "focus": [
+            42,
+            160,
+            1.8
+          ]
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "1941年12月5日",
+            "en": "Dec 5, 1941"
+          },
+          "title": {
+            "zh": "转向瓦胡岛",
+            "en": "Turn South"
+          },
+          "caption": {
+            "zh": "完成海上加油后折向东南逼近夏威夷以北。",
+            "en": "Fleet refuels and turns southeast toward Oahu."
+          },
+          "focus": [
+            30,
+            -162,
+            1.9
+          ]
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1941年12月7日 07:55",
+            "en": "Dec 7 · 07:55"
+          },
+          "title": {
+            "zh": "两波舰载机奇袭",
+            "en": "Two Strike Waves"
+          },
+          "caption": {
+            "zh": "逾 350 架舰载俯冲与鱼雷机突袭珍珠港，重创太平洋战列舰队。",
+            "en": "350+ carrier planes strike Battleship Row."
+          },
+          "focus": [
+            22.5,
+            -158,
+            2.5
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 44.95,
+          "lon": 147.65,
+          "name": {
+            "zh": "择捉岛单冠湾",
+            "en": "Hitokappu Bay"
+          }
+        },
+        {
+          "at": 0.65,
+          "lat": 26,
+          "lon": -158,
+          "name": {
+            "zh": "放飞海域",
+            "en": "Launch Point"
+          }
+        },
+        {
+          "at": 0.85,
+          "lat": 21.35,
+          "lon": -157.95,
+          "name": {
+            "zh": "珍珠港",
+            "en": "Pearl Harbor"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "ph-kido",
+          "name": {
+            "zh": "日军机动航母舰队",
+            "en": "Kido Butai Carriers"
+          },
+          "archetype": "carrier-group",
+          "faction": "japan",
+          "color": "#9e3e32",
+          "commander": {
+            "zh": "南云忠一",
+            "en": "Chūichi Nagumo"
+          },
+          "count": {
+            "zh": "6 艘航母 · 战舰护航",
+            "en": "6 fleet carriers"
+          },
+          "countBasis": {
+            "zh": "海军战史（确证）",
+            "en": "Confirmed naval log"
+          },
+          "origin": {
+            "zh": "单冠湾",
+            "en": "Kuril Islands"
+          },
+          "dest": {
+            "zh": "瓦胡岛以北 230 海里",
+            "en": "North of Oahu"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              44.95,
+              147.65
+            ],
+            [
+              0.22,
+              43,
+              165
+            ],
+            [
+              0.4,
+              41.5,
+              178
+            ],
+            [
+              0.54,
+              38,
+              -166
+            ],
+            [
+              0.72,
+              26,
+              -158
+            ],
+            [
+              1,
+              27.5,
+              -162.5
+            ]
+          ],
+          "note": {
+            "zh": "跨 180° 日期变更线航段自动分段。",
+            "en": "Antimeridian split renders North Pacific transit cleanly."
+          }
+        },
+        {
+          "id": "ph-air",
+          "name": {
+            "zh": "两波舰载突击机群",
+            "en": "Strike Air Waves"
+          },
+          "archetype": "dive-bomber",
+          "faction": "japan",
+          "color": "#b8452e",
+          "commander": {
+            "zh": "渊田美津雄",
+            "en": "Mitsuo Fuchida"
+          },
+          "count": {
+            "zh": "约 353 架舰载机",
+            "en": "353 carrier aircraft"
+          },
+          "countBasis": {
+            "zh": "档案记录（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "航母甲板",
+            "en": "Carriers"
+          },
+          "dest": {
+            "zh": "珍珠港",
+            "en": "Pearl Harbor"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.72,
+          "pts": [
+            [
+              0.72,
+              26,
+              -158
+            ],
+            [
+              0.86,
+              21.35,
+              -157.95
+            ],
+            [
+              1,
+              26.2,
+              -158.4
+            ]
+          ],
+          "note": {
+            "zh": "美军航母当时不在港内，保留了反击核心。",
+            "en": "US carriers were at sea, surviving to fight at Midway."
+          }
+        }
+      ]
+    },
+    "battle-of-midway": {
+      "title": {
+        "zh": "中途岛海战 · 五分钟逆转",
+        "en": "Battle of Midway (1942)"
+      },
+      "spanLabel": {
+        "zh": "1942年6月3日 — 6月6日",
+        "en": "Jun 3 — Jun 6, 1942"
+      },
+      "durationSec": 36,
+      "camera": [
+        30.2,
+        -174.2,
+        4.4
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·二战海空",
+          "en": "WWII Air-Sea"
+        },
+        "doctrine": {
+          "zh": "超视距航母对决 + 舰载俯冲轰炸机反击",
+          "en": "Over-horizon carrier duel"
+        },
+        "sequence": {
+          "zh": "密码破译伏击 → 换弹瞬间俯冲命中 → 击沉 4 艘日航母",
+          "en": "Ambush → dive strike → 4 carriers sunk"
+        },
+        "fixtureNote": {
+          "zh": "双方主力舰队未曾目视接触，全靠舰载机决胜",
+          "en": "Ships never sighted one another"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1942年6月3日",
+            "en": "Jun 3, 1942"
+          },
+          "title": {
+            "zh": "美航母埋伏东北",
+            "en": "US Ambush Northeast"
+          },
+          "caption": {
+            "zh": "破译密码后，美军 3 艘航母潜伏中途岛东北「幸运点」。",
+            "en": "Three US carriers lie in wait northeast of Midway."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "1942年6月4日 10:22",
+            "en": "Jun 4 · 10:22"
+          },
+          "title": {
+            "zh": "俯冲五分钟重创三航母",
+            "en": "Five Fatal Minutes"
+          },
+          "caption": {
+            "zh": "SBD 无畏式抓住日军甲板换弹时机，重创赤城/加贺/苍龙。",
+            "en": "SBD dive bombers catch three Japanese carriers rearming."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "1942年6月5–6日",
+            "en": "Jun 5–6, 1942"
+          },
+          "title": {
+            "zh": "飞龙号沉没·战局逆转",
+            "en": "Pacific Turning Point"
+          },
+          "caption": {
+            "zh": "太平洋攻守彻底易位，日本失去航母精锐核心。",
+            "en": "Japan loses four fleet carriers; momentum shifts to Allies."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 28.2,
+          "lon": -177.4,
+          "name": {
+            "zh": "中途岛",
+            "en": "Midway Atoll"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 30.6,
+          "lon": -178.2,
+          "name": {
+            "zh": "日航母受创区",
+            "en": "Carrier Strike Zone"
+          }
+        },
+        {
+          "at": 0.72,
+          "lat": 31.1,
+          "lon": -173.4,
+          "name": {
+            "zh": "幸运点伏击区",
+            "en": "Point Luck"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "mw-us-tf",
+          "name": {
+            "zh": "美军 TF16/17 航母群",
+            "en": "US TF-16 / TF-17"
+          },
+          "archetype": "carrier-group",
+          "faction": "usa",
+          "color": "#3d6282",
+          "commander": {
+            "zh": "斯普鲁恩斯 · 弗莱彻",
+            "en": "Spruance & Fletcher"
+          },
+          "count": {
+            "zh": "3 艘航母（企业/大黄蜂/约克城）",
+            "en": "3 fleet carriers"
+          },
+          "countBasis": {
+            "zh": "海军档案（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "珍珠港",
+            "en": "Pearl Harbor"
+          },
+          "dest": {
+            "zh": "幸运点海域",
+            "en": "Point Luck"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              29.8,
+              -169.5
+            ],
+            [
+              0.45,
+              31,
+              -173.2
+            ],
+            [
+              1,
+              31.4,
+              -175
+            ]
+          ],
+          "note": {
+            "zh": "约克城号沉没，换得击沉日军四艘主力航母。",
+            "en": "Yorktown lost in exchange for four Japanese carriers."
+          }
+        },
+        {
+          "id": "mw-jp-tf",
+          "name": {
+            "zh": "日军机动部队",
+            "en": "IJN Carrier Force"
+          },
+          "archetype": "carrier-group",
+          "faction": "japan",
+          "color": "#9e3e32",
+          "commander": {
+            "zh": "南云忠一",
+            "en": "Chūichi Nagumo"
+          },
+          "count": {
+            "zh": "4 艘航母（赤城/加贺/苍龙/飞龙）",
+            "en": "4 fleet carriers"
+          },
+          "countBasis": {
+            "zh": "海军档案（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "西北逼近",
+            "en": "NW Approach"
+          },
+          "dest": {
+            "zh": "中途岛外海",
+            "en": "Off Midway"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "retireAt": 0.85,
+          "pts": [
+            [
+              0,
+              32.8,
+              -179.4
+            ],
+            [
+              0.45,
+              30.6,
+              -178.2
+            ],
+            [
+              0.85,
+              30.8,
+              -177.2
+            ]
+          ],
+          "note": {
+            "zh": "四艘核心航母悉数战沉，扭转太平洋海战天平。",
+            "en": "All four carriers sunk in decisive turning point."
+          }
+        },
+        {
+          "id": "mw-sbd",
+          "name": {
+            "zh": "SBD 无畏式俯冲机群",
+            "en": "SBD Dauntless Strike"
+          },
+          "archetype": "dive-bomber",
+          "faction": "usa",
+          "color": "#4d7aa0",
+          "commander": {
+            "zh": "麦克拉斯基等",
+            "en": "McClusky Squadron"
+          },
+          "count": {
+            "zh": "俯冲轰炸机编队",
+            "en": "Dive-bomber waves"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "美航母甲板",
+            "en": "US Carriers"
+          },
+          "dest": {
+            "zh": "日航母编队",
+            "en": "IJN Carriers"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.3,
+          "pts": [
+            [
+              0.3,
+              31,
+              -173.2
+            ],
+            [
+              0.48,
+              30.6,
+              -178.2
+            ],
+            [
+              0.7,
+              31.2,
+              -174.1
+            ],
+            [
+              1,
+              31.4,
+              -175
+            ]
+          ],
+          "note": {
+            "zh": "抓住换弹窗口俯冲投弹，改写二战太平洋走势。",
+            "en": "Precision dive bombing decided the Pacific War."
+          }
+        }
+      ]
+    },
+    "hiroshima": {
+      "title": {
+        "zh": "广岛 · 核时代开端（克制纪念）",
+        "en": "Hiroshima · Memorial Record"
+      },
+      "spanLabel": {
+        "zh": "1945年8月6日 02:45 — 08:15",
+        "en": "Aug 6, 1945 · 02:45–08:15"
+      },
+      "durationSec": 34,
+      "camera": [
+        26,
+        138,
+        1.9
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "克制纪念·核时代",
+          "en": "Memorial · Atomic Age"
+        },
+        "doctrine": {
+          "zh": "远程战略轰炸航迹与科学等值半径示意",
+          "en": "Flight vector & blast radius contours"
+        },
+        "sequence": {
+          "zh": "无火焰特效 · 无爆炸音效 · 无计分，谨以史料铭记平民苦难",
+          "en": "No blast FX, no audio, solemn historical record"
+        },
+        "fixtureNote": {
+          "zh": "同心细环示意 1 km / 3 km / 10 km 影响范围",
+          "en": "Scaled rings: 1 / 3 / 10 km contours"
+        },
+        "memorial": true
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1945年8月6日 02:45",
+            "en": "02:45"
+          },
+          "title": {
+            "zh": "提尼安岛起飞",
+            "en": "Depart Tinian"
+          },
+          "caption": {
+            "zh": "B-29「艾诺拉·盖伊号」自马里亚纳提尼安岛北飞本州。",
+            "en": "Enola Gay departs Tinian Island northbound."
+          },
+          "focus": [
+            20,
+            143,
+            2.2
+          ]
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "07:09",
+            "en": "07:09"
+          },
+          "title": {
+            "zh": "抵近濑户内海",
+            "en": "Approach Honshu"
+          },
+          "caption": {
+            "zh": "经四国上空转向广岛三角洲方向。",
+            "en": "Inbound over Shikoku toward Hiroshima."
+          },
+          "focus": [
+            31,
+            135,
+            2.5
+          ]
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "08:15 · 和平纪念",
+            "en": "08:15 · Memorial"
+          },
+          "title": {
+            "zh": "影响半径科学示意",
+            "en": "Impact Contours"
+          },
+          "caption": {
+            "zh": "人类首次在战争中使用核武器，造成惨重平民伤亡。以史为鉴，珍视和平。",
+            "en": "First wartime atomic bombing; massive civilian loss remembered solemnly."
+          },
+          "focus": [
+            34.39,
+            132.45,
+            3.1
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 15,
+          "lon": 145.63,
+          "name": {
+            "zh": "提尼安岛",
+            "en": "Tinian"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 24.8,
+          "lon": 141.3,
+          "name": {
+            "zh": "硫磺岛航路",
+            "en": "Iwo Jima Corridor"
+          }
+        },
+        {
+          "at": 0.78,
+          "lat": 34.39,
+          "lon": 132.45,
+          "name": {
+            "zh": "广岛 · 08:15 纪念",
+            "en": "Hiroshima · 08:15"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "hi-b29",
+          "name": {
+            "zh": "B-29「艾诺拉·盖伊号」",
+            "en": "B-29 Enola Gay"
+          },
+          "archetype": "b29-bomber",
+          "faction": "usa",
+          "color": "#5e646a",
+          "commander": {
+            "zh": "保罗·蒂贝茨",
+            "en": "Paul Tibbets"
+          },
+          "count": {
+            "zh": "单机执行 · 气象机护航",
+            "en": "1 bomber + weather planes"
+          },
+          "countBasis": {
+            "zh": "历史档案（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "提尼安岛",
+            "en": "Tinian Island"
+          },
+          "dest": {
+            "zh": "广岛上空",
+            "en": "Hiroshima"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              15,
+              145.63
+            ],
+            [
+              0.42,
+              24.8,
+              141.3
+            ],
+            [
+              0.65,
+              31.8,
+              136
+            ],
+            [
+              0.78,
+              34.39,
+              132.45
+            ],
+            [
+              1,
+              29,
+              138
+            ]
+          ],
+          "note": {
+            "zh": "克制纪念模式：不配火焰爆炸与音效，仅呈现客观航迹与科学等值环。",
+            "en": "Solemn memorial mode: objective track and scaled contours only."
+          }
         }
       ]
     }

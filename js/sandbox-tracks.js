@@ -46,6 +46,13 @@
 .st-chapters { display: flex; gap: 4px; margin-top: 5px; overflow-x: auto; scrollbar-width: none; }
 .st-chapters::-webkit-scrollbar { display: none; }
 .st-caption { margin-top: 4px; font-size: 10px; color: #544535; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-weaponry { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(146,104,42,0.28); font-size: 9.5px; color: #4d3f30; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-w-tag { padding: 1px 5px; border-radius: 3px; color: #fbf4e6; font-weight: 600; flex: 0 0 auto; font-size: 9px; }
+.st-w-tag.cold { background: #7e5a32; }
+.st-w-tag.transitional { background: #a85f28; }
+.st-w-tag.gunpowder { background: #4a545e; }
+.st-w-tag.memorial { background: #5a5e63; }
+.st-w-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 #sandbox-entity-card {
   position: fixed; left: 16px; top: 88px; width: min(296px, calc(100vw - 24px));
   box-sizing: border-box; z-index: 64;
@@ -263,6 +270,99 @@
       }
       ctx.strokeStyle = color; ctx.lineWidth = 1.1;
       ctx.beginPath(); ctx.moveTo(-2, -1); ctx.lineTo(2, -1); ctx.stroke();
+    } else if (kind === "mongol-horse-archer") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      // Galloping horse silhouette + composite bow arc + horse-tail banner
+      ctx.fillStyle = "#6e4728"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.ellipse(0, 1, 9, 4, -0.08, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(7, -1); ctx.lineTo(12, -7); ctx.lineTo(15, -5); ctx.lineTo(10, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#53331c"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-6, 3); ctx.lineTo(-10, 9); ctx.moveTo(5, 3); ctx.lineTo(9, 8); ctx.stroke();
+      // Rider torso & drawn bow (stylized, non-stick)
+      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(-3.5, -8, 7, 7, 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#f3d8a0"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(4, -5, 5.5, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(-4, -7); ctx.lineTo(-12, -11); ctx.lineTo(-10, -5); ctx.closePath(); ctx.fill();
+    } else if (kind === "heavy-knight") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      // Armored barded warhorse + kite shield + couched lance
+      ctx.fillStyle = "#48586a"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.roundRect(-10, -3, 20, 9, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8, -2); ctx.lineTo(13, -7); ctx.lineTo(15, -4); ctx.lineTo(10, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(-2, -10); ctx.lineTo(5, -10); ctx.lineTo(5, -3); ctx.lineTo(1.5, 2); ctx.lineTo(-2, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#e8dfc8"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(-6, -5); ctx.lineTo(17, -7); ctx.stroke();
+    } else if (kind === "siege-tower-mangonel") {
+      ctx.scale(s, s);
+      ctx.fillStyle = "#6e4e32"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.fillRect(-10, -14, 11, 20); ctx.strokeRect(-10, -14, 11, 20);
+      ctx.fillStyle = "#9c7246"; ctx.fillRect(1, 0, 12, 6);
+      ctx.strokeStyle = "#3a2514"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(5, 1); ctx.lineTo(12, -12); ctx.stroke();
+      ctx.fillStyle = color; ctx.fillRect(-10, -17, 6, 3);
+    } else if (kind === "field-artillery" || kind === "heavy-howitzer") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#52463a"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.arc(-2, 4, 5.5, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = kind === "heavy-howitzer" ? "#4c504d" : "#8c6936";
+      ctx.beginPath(); ctx.moveTo(-9, 1); ctx.lineTo(12, -5); ctx.lineTo(13, 0); ctx.lineTo(-8, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      const fl = reduce ? 0 : Math.max(0, Math.sin(p * 3.4));
+      if (fl > 0.78) { ctx.fillStyle = `rgba(255,190,82,${(fl - 0.78) * 3.6})`; ctx.beginPath(); ctx.arc(15, -2.5, 4.5 + fl * 3, 0, TAU); ctx.fill(); }
+    } else if (kind === "musket-line") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.roundRect(-13, -7, 26, 14, 2); ctx.fill(); ctx.stroke();
+      // Hollow square emblem inside
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.4;
+      ctx.strokeRect(-7, -3.5, 14, 7);
+    } else if (kind === "heavy-cavalry") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(13, 7); ctx.lineTo(-13, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-6, 4); ctx.lineTo(6, -3); ctx.stroke();
+    } else if (kind === "trench-infantry") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.roundRect(-13, -7, 26, 14, 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-9, 2); ctx.lineTo(-4, -3); ctx.lineTo(0, 2); ctx.lineTo(4, -3); ctx.lineTo(9, 2); ctx.stroke();
+    } else if (kind === "carrier-group") {
+      ctx.rotate(angle);
+      ctx.scale(s, s);
+      // Wake
+      ctx.strokeStyle = "rgba(255,252,244,0.68)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-24, -4); ctx.lineTo(-14, -2); ctx.moveTo(-24, 4); ctx.lineTo(-14, 2); ctx.stroke();
+      // Flat flight deck silhouette + island
+      ctx.fillStyle = "#48545e"; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.moveTo(-17, -4.5); ctx.lineTo(16, -5.5); ctx.lineTo(19, 0); ctx.lineTo(16, 5.5); ctx.lineTo(-17, 4.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(244,236,216,0.75)"; ctx.lineWidth = 0.8; ctx.setLineDash([3, 2]);
+      ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = color; ctx.fillRect(-3, 2, 7, 3);
+    } else if (kind === "dive-bomber") {
+      ctx.rotate(angle);
+      ctx.scale(s * 0.92, s * 0.92);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 0.7;
+      for (const [ox, oy] of [[6, 0], [-4, -8], [-4, 8]]) {
+        ctx.beginPath();
+        ctx.moveTo(ox + 7, oy); ctx.lineTo(ox, oy - 1.5); ctx.lineTo(ox - 2, oy - 7); ctx.lineTo(ox - 4, oy - 1.5);
+        ctx.lineTo(ox - 7, oy - 3); ctx.lineTo(ox - 6, oy); ctx.lineTo(ox - 7, oy + 3);
+        ctx.lineTo(ox - 4, oy + 1.5); ctx.lineTo(ox - 2, oy + 7); ctx.lineTo(ox, oy + 1.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    } else if (kind === "b29-bomber") {
+      ctx.rotate(angle);
+      ctx.scale(s, s);
+      // Solemn high-altitude silver-slate 4-engine silhouette
+      ctx.fillStyle = "#5c6268"; ctx.strokeStyle = "#f4f1ea"; ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(15, 0); ctx.lineTo(3, -2.2); ctx.lineTo(1, -16); ctx.lineTo(-2.5, -16); ctx.lineTo(-2.5, -2.2);
+      ctx.lineTo(-13, -1.8); ctx.lineTo(-16, -6); ctx.lineTo(-17, 0); ctx.lineTo(-16, 6); ctx.lineTo(-13, 1.8);
+      ctx.lineTo(-2.5, 2.2); ctx.lineTo(-2.5, 16); ctx.lineTo(1, 16); ctx.lineTo(3, 2.2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
     } else {
       // Corps banner counter (zero stick figures)
       ctx.scale(s, s);
@@ -407,6 +507,15 @@
       this._renderCard();
     },
 
+    isWeaponryOn() {
+      return !(this.host && this.host.map && this.host.map.toggles && this.host.map.toggles.weaponry === false);
+    },
+
+    syncWeaponry() {
+      this._syncUI();
+      if (this.host && this.host.map) this.host.map._fxDirty = true;
+    },
+
     _lang() { return (this.host && this.host.state && this.host.state.lang) || "zh"; },
     _tr(obj) { return obj ? (this._lang() === "zh" ? obj.zh : (obj.en || obj.zh)) : ""; },
 
@@ -437,7 +546,8 @@
           <span class="st-legend"><span><i></i>${this._lang() === "zh" ? "确证" : "Confirmed"}</span><span><i class="dash"></i>${this._lang() === "zh" ? "通说" : "Probable"}</span></span>
         </div>
         <div class="st-chapters"></div>
-        <div class="st-caption"></div>`;
+        <div class="st-caption"></div>
+        <div class="st-weaponry" hidden></div>`;
       document.body.appendChild(bar);
       this._bar = bar;
 
@@ -470,6 +580,17 @@
         const i = Number(b.dataset.ch);
         b.classList.toggle("active", chs[i] === ch);
       });
+      const wEl = this._bar.querySelector(".st-weaponry");
+      const w = this.demo.weaponry;
+      if (wEl) {
+        if (w && this.isWeaponryOn()) {
+          wEl.hidden = false;
+          const tagCls = w.memorial ? "memorial" : (w.sublayer || "cold");
+          wEl.innerHTML = `<span class="st-w-tag ${tagCls}">${this._tr(w.sublayerName)}</span><span class="st-w-text">${this._tr(w.doctrine)} · ${this._tr(w.sequence)}</span>`;
+        } else {
+          wEl.hidden = true;
+        }
+      }
     },
 
     _renderCard() {
@@ -560,45 +681,93 @@
       ctx.save();
       ctx.setTransform(map.dpr, 0, 0, map.dpr, 0, 0);
 
-      // 1. Tactical schematic inset for 1453 Constantinople (world base map zooms out too far for city walls)
-      const isCityInset = this.demoId === "fall-of-constantinople" && (this.demo.fixtures || []).length > 0;
-      if (isCityInset) {
+      const wOn = this.isWeaponryOn();
+
+      // 1. Tactical schematic insets for city/battlefield demos (1453, Waterloo 1815, Verdun 1916)
+      const isCityInset = (this.demoId === "fall-of-constantinople" || this.demoId === "battle-of-waterloo" || this.demoId === "battle-of-verdun");
+      if (isCityInset && wOn) {
         const cx = map.W * 0.50, cy = map.H * 0.44;
-        const iw = Math.min(540, map.W - 36), ih = Math.min(320, map.H - 220);
+        const iw = Math.min(560, map.W - 36), ih = Math.min(324, map.H - 220);
         const ix = cx - iw / 2, iy = cy - ih / 2;
-        const prj = (lat, lon) => ({
-          x: ix + ((lon - 28.885) / 0.13) * iw,
-          y: iy + ((41.055 - lat) / 0.068) * ih,
-        });
+        const isWL = this.demoId === "battle-of-waterloo";
+        const isVD = this.demoId === "battle-of-verdun";
+        const prj = isWL
+          ? (lat, lon) => ({ x: ix + ((lon - 4.382) / 0.082) * iw, y: iy + ((50.695 - lat) / 0.036) * ih })
+          : isVD
+          ? (lat, lon) => ({ x: ix + ((lon - 5.355) / 0.135) * iw, y: iy + ((49.268 - lat) / 0.122) * ih })
+          : (lat, lon) => ({ x: ix + ((lon - 28.885) / 0.13) * iw, y: iy + ((41.055 - lat) / 0.068) * ih });
         ctx.save();
-        // Parchment tactical chart card
         ctx.fillStyle = "rgba(244,237,221,0.96)";
         ctx.strokeStyle = "rgba(130,96,46,0.82)";
         ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 8); ctx.fill(); ctx.stroke();
-        // Water bodies: Golden Horn & Bosphorus / Marmara schematic
         ctx.save();
         ctx.beginPath(); ctx.roundRect(ix + 1, iy + 1, iw - 2, ih - 2, 7); ctx.clip();
-        ctx.fillStyle = "rgba(148,184,192,0.52)";
-        ctx.beginPath();
-        ctx.moveTo(ix + iw * 0.36, iy); ctx.lineTo(ix + iw * 0.78, iy + ih * 0.54);
-        ctx.lineTo(ix + iw, iy + ih * 0.54); ctx.lineTo(ix + iw, iy + ih); ctx.lineTo(ix, iy + ih);
-        ctx.lineTo(ix, iy + ih * 0.88); ctx.lineTo(ix + iw * 0.74, iy + ih * 0.62);
-        ctx.closePath(); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(ix + iw * 0.78, iy); ctx.lineTo(ix + iw, iy); ctx.lineTo(ix + iw, iy + ih * 0.58);
-        ctx.lineTo(ix + iw * 0.78, iy + ih * 0.56); ctx.closePath(); ctx.fill();
-        // Peninsula & Pera labels
-        ctx.fillStyle = "rgba(88,68,46,0.46)"; ctx.font = "600 11px 'Songti SC',serif";
-        ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText("金角湾", ix + iw * 0.53, iy + ih * 0.34);
-        ctx.fillText("君士坦丁堡半岛", ix + iw * 0.42, iy + ih * 0.66);
-        ctx.fillText("佩拉高地", ix + iw * 0.69, iy + ih * 0.16);
-        ctx.fillText("马尔马拉海", ix + iw * 0.38, iy + ih * 0.92);
-        // Header strip
-        ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif";
-        ctx.textAlign = "left"; ctx.textBaseline = "top";
-        ctx.fillText("1453 君士坦丁堡城防详图（示意图）", ix + 14, iy + 11);
+
+        if (isWL) {
+          // Reverse slope ridge & strongpoints
+          ctx.fillStyle = "rgba(154,142,110,0.22)";
+          ctx.beginPath(); ctx.ellipse(ix + iw * 0.34, iy + ih * 0.34, iw * 0.28, ih * 0.12, 0, 0, TAU); ctx.fill();
+          ctx.strokeStyle = "rgba(92,76,48,0.48)"; ctx.lineWidth = 2; ctx.setLineDash([6, 3]);
+          ctx.beginPath(); ctx.moveTo(ix + iw * 0.08, iy + ih * 0.34); ctx.lineTo(ix + iw * 0.62, iy + ih * 0.34); ctx.stroke(); ctx.setLineDash([]);
+          // French battery firing fan
+          const gun = prj(50.665, 4.412);
+          ctx.fillStyle = "rgba(180,68,38,0.12)";
+          ctx.beginPath(); ctx.moveTo(gun.x, gun.y); ctx.arc(gun.x, gun.y, ih * 0.52, -Math.PI * 0.72, -Math.PI * 0.28); ctx.closePath(); ctx.fill();
+          // Farm strongpoints
+          for (const [lat, lon, nm] of [[50.671, 4.395, "乌古蒙"], [50.678, 4.412, "拉海圣"]]) {
+            const fp = prj(lat, lon);
+            ctx.fillStyle = "#6e5034"; ctx.fillRect(fp.x - 7, fp.y - 5, 14, 10);
+            ctx.fillStyle = "rgba(68,52,36,0.75)"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "left";
+            ctx.fillText(nm, fp.x + 10, fp.y + 3);
+          }
+          ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+          ctx.fillText("1815 滑铁卢线列战局详图（示意图）", ix + 14, iy + 11);
+        } else if (isVD) {
+          // Meuse river curve
+          ctx.strokeStyle = "rgba(116,158,172,0.78)"; ctx.lineWidth = 8; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(ix + iw * 0.12, iy); ctx.quadraticCurveTo(ix + iw * 0.28, iy + ih * 0.55, ix + iw * 0.18, iy + ih); ctx.stroke();
+          // Zigzag trench lines + barbed wire hashes
+          const drawTrench = (pts, col) => {
+            ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath();
+            pts.forEach((pt, i) => { const s = prj(pt[0], pt[1]); if (i === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y); });
+            ctx.stroke();
+          };
+          drawTrench([[49.238, 5.38], [49.228, 5.405], [49.235, 5.43], [49.222, 5.455], [49.228, 5.48]], "#4e463a");
+          drawTrench([[49.208, 5.375], [49.198, 5.40], [49.206, 5.425], [49.194, 5.452], [49.202, 5.478]], "#3b5874");
+          // Barbed wire crosses band
+          ctx.strokeStyle = "rgba(92,72,56,0.65)"; ctx.lineWidth = 1;
+          for (let k = 0; k < 10; k++) {
+            const bx = ix + iw * (0.20 + k * 0.068), by = iy + ih * (0.43 + (k % 2) * 0.03);
+            ctx.beginPath(); ctx.moveTo(bx - 3, by - 3); ctx.lineTo(bx + 3, by + 3); ctx.moveTo(bx + 3, by - 3); ctx.lineTo(bx - 3, by + 3); ctx.stroke();
+          }
+          // Creeping barrage zone
+          const barY = iy + ih * (0.28 + Math.min(0.32, this.t * 0.35));
+          ctx.fillStyle = "rgba(180,68,38,0.14)";
+          ctx.fillRect(ix + iw * 0.22, barY - 12, iw * 0.62, 24);
+          ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+          ctx.fillText("1916 凡尔登堑壕与徐进弹幕详图（示意图）", ix + 14, iy + 11);
+        } else {
+          // 1453 Constantinople water bodies + walls
+          ctx.fillStyle = "rgba(148,184,192,0.52)";
+          ctx.beginPath();
+          ctx.moveTo(ix + iw * 0.36, iy); ctx.lineTo(ix + iw * 0.78, iy + ih * 0.54);
+          ctx.lineTo(ix + iw, iy + ih * 0.54); ctx.lineTo(ix + iw, iy + ih); ctx.lineTo(ix, iy + ih);
+          ctx.lineTo(ix, iy + ih * 0.88); ctx.lineTo(ix + iw * 0.74, iy + ih * 0.62);
+          ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(ix + iw * 0.78, iy); ctx.lineTo(ix + iw, iy); ctx.lineTo(ix + iw, iy + ih * 0.58);
+          ctx.lineTo(ix + iw * 0.78, iy + ih * 0.56); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "rgba(88,68,46,0.46)"; ctx.font = "600 11px 'Songti SC',serif";
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText("金角湾", ix + iw * 0.53, iy + ih * 0.34);
+          ctx.fillText("君士坦丁堡半岛", ix + iw * 0.42, iy + ih * 0.66);
+          ctx.fillText("佩拉高地", ix + iw * 0.69, iy + ih * 0.16);
+          ctx.fillText("马尔马拉海", ix + iw * 0.38, iy + ih * 0.92);
+          ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif";
+          ctx.textAlign = "left"; ctx.textBaseline = "top";
+          ctx.fillText("1453 君士坦丁堡城防详图（示意图）", ix + 14, iy + 11);
+        }
         // Fixtures inside inset
         for (const fx of (this.demo.fixtures || [])) {
           if (fx.type === "theodosian-wall") {
@@ -692,6 +861,30 @@
       for (const ent of (this.demo.entities || [])) {
         if (this.t < (ent.appearAt || 0) && !reduce) continue;
         traceSafeLine(ctx, map, ent.pts, this.t, ent.certainty || "probable", ent.color || "#a83e2c", tier === "node" ? 2.6 : 2.1, p, reduce);
+      }
+
+      // 2b. Solemn Memorial Contours for Hiroshima (NO blast flash, NO fire, NO audio)
+      if (wOn && this.demo.weaponry && this.demo.weaponry.memorial && this.t >= 0.72) {
+        const hp = map.project(132.45, 34.39);
+        const rings = [[20, "1 km", -0.6], [42, "3 km", 0.0], [72, "10 km", 0.55]];
+        ctx.save();
+        for (const [rad, lbl, ang] of rings) {
+          ctx.beginPath(); ctx.arc(hp.x, hp.y, rad, 0, TAU);
+          ctx.fillStyle = "rgba(92,98,104,0.06)"; ctx.fill();
+          ctx.strokeStyle = "rgba(92,98,104,0.58)"; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+          const lx = hp.x + Math.cos(ang) * (rad + 4);
+          const ly = hp.y + Math.sin(ang) * (rad + 4);
+          ctx.fillStyle = "rgba(250,248,244,0.88)";
+          ctx.fillRect(lx - 2, ly - 6, 30, 12);
+          ctx.fillStyle = "#3c4045"; ctx.font = "600 9px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(lbl, lx, ly);
+        }
+        ctx.fillStyle = "rgba(250,248,244,0.94)";
+        ctx.beginPath(); ctx.roundRect(hp.x - 86, hp.y + 82, 172, 20, 3); ctx.fill();
+        ctx.strokeStyle = "rgba(92,98,104,0.45)"; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.fillStyle = "#3c4045"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("1945年8月6日 08:15 · 和平纪念", hp.x, hp.y + 92);
+        ctx.restore();
       }
 
       // 3. Timed waypoints

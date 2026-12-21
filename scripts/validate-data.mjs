@@ -183,6 +183,12 @@ if (fs.existsSync(sandboxPath)) {
   for (const [did, demo] of Object.entries(demos)) {
     sandboxDemoCount++;
     if (!ids.has(did)) add(`sandbox demo "${did}" does not match any event slug`);
+    if (demo.weaponry && !["cold", "transitional", "gunpowder", "civic"].includes(demo.weaponry.sublayer)) {
+      add(`sandbox ${did}: invalid weaponry sublayer "${demo.weaponry.sublayer}"`);
+    }
+    if (did === "hiroshima" && !(demo.weaponry && demo.weaponry.memorial === true)) {
+      add(`sandbox hiroshima: memorial mode must remain enabled`);
+    }
     const ev = evById.get(did);
     for (const ent of demo.entities || []) {
       const arch = archs[ent.archetype];

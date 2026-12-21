@@ -107,7 +107,7 @@
       this.selected = null;
       this.hovered = null;
       this.highlight = null;
-      this.toggles = { events: true, polities: true, links: true, sync: true, labels: false, historicalLabels: true, allEvents: false };
+      this.toggles = { events: true, polities: true, links: true, sync: true, labels: false, historicalLabels: true, allEvents: false, weaponry: true };
       this.dragging = false;
       this.moved = false;
       this.pointers = new Map();
