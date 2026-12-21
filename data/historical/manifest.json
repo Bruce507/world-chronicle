@@ -28,15 +28,39 @@
    "labels": 26
   },
   {
+   "year": 200,
+   "file": "world_200.json",
+   "features": 80,
+   "labels": 26
+  },
+  {
    "year": 500,
    "file": "world_500.json",
    "features": 89,
    "labels": 26
   },
   {
+   "year": 751,
+   "file": "world_751.json",
+   "features": 130,
+   "labels": 28
+  },
+  {
    "year": 1000,
    "file": "world_1000.json",
    "features": 132,
+   "labels": 26
+  },
+  {
+   "year": 1142,
+   "file": "world_1142.json",
+   "features": 133,
+   "labels": 28
+  },
+  {
+   "year": 1279,
+   "file": "world_1279.json",
+   "features": 115,
    "labels": 26
   },
   {
@@ -79,6 +103,12 @@
    "year": 1914,
    "file": "world_1914.json",
    "features": 140,
+   "labels": 26
+  },
+  {
+   "year": 1918,
+   "file": "world_1918.json",
+   "features": 168,
    "labels": 26
   },
   {

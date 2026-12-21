@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const BASE = "data/historical/";
-  const V = "?v=20261107h";
+  const V = "?v=20261221g";
   const H = (window.HistoricalBorders = {
     enabled: true,
     manifest: null,

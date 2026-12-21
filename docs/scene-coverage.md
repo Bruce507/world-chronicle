@@ -2,9 +2,9 @@
 
 Standard A: every event has a correct visual family; the 32 hero entries have bespoke illustration scenes (pilot batches: 12 + 6 + 6 + 6 themes).
 
-- 事件总数：523
+- 事件总数：530
 - 当前分派：56 个家族
-- 需要修正：0
+- 需要修正：1
 - 英雄条目：32
 
 ## 家族分布（目标）
@@ -12,21 +12,21 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 家族 | 事件数 |
 |---|---:|
 | `modern-founding` | 102 |
+| `revolution` | 34 |
 | `city-modern` | 34 |
-| `revolution` | 33 |
 | `cannon` | 32 |
 | `naval` | 29 |
+| `siege` | 20 |
 | `disaster` | 19 |
-| `siege` | 19 |
 | `cavalry` | 18 |
 | `city-earlymodern` | 18 |
 | `caravel` | 15 |
-| `city-medieval` | 11 |
+| `city-medieval` | 12 |
 | `treaty` | 11 |
+| `cn-founding` | 10 |
 | `city` | 9 |
 | `industry` | 9 |
 | `city-classical` | 8 |
-| `cn-founding` | 8 |
 | `camel` | 8 |
 | `ziggurat` | 6 |
 | `pyramid` | 6 |
@@ -35,6 +35,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `march` | 5 |
 | `megalith` | 5 |
 | `script` | 5 |
+| `islamic-founding` | 5 |
 | `junk` | 5 |
 | `trench` | 5 |
 | `air` | 5 |
@@ -47,13 +48,12 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `sea-founding` | 4 |
 | `roman-founding` | 4 |
 | `stupa` | 4 |
-| `islamic-founding` | 4 |
+| `south-asian-founding` | 4 |
 | `rocket` | 4 |
 | `hunt` | 3 |
 | `city-ancient` | 3 |
 | `palace` | 3 |
 | `phalanx` | 3 |
-| `south-asian-founding` | 3 |
 | `church` | 3 |
 | `cn-cavalry` | 3 |
 | `african-founding` | 3 |
@@ -68,10 +68,11 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `mughal-tomb` | 1 |
 | `pilgrim` | 1 |
 
-## 需要修正的分派（0）
+## 需要修正的分派（1）
 
 | 年份 | ID | 事件 | 当前 | 目标 |
 |---:|---|---|---|---|
+| 1918 | `collapse-of-four-empires` | 四大帝国同时崩溃 | `ziggurat` | `revolution` |
 
 ## 全量清单
 
@@ -140,6 +141,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | -221 | `qin-unifies-china` | 秦统一六国 | ea | `cn-founding` | `cn-founding` | ★ |
 | -218 | `hannibal-crosses-the-alps` | 汉尼拔翻越阿尔卑斯 | eu | `cavalry` | `cavalry` |  |
 | -202 | `battle-of-zama` | 扎马之战 | af | `cavalry` | `cavalry` |  |
+| -202 | `han-dynasty-founded` | 汉朝建立 | ea | `cn-founding` | `cn-founding` |  |
 | -130 | `the-silk-road` | 丝绸之路贯通 | ca | `camel` | `camel` | ★ |
 | -100 | `nazca-lines` | 纳斯卡地画 | la | `megalith` | `megalith` |  |
 | -44 | `assassination-of-caesar` | 凯撒遇刺 | eu | `city-classical` | `city-classical` |  |
@@ -167,6 +169,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 537 | `hagia-sophia` | 圣索菲亚大教堂 | eu | `mosque` | `mosque` |  |
 | 541 | `plague-of-justinian` | 查士丁尼瘟疫 | eu | `plague` | `plague` |  |
 | 570 | `birth-of-muhammad` | 穆罕默德诞生 | me | `city` | `city` |  |
+| 589 | `sui-reunifies-china` | 隋朝统一中国 | ea | `cn-founding` | `cn-founding` |  |
 | 618 | `tang-dynasty` | 唐朝建立 | ea | `cn-founding` | `cn-founding` |  |
 | 622 | `the-hijra` | 希吉拉 | me | `camel` | `camel` | ★ |
 | 629 | `xuanzangs-journey-to-the-west` | 玄奘西行求法 | ca | `pilgrim` | `pilgrim` | ★ |
@@ -185,6 +188,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 868 | `diamond-sutra-printed` | 《金刚经》雕版印刷 | ea | `printing` | `printing` |  |
 | 900 | `chimu-kingdom` | 奇穆王国 | la | `city-medieval` | `city-medieval` |  |
 | 900 | `maya-collapse` | 玛雅古典期崩溃 | la | `disaster` | `disaster` |  |
+| 907 | `fall-of-the-tang-dynasty` | 唐朝灭亡 | ea | `city-medieval` | `city-medieval` |  |
 | 930 | `althing-at-thingvellir` | 冰岛阿尔庭 | eu | `city-medieval` | `city-medieval` |  |
 | 938 | `battle-of-bach-ang` | 白藤江之战 | sea | `naval` | `naval` |  |
 | 950 | `toltec-and-tula` | 托尔特克与图拉 | la | `city` | `city` |  |
@@ -201,6 +205,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1085 | `kanem-bornu` | 卡涅姆-博尔努王国 | af | `camel` | `camel` |  |
 | 1099 | `first-crusade` | 第一次十字军东征 | me | `siege` | `siege` |  |
 | 1121 | `battle-of-didgori` | 迪德戈里之战 | me | `cavalry` | `cavalry` |  |
+| 1127 | `jingkang-incident-and-southern-song` | 靖康之变与南宋南渡 | ea | `siege` | `siege` |  |
 | 1185 | `kamakura-shogunate` | 镰仓幕府 | ea | `city-medieval` | `city-medieval` |  |
 | 1187 | `battle-of-hattin` | 哈丁战役 | me | `cavalry` | `cavalry` |  |
 | 1200 | `moai-of-rapa-nui` | 复活节岛石像 | oc | `megalith` | `megalith` |  |
@@ -220,6 +225,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1279 | `battle-of-yamen` | 崖山海战 | ea | `naval` | `naval` |  |
 | 1293 | `majapahit` | 满者伯夷 | sea | `sea-founding` | `sea-founding` |  |
 | 1297 | `monaco-modern-statehood` | 摩纳哥 · 现代国家形成 | eu | `city-medieval` | `city-medieval` |  |
+| 1299 | `ottoman-empire-founded` | 奥斯曼帝国建立 | me | `islamic-founding` | `islamic-founding` |  |
 | 1300 | `maori-reach-aotearoa` | 毛利人抵达新西兰 | oc | `ship` | `ship` | ★ |
 | 1324 | `mansa-musas-pilgrimage` | 曼萨·穆萨朝觐 | af | `camel` | `camel` |  |
 | 1325 | `tenochtitlan-founded` | 特诺奇蒂特兰建城 | la | `american-founding` | `american-founding` | ★ |
@@ -257,6 +263,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1521 | `magellan-in-the-philippines` | 麦哲伦抵菲律宾 | sea | `caravel` | `caravel` |  |
 | 1526 | `banten-sultanate` | 万丹苏丹国 | sea | `junk` | `junk` |  |
 | 1526 | `first-battle-of-panipat` | 第一次帕尼帕特战役 | sa | `cavalry` | `cavalry` |  |
+| 1526 | `mughal-empire-founded` | 莫卧儿帝国建立 | sa | `south-asian-founding` | `south-asian-founding` |  |
 | 1526 | `battle-of-mohacs` | 莫哈奇战役 | eu | `cannon` | `cannon` |  |
 | 1529 | `siege-of-vienna-1529` | 维也纳之围（1529） | eu | `siege` | `siege` |  |
 | 1533 | `fall-of-the-inca` | 皮萨罗灭印加 | la | `cavalry` | `cavalry` | ★ |
@@ -385,6 +392,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1917 | `finnish-independence` | 芬兰独立 | eu | `modern-founding` | `modern-founding` |  |
 | 1918 | `the-1918-influenza` | 1918 年流感大流行 | na | `plague` | `plague` |  |
 | 1918 | `armistice-of-1918` | 一战停战 | eu | `treaty` | `treaty` |  |
+| 1918 | `collapse-of-four-empires` | 四大帝国同时崩溃 | eu | `ziggurat` | `revolution` |  |
 | 1919 | `treaty-of-versailles` | 《凡尔赛和约》 | eu | `treaty` | `treaty` |  |
 | 1919 | `may-fourth-movement` | 五四运动 | ea | `revolution` | `revolution` |  |
 | 1919 | `amritsar-massacre` | 阿姆利则惨案 | sa | `revolution` | `revolution` |  |

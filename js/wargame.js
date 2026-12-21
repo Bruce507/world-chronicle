@@ -527,8 +527,64 @@
       }
     },
 
+    _drawGlobalWeaponry(ctx, map) {
+      const lang = map.lang || "zh";
+      const zh = lang === "zh";
+      const curY = map.year || 0;
+      const wars = map.visibleEvents()
+        .filter((e) => e && e.k === "war" && e.y <= curY + 25)
+        .sort((a, b) => Math.abs(a.y - curY) - Math.abs(b.y - curY))
+        .slice(0, 10);
+      if (!wars.length) return;
+      const placed = [];
+      ctx.save();
+      ctx.font = "600 9px " + (zh ? "'PingFang SC','Noto Sans SC',sans-serif" : "sans-serif");
+      ctx.textBaseline = "middle";
+      for (const ev of wars) {
+        const sp = map.project(ev.lon, ev.lat);
+        if (sp.x < 16 || sp.x > map.W - 24 || sp.y < 52 || sp.y > map.H - 48) continue;
+        const isMemorial = ev.id === "hiroshima" || ev.id === "nagasaki";
+        const isOngoing = ev.y >= 2020;
+        const doc = this.classifyDoctrine(ev, null);
+        const col = isMemorial || isOngoing ? "#5a5e63"
+          : (doc === "ancient_phalanx" || doc === "steppe_envelopment" || doc === "siege_fortress") ? "#7e5a32"
+          : doc === "naval_broadside" ? "#2e5c6e"
+          : (doc === "musket_line" || doc === "trench_attrition" || doc === "mechanized_combined") ? "#4a545e"
+          : "#5a5e63";
+        const lbl = isMemorial ? (zh ? "和平纪念" : "Memorial")
+          : isOngoing ? (zh ? "静态标注" : "Static")
+          : ((DOCTRINES[doc] && (DOCTRINES[doc][lang] || DOCTRINES[doc].zh)) || (zh ? "作战态势" : "Doctrine"));
+        const tw = ctx.measureText(lbl).width + 18;
+        const thPx = 16;
+        const bx = sp.x - tw / 2, by = sp.y + 11;
+        const box = [bx, by, bx + tw, by + thPx];
+        if (placed.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
+        placed.push(box);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, thPx, 3);
+        else ctx.rect(bx, by, tw, thPx);
+        ctx.fill();
+        ctx.strokeStyle = "#fbf4e6";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        // Mini geometric emblem dot (crossed blades / ring / diamond)
+        ctx.fillStyle = "#fbf4e6";
+        ctx.beginPath();
+        ctx.arc(bx + 7, by + thPx / 2, 2.3, 0, TAU);
+        ctx.fill();
+        ctx.textAlign = "left";
+        ctx.fillText(lbl, bx + 13, by + thPx / 2 + 0.5);
+      }
+      ctx.restore();
+    },
+
     drawOverlay(ctx, map, ts) {
       this._hits = [];
+      // Global weaponry doctrine tokens during free map exploration
+      if (!this.activeEv && map.toggles && map.toggles.weaponry && !(window.SandboxTracks && window.SandboxTracks.active) && !(window.MapTheatre && window.MapTheatre.active) && (map.view.zoom || 1) >= 1.15 && map.visibleEvents) {
+        this._drawGlobalWeaponry(ctx, map);
+      }
       if (!this.activeEv || !this.globalWarId || !this.linkedTheatres.length) return;
       const th = window.MapTheatre;
       const frozen = !!(map && map.reduceMotion) || !!(th && th.still);

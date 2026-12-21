@@ -49,7 +49,7 @@ try {
     hero: window.HeroScenes.list().length,
     tierB: window.VariantScenes.list().length,
   }));
-  check("events = 523", counts.events === 523, counts.events);
+  check("events = 530", counts.events === 530, counts.events);
   check("scene families = 56", counts.families === 56, counts.families);
   check("Hero scenes = 32", counts.hero === 32, counts.hero);
   check("Tier B variants = 57", counts.tierB === 57, counts.tierB);

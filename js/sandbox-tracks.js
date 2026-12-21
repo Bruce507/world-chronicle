@@ -70,10 +70,13 @@
 .se-acts { display: flex; gap: 6px; align-items: center; }
 .se-cert { margin-left: auto; font-size: 9.5px; padding: 1px 6px; border-radius: 3px; background: rgba(146,104,42,0.14); color: #6e4e1c; }
 #sandbox-hover-tip {
-  position: fixed; z-index: 66; pointer-events: none;
-  background: rgba(42,32,22,0.92); color: #fbf4e6; font-size: 10.5px;
-  padding: 3px 8px; border-radius: 4px; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+  position: fixed; z-index: 66; pointer-events: none; max-width: 260px;
+  background: rgba(38,29,20,0.95); color: #fbf4e6; font-size: 10px; line-height: 1.42;
+  padding: 5px 9px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  border: 1px solid rgba(217,164,65,0.48); white-space: normal;
 }
+#sandbox-hover-tip b { font-size: 11px; color: #f6e3b6; display: block; margin-bottom: 1px; }
+#sandbox-hover-tip span { display: block; opacity: 0.92; }
 @media (max-width: 720px) {
   #sandbox-lens-bar { bottom: 8px; padding: 7px 9px; width: calc(100vw - 12px); }
   .st-title { max-width: 150px; font-size: 12px; }
@@ -709,7 +712,7 @@
         </div>
         <div class="st-scrub-row">
           <input class="st-scrub" type="range" min="0" max="1" step="0.002" value="0" aria-label="事件内进度" />
-          <span class="st-legend"><span><i></i>${this._lang() === "zh" ? "确证" : "Confirmed"}</span><span><i class="dash"></i>${this._lang() === "zh" ? "通说" : "Probable"}</span></span>
+          <span class="st-legend"><span><i></i>${this._lang() === "zh" ? "确证" : "Confirmed"}</span><span><i class="dash"></i>${this._lang() === "zh" ? "通说" : "Probable"}</span><span>${this._lang() === "zh" ? "符号化比例尺" : "Symbolic scale"}</span></span>
         </div>
         <div class="st-chapters"></div>
         <div class="st-caption"></div>
@@ -728,7 +731,11 @@
       bar.querySelector(".st-title").textContent = this._tr(this.demo.title);
       bar.querySelector('[data-st="play"]').onclick = () => this.togglePlay();
       bar.querySelector('[data-st="replay"]').onclick = () => this.replay();
-      bar.querySelector('[data-st="speed"]').onclick = () => this.setSpeed(this.speed === 1 ? 2 : 1);
+      bar.querySelector('[data-st="speed"]').onclick = () => {
+        const tiers = [1, 2, 4, 16];
+        const next = tiers[(tiers.indexOf(this.speed) + 1) % tiers.length];
+        this.setSpeed(next);
+      };
       bar.querySelector('[data-st="close"]').onclick = () => this.close();
       bar.querySelector(".st-scrub").oninput = (e) => { this.paused = true; this.seek(e.target.value); };
     },
@@ -823,10 +830,12 @@
         this._tip.id = "sandbox-hover-tip";
         document.body.appendChild(this._tip);
       }
-      this._tip.textContent = `${this._tr(h.ent.name)} · ${this._tr(h.ent.count)}`;
+      const zh = this._lang() === "zh";
+      const cert = CERT_LABEL[h.ent.certainty] || CERT_LABEL.probable;
+      this._tip.innerHTML = `<b>${this._tr(h.ent.name)}</b><span>${zh ? "规模：" : "Force: "}${this._tr(h.ent.count)} · ${zh ? cert.zh : cert.en}</span><span>${zh ? "指挥：" : "Lead: "}${this._tr(h.ent.commander)}</span><span>${this._tr(h.ent.origin)} → ${this._tr(h.ent.dest)}</span>`;
       this._tip.style.display = "block";
-      this._tip.style.left = `${Math.min(window.innerWidth - 180, x + 14)}px`;
-      this._tip.style.top = `${Math.max(12, y - 26)}px`;
+      this._tip.style.left = `${Math.min(window.innerWidth - 268, Math.max(10, x + 14))}px`;
+      this._tip.style.top = `${Math.max(12, y - 62)}px`;
       return true;
     },
 

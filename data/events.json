@@ -1739,6 +1739,33 @@
     }
   },
   {
+    "y": -202,
+    "lat": 34.26,
+    "lon": 108.94,
+    "c": "CN",
+    "rg": "ea",
+    "k": "politics",
+    "s": "city",
+    "t": [
+      "汉朝建立",
+      "Han Dynasty Founded"
+    ],
+    "d": [
+      "刘邦击败项羽建立西汉，承秦制而行休养生息，奠定此后四百年汉帝国盛世与丝路东端基石。",
+      "Liu Bang defeats Xiang Yu to found the Western Han, consolidating imperial governance and initiating four centuries of Han rule."
+    ],
+    "tx": {
+      "es": "Fundación de la dinastía Han",
+      "fr": "Fondation de la dynastie Han",
+      "ar": "تأسيس أسرة هان"
+    },
+    "dx": {
+      "es": "Liu Bang derrota a Xiang Yu y funda los Han Occidentales, iniciando cuatro siglos de imperio.",
+      "fr": "Liu Bang bat Xiang Yu et fonde les Han occidentaux, ouvrant quatre siècles d'empire.",
+      "ar": "هزم ليو بانغ شيانغ يو وأسس أسرة هان الغربية لبدء أربعة قرون من الحكم الإمبراطوري."
+    }
+  },
+  {
     "y": -130,
     "lat": 40.14,
     "lon": 94.66,
@@ -2464,6 +2491,33 @@
     }
   },
   {
+    "y": 589,
+    "lat": 34.26,
+    "lon": 108.94,
+    "c": "CN",
+    "rg": "ea",
+    "k": "politics",
+    "s": "city",
+    "t": [
+      "隋朝统一中国",
+      "Sui Reunifies China"
+    ],
+    "d": [
+      "隋文帝灭陈结束近三百年南北分裂，创立三省六部与科举雏形并开凿大运河，为盛唐铺平道路。",
+      "Emperor Wen of Sui conquers the Chen dynasty, ending centuries of division and laying administrative and canal foundations for the Tang."
+    ],
+    "tx": {
+      "es": "Sui reunifica China",
+      "fr": "Les Sui réunifient la Chine",
+      "ar": "أسرة سوي توحد الصين"
+    },
+    "dx": {
+      "es": "La dinastía Sui pone fin a siglos de división y sienta las bases administrativas y del Gran Canal para los Tang.",
+      "fr": "La dynastie Sui met fin à des siècles de division et pose les bases administratives et du Grand Canal pour les Tang.",
+      "ar": "أنهت أسرة سوي قروناً من الانقسام وأرست الأسس الإدارية والقناة الكبرى لعصر تانغ."
+    }
+  },
+  {
     "y": 618,
     "lat": 34.27,
     "lon": 108.95,
@@ -2901,6 +2955,33 @@
     }
   },
   {
+    "y": 907,
+    "lat": 34.62,
+    "lon": 112.45,
+    "c": "CN",
+    "rg": "ea",
+    "k": "politics",
+    "s": "city",
+    "t": [
+      "唐朝灭亡",
+      "Fall of the Tang Dynasty"
+    ],
+    "d": [
+      "朱温废哀帝建后梁，历经安史之乱与藩镇割据的唐朝终结，中国进入五代十国分裂时期。",
+      "Zhu Wen deposes the last Tang emperor, ending a dynasty weakened by rebellion and warlordism and opening the Five Dynasties and Ten Kingdoms era."
+    ],
+    "tx": {
+      "es": "Caída de la dinastía Tang",
+      "fr": "Chute de la dynastie Tang",
+      "ar": "سقوط أسرة تانغ"
+    },
+    "dx": {
+      "es": "Zhu Wen depone al último emperador Tang, iniciando la era de las Cinco Dinastías y Diez Reinos.",
+      "fr": "Zhu Wen dépose le dernier empereur Tang, ouvrant la période des Cinq Dynasties et Dix Royaumes.",
+      "ar": "أطاح تشو ون بآخر أباطرة تانغ، مما فتح عصر السلالات الخمس والممالك العشر."
+    }
+  },
+  {
     "y": 930,
     "lat": 64.15,
     "lon": -21.94,
@@ -3209,6 +3290,33 @@
       "es": "Los caballeros europeos capturan Jerusalén después de una marcha de tres años; Surgen estados cruzados en la costa levantina, lo que prolonga siglos de conflicto.",
       "fr": "Les chevaliers européens s'emparent de Jérusalem après trois ans de marche ; des États croisés surgissent sur la côte levantine, prolongeant des siècles de conflit.",
       "ar": "الفرسان الأوروبيون يستولون على القدس بعد مسيرة دامت ثلاث سنوات؛ تنشأ دول صليبية على الساحل الشرقي، مما يؤدي إلى إطالة أمد الصراع لقرون."
+    }
+  },
+  {
+    "y": 1127,
+    "lat": 34.79,
+    "lon": 114.31,
+    "c": "CN",
+    "rg": "ea",
+    "k": "war",
+    "s": "siege",
+    "t": [
+      "靖康之变与南宋南渡",
+      "Jingkang Incident and Southern Song"
+    ],
+    "d": [
+      "金军攻破北宋都城开封并俘徽钦二帝，赵构南渡临安建立南宋，经济与文化重心加速南移。",
+      "Jurchen Jin forces sack Kaifeng and capture two Song emperors; the court flees south to Lin'an, founding the Southern Song and accelerating China's southward shift."
+    ],
+    "tx": {
+      "es": "Incidente de Jingkang y Song del Sur",
+      "fr": "Incident de Jingkang et Song du Sud",
+      "ar": "حادثة جينغكانغ وأسرة سونغ الجنوبية"
+    },
+    "dx": {
+      "es": "Los Jin toman Kaifeng y la corte Song huye a Lin'an, acelerando el desplazamiento económico hacia el sur.",
+      "fr": "Les Jin prennent Kaifeng et la cour Song fuit à Lin'an, accélérant le basculement économique vers le sud.",
+      "ar": "استولت قوات جين على كايفنغ وفرت بلاط سونغ جنوباً إلى لينآن، مما سرّع التحول الاقتصادي نحو الجنوب."
     }
   },
   {
@@ -3651,6 +3759,33 @@
       "es": "Majapahit une el archipiélago mediante flotas y tributos, llegando hasta la península malaya y Borneo.",
       "fr": "Majapahit unit l'archipel à travers des flottes et des tributs, atteignant la péninsule malaise et Bornéo.",
       "ar": "قامت ماجاباهيت بتوحيد الأرخبيل من خلال الأساطيل والجزية، ووصلت إلى شبه جزيرة الملايو وبورنيو."
+    }
+  },
+  {
+    "y": 1299,
+    "lat": 40.02,
+    "lon": 30.18,
+    "c": "TR",
+    "rg": "me",
+    "k": "politics",
+    "s": "city",
+    "t": [
+      "奥斯曼帝国建立",
+      "Ottoman Empire Founded"
+    ],
+    "d": [
+      "奥斯曼一世在安纳托利亚西北建立贝伊国，逐步扩张横跨巴尔干、安纳托利亚与西亚北非。",
+      "Osman I establishes a frontier principality in northwestern Anatolia that grows into a tri-continental empire."
+    ],
+    "tx": {
+      "es": "Fundación del Imperio otomano",
+      "fr": "Fondation de l'Empire ottoman",
+      "ar": "تأسيس الدولة العثمانية"
+    },
+    "dx": {
+      "es": "Osmán I funda un principado en Anatolia que se convertirá en un imperio tricontinental.",
+      "fr": "Osman Ier fonde une principauté en Anatolie destinée à devenir un empire tricontinental.",
+      "ar": "أسس عثمان الأول إمارة حدودية في الأناضول تحولت لاحقاً إلى إمبراطورية عابرة للقارات."
     }
   },
   {
@@ -4624,6 +4759,33 @@
       "es": "El ejército otomano derrota al ejército húngaro en Mohács y el rey muere; Hungría queda dividida y el poder otomano penetra en Europa central.",
       "fr": "L'armée ottomane écrase l'armée hongroise à Mohács et le roi est tué ; la Hongrie est partagée et la puissance ottomane pénètre en Europe centrale.",
       "ar": "الجيش العثماني يهزم الجيش المجري في موهاج ويقتل الملك؛ تنقسم المجر وتتوغل القوة العثمانية في أوروبا الوسطى."
+    }
+  },
+  {
+    "y": 1526,
+    "lat": 28.61,
+    "lon": 77.21,
+    "c": "IN",
+    "rg": "sa",
+    "k": "politics",
+    "s": "city",
+    "t": [
+      "莫卧儿帝国建立",
+      "Mughal Empire Founded"
+    ],
+    "d": [
+      "巴布尔在帕尼帕特以火炮击溃德里苏丹国后入主德里与阿格拉，开启南亚莫卧儿帝国时代。",
+      "After defeating the Delhi Sultanate at Panipat with artillery, Babur takes Delhi and Agra, founding the Mughal Empire."
+    ],
+    "tx": {
+      "es": "Fundación del Imperio mogol",
+      "fr": "Fondation de l'Empire moghol",
+      "ar": "تأسيس سلطنة المغول"
+    },
+    "dx": {
+      "es": "Tras vencer en Panipat con artillería, Babur toma Delhi y Agra y funda el Imperio mogol.",
+      "fr": "Après sa victoire à Panipat grâce à l'artillerie, Babur prend Delhi et Agra et fonde l'Empire moghol.",
+      "ar": "بعد انتصاره في بانيبات بالمدفعية، سيطر بابر على دلهي وأغرا وأسس سلطنة المغول."
     }
   },
   {
@@ -7460,6 +7622,33 @@
       "es": "La gripe H1N1 viaja con ejércitos y barcos y mata a entre 50 y 100 millones de personas, más que la guerra misma.",
       "fr": "La grippe H1N1 se propage à bord des armées et des navires, tuant entre 50 et 100 millions de personnes, soit plus que la guerre elle-même.",
       "ar": "تنتقل أنفلونزا H1N1 بالجيوش والسفن، وتقتل ما يقدر بنحو 50 إلى 100 مليون شخص - أي أكثر من الحرب نفسها."
+    }
+  },
+  {
+    "y": 1918,
+    "lat": 48.21,
+    "lon": 16.37,
+    "c": "AT",
+    "rg": "eu",
+    "k": "politics",
+    "s": "revolution",
+    "t": [
+      "四大帝国同时崩溃",
+      "Collapse of Four Empires"
+    ],
+    "d": [
+      "一战终结之年，德意志、奥匈、俄罗斯与奥斯曼四大帝国接连解体，波兰、捷克斯洛伐克等新兴国家重构欧亚版图。",
+      "As World War I ends, the German, Austro-Hungarian, Russian, and Ottoman empires collapse, remaking Eurasia with newly independent states."
+    ],
+    "tx": {
+      "es": "Colapso de cuatro imperios",
+      "fr": "Effondrement de quatre empires",
+      "ar": "انهيار الإمبراطوريات الأربع"
+    },
+    "dx": {
+      "es": "Al terminar la Primera Guerra Mundial colapsan los imperios alemán, austrohúngaro, ruso y otomano.",
+      "fr": "À la fin de la Première Guerre mondiale s'effondrent les empires allemand, austro-hongrois, russe et ottoman.",
+      "ar": "مع نهاية الحرب العالمية الأولى انهارت الإمبراطوريات الألمانية والنمساوية المجرية والروسية والعثمانية."
     }
   },
   {
