@@ -219,7 +219,34 @@ if (fs.existsSync(sandboxPath)) {
   }
 }
 
-console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles, ${sandboxDemoCount} sandbox demos, ${sandboxArchCount} archetypes.`);
+// v5 M4 spatial layers validator
+const spatialPath = path.join(ROOT, "data/spatial_layers.json");
+let spatialCount = 0;
+if (fs.existsSync(spatialPath)) {
+  const sp = JSON.parse(fs.readFileSync(spatialPath, "utf8"));
+  for (const ds of sp.datasets || []) {
+    spatialCount++;
+    if (!["diffusion", "network", "center"].includes(ds.form)) add(`spatial ${ds.id}: bad form "${ds.form}"`);
+    if (typeof ds.from !== "number" || typeof ds.to !== "number" || !(ds.from < ds.to)) add(`spatial ${ds.id}: bad year range`);
+    if (!ds.title || !ds.title.zh || !ds.title.en) add(`spatial ${ds.id}: bilingual title required`);
+    if (ds.form === "center") {
+      if (!Array.isArray(ds.stops) || ds.stops.length < 2) add(`spatial ${ds.id}: center needs >= 2 stops`);
+      for (const st of ds.stops || []) {
+        if (!Number.isFinite(st.lat) || Math.abs(st.lat) > 90 || !Number.isFinite(st.lon) || Math.abs(st.lon) > 180) add(`spatial ${ds.id}: bad stop coords`);
+      }
+    } else {
+      const nids = new Set((ds.nodes || []).map((n) => n.id));
+      for (const n of ds.nodes || []) {
+        if (!Number.isFinite(n.lat) || Math.abs(n.lat) > 90 || !Number.isFinite(n.lon) || Math.abs(n.lon) > 180) add(`spatial ${ds.id}/${n.id}: bad node coords`);
+      }
+      for (const e of ds.edges || []) {
+        if (!nids.has(e.from) || !nids.has(e.to)) add(`spatial ${ds.id}: edge references missing node ${e.from}->${e.to}`);
+      }
+    }
+  }
+}
+
+console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles, ${sandboxDemoCount} sandbox demos, ${sandboxArchCount} archetypes, ${spatialCount} spatial datasets.`);
 if (warns.length) {
   console.log(`\n${warns.length} warning(s):`);
   for (const w of warns) console.log("  ⚠ " + w);

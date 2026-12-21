@@ -478,6 +478,57 @@
       ctx.fillStyle = "#2b2f34"; ctx.fillRect(-3.5, -3, 7, 5);
       ctx.fillStyle = "rgba(235,126,48,0.82)";
       ctx.beginPath(); ctx.moveTo(-2.5, 12); ctx.lineTo(0, 19); ctx.lineTo(2.5, 12); ctx.closePath(); ctx.fill();
+    } else if (kind === "louchuan-warship") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      // Multi-deck Chinese tower-ship hull + oars
+      ctx.fillStyle = "#4d2f1c"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-16, 1); ctx.lineTo(-13, 6.5); ctx.lineTo(13, 6.5); ctx.lineTo(17, 0); ctx.lineTo(12, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#d9c29a"; ctx.lineWidth = 0.9;
+      for (let ox = -10; ox <= 8; ox += 4.5) { ctx.beginPath(); ctx.moveTo(ox, 5.5); ctx.lineTo(ox - 2.5, 9.5); ctx.stroke(); }
+      // Crenellated tower castle
+      ctx.fillStyle = color; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.fillRect(-9, -6, 14, 7); ctx.strokeRect(-9, -6, 14, 7);
+      ctx.fillRect(-6, -11, 8, 5); ctx.strokeRect(-6, -11, 8, 5);
+      // Battened square sail
+      ctx.fillStyle = "#f2e5c9"; ctx.strokeStyle = "#6e5034";
+      ctx.fillRect(5, -14, 6, 12); ctx.strokeRect(5, -14, 6, 12);
+      ctx.beginPath(); ctx.moveTo(5, -10); ctx.lineTo(11, -10); ctx.moveTo(5, -6); ctx.lineTo(11, -6); ctx.stroke();
+    } else if (kind === "fireship-raft") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      // Low fast barge hull
+      ctx.fillStyle = "#4f2618"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-14, 1); ctx.lineTo(-10, 5.5); ctx.lineTo(11, 5.5); ctx.lineTo(15, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Blazing oil-jar flames + wind-driven plume
+      const flicker = reduce ? 0 : Math.sin(p * 9) * 1.4;
+      ctx.fillStyle = "#e05a24";
+      ctx.beginPath(); ctx.moveTo(-7, 1); ctx.quadraticCurveTo(-5, -11 + flicker, 2, -6); ctx.quadraticCurveTo(6, -13 - flicker, 9, 1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffd36a";
+      ctx.beginPath(); ctx.moveTo(-3, 1); ctx.quadraticCurveTo(0, -6 + flicker * 0.5, 4, 1); ctx.closePath(); ctx.fill();
+    } else if (kind === "chinese-fortress-archers") {
+      ctx.scale(s, s);
+      // Song mamian bastion wall segment + merlons + crossbow emblem
+      ctx.fillStyle = "#5c5347"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.85;
+      ctx.fillRect(-13, -5, 26, 12); ctx.strokeRect(-13, -5, 26, 12);
+      for (const mx of [-12, -5, 2, 9]) { ctx.fillRect(mx, -9, 4, 4); ctx.strokeRect(mx, -9, 4, 4); }
+      ctx.fillStyle = color; ctx.fillRect(-8, -2, 16, 7);
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-5, 2); ctx.quadraticCurveTo(0, -2, 5, 2); ctx.moveTo(0, -1); ctx.lineTo(0, 4.5); ctx.stroke();
+    } else if (kind === "counterweight-trebuchet") {
+      ctx.scale(s, s);
+      // A-frame timber trestle + counterweight box + throwing arm
+      ctx.strokeStyle = "#4d321c"; ctx.lineWidth = 1.8; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-9, 8); ctx.lineTo(0, -5); ctx.lineTo(9, 8); ctx.moveTo(-11, 8); ctx.lineTo(11, 8); ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.0;
+      const swing = reduce ? -0.45 : -0.45 + Math.sin(p * 3) * 0.14;
+      ctx.beginPath(); ctx.moveTo(-9 * Math.cos(swing), -5 - 9 * Math.sin(swing)); ctx.lineTo(13 * Math.cos(swing), -5 + 13 * Math.sin(swing)); ctx.stroke();
+      // Heavy counterweight basket
+      ctx.fillStyle = "#6e4e2e"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.7;
+      ctx.fillRect(-10, -2, 5.5, 6.5); ctx.strokeRect(-10, -2, 5.5, 6.5);
+      // Stone projectile highlight
+      ctx.fillStyle = "#e8c36a";
+      ctx.beginPath(); ctx.arc(13 * Math.cos(swing), -5 + 13 * Math.sin(swing), 2.3, 0, TAU); ctx.fill();
     } else {
       // Corps banner counter (zero stick figures)
       ctx.scale(s, s);
@@ -798,18 +849,24 @@
 
       const wOn = this.isWeaponryOn();
 
-      // 1. Tactical schematic insets for city/battlefield demos (1453, Waterloo 1815, Verdun 1916)
-      const isCityInset = (this.demoId === "fall-of-constantinople" || this.demoId === "battle-of-waterloo" || this.demoId === "battle-of-verdun");
+      // 1. Tactical schematic insets for city/battlefield demos (1453, Waterloo 1815, Verdun 1916, Red Cliffs 208, Xiangyang 1267-1273)
+      const isCityInset = (this.demoId === "fall-of-constantinople" || this.demoId === "battle-of-waterloo" || this.demoId === "battle-of-verdun" || this.demoId === "battle-of-red-cliffs" || this.demoId === "siege-of-xiangyang");
       if (isCityInset && wOn) {
         const cx = map.W * 0.50, cy = map.H * 0.44;
         const iw = Math.min(560, map.W - 36), ih = Math.min(324, map.H - 220);
         const ix = cx - iw / 2, iy = cy - ih / 2;
         const isWL = this.demoId === "battle-of-waterloo";
         const isVD = this.demoId === "battle-of-verdun";
+        const isRC = this.demoId === "battle-of-red-cliffs";
+        const isXY = this.demoId === "siege-of-xiangyang";
         const prj = isWL
           ? (lat, lon) => ({ x: ix + ((lon - 4.382) / 0.082) * iw, y: iy + ((50.695 - lat) / 0.036) * ih })
           : isVD
           ? (lat, lon) => ({ x: ix + ((lon - 5.355) / 0.135) * iw, y: iy + ((49.268 - lat) / 0.122) * ih })
+          : isRC
+          ? (lat, lon) => ({ x: ix + ((lon - 113.52) / 0.22) * iw, y: iy + ((29.96 - lat) / 0.14) * ih })
+          : isXY
+          ? (lat, lon) => ({ x: ix + ((lon - 112.08) / 0.14) * iw, y: iy + ((32.07 - lat) / 0.09) * ih })
           : (lat, lon) => ({ x: ix + ((lon - 28.885) / 0.13) * iw, y: iy + ((41.055 - lat) / 0.068) * ih });
         ctx.save();
         ctx.fillStyle = "rgba(244,237,221,0.96)";
@@ -862,6 +919,91 @@
           ctx.fillRect(ix + iw * 0.22, barY - 12, iw * 0.62, 24);
           ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
           ctx.fillText("1916 凡尔登堑壕与徐进弹幕详图（示意图）", ix + 14, iy + 11);
+        } else if (isRC) {
+          // Yangtze river bend sweeping W -> NE
+          ctx.fillStyle = "rgba(136,174,186,0.56)";
+          ctx.beginPath();
+          ctx.moveTo(ix, iy + ih * 0.58);
+          ctx.quadraticCurveTo(ix + iw * 0.42, iy + ih * 0.28, ix + iw, iy + ih * 0.34);
+          ctx.lineTo(ix + iw, iy + ih * 0.72);
+          ctx.quadraticCurveTo(ix + iw * 0.46, iy + ih * 0.64, ix, iy + ih * 0.88);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "rgba(86,120,134,0.42)"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(ix, iy + ih * 0.58); ctx.quadraticCurveTo(ix + iw * 0.42, iy + ih * 0.28, ix + iw, iy + ih * 0.34); ctx.stroke();
+          // Southeast wind arrows (blowing NW toward Wulin)
+          ctx.strokeStyle = "rgba(176,82,42,0.48)"; ctx.lineWidth = 1.4; ctx.setLineDash([7, 4]);
+          const windOff = reduce ? 0 : (p * 26) % 22;
+          for (let k = 0; k < 4; k++) {
+            const wx = ix + iw * (0.64 + k * 0.08) - windOff * 0.6, wy = iy + ih * (0.78 - k * 0.05) - windOff * 0.5;
+            ctx.beginPath(); ctx.moveTo(wx + 24, wy + 22); ctx.lineTo(wx - 24, wy - 20); ctx.stroke();
+          }
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#8c3820"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+          ctx.fillText("↖ 东南风", ix + iw - 14, iy + ih - 12);
+          // Wulin chained hull bar + fire spread ring when t >= 0.62
+          const wu = prj(29.918, 113.642);
+          ctx.strokeStyle = "#3a2e22"; ctx.lineWidth = 3; ctx.setLineDash([4, 2]);
+          ctx.beginPath(); ctx.moveTo(wu.x - 36, wu.y + 4); ctx.lineTo(wu.x + 36, wu.y - 4); ctx.stroke(); ctx.setLineDash([]);
+          if (this.t >= 0.60) {
+            const rad = 26 + (reduce ? 0 : Math.sin(p * 5) * 4);
+            const g = ctx.createRadialGradient(wu.x, wu.y, 4, wu.x, wu.y, rad);
+            g.addColorStop(0, "rgba(232,126,38,0.68)"); g.addColorStop(0.6, "rgba(186,52,28,0.34)"); g.addColorStop(1, "rgba(186,52,28,0)");
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(wu.x, wu.y, rad, 0, TAU); ctx.fill();
+          }
+          ctx.fillStyle = "rgba(74,56,36,0.58)"; ctx.font = "600 10.5px 'Songti SC',serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText("长江主航道", ix + iw * 0.14, iy + ih * 0.62);
+          ctx.fillText("北岸乌林大营", ix + iw * 0.44, iy + ih * 0.13);
+          ctx.fillText("南岸赤壁", ix + iw * 0.18, iy + ih * 0.86);
+          ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+          ctx.fillText("208 赤壁水战火攻详图（示意图）", ix + 14, iy + 11);
+        } else if (isXY) {
+          // Han River flowing W -> E separating Fancheng (north) & Xiangyang (south)
+          ctx.fillStyle = "rgba(136,174,186,0.56)";
+          ctx.fillRect(ix, iy + ih * 0.40, iw, ih * 0.17);
+          // Pontoon bridge chain across river
+          const pb = prj(32.026, 112.126);
+          ctx.strokeStyle = "#3a2e22"; ctx.lineWidth = 3.2; ctx.setLineDash([4, 2]);
+          ctx.beginPath(); ctx.moveTo(pb.x, iy + ih * 0.39); ctx.lineTo(pb.x, iy + ih * 0.58); ctx.stroke(); ctx.setLineDash([]);
+          // Helper to draw Song mamian bastion walled city + barbican gate
+          const drawCityWall = (cx0, cy0, w, h, lbl) => {
+            ctx.fillStyle = "rgba(218,206,184,0.72)"; ctx.strokeStyle = "#524334"; ctx.lineWidth = 2.6;
+            ctx.fillRect(cx0 - w / 2, cy0 - h / 2, w, h); ctx.strokeRect(cx0 - w / 2, cy0 - h / 2, w, h);
+            // Projecting mamian towers
+            ctx.fillStyle = "#524334";
+            for (const f of [-0.36, 0, 0.36]) {
+              ctx.fillRect(cx0 + f * w - 3, cy0 - h / 2 - 4, 6, 4);
+              ctx.fillRect(cx0 + f * w - 3, cy0 + h / 2, 6, 4);
+            }
+            // Barbican gate loop (瓮城)
+            ctx.strokeRect(cx0 - 10, cy0 - h / 2 - 9, 20, 9);
+            ctx.fillStyle = "#3d2f22"; ctx.font = "600 10px 'Songti SC',serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(lbl, cx0, cy0 + (lbl.length > 4 ? 13 : 1));
+          };
+          const xyP = prj(32.008, 112.142), fcP = prj(32.044, 112.146);
+          drawCityWall(xyP.x, xyP.y, 112, 54, "襄阳 · 马面瓮城");
+          drawCityWall(fcP.x, fcP.y, 92, 42, "樊城");
+          // Crossbow defensive arc from Xiangyang north wall
+          ctx.strokeStyle = "rgba(47,107,100,0.45)"; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(xyP.x, xyP.y - 26, 36, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); ctx.setLineDash([]);
+          // Parabolic Huihui Pao stone shot at t >= 0.58
+          if (this.t >= 0.56) {
+            const gun = prj(32.058, 112.178), tgt = { x: fcP.x + 38, y: fcP.y + 8 };
+            const fire = reduce ? 0.55 : (p * 0.85) % 1;
+            const mx = (gun.x + tgt.x) / 2, my = Math.min(gun.y, tgt.y) - 34;
+            ctx.strokeStyle = "rgba(176,67,44,0.58)"; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(gun.x, gun.y); ctx.quadraticCurveTo(mx, my, tgt.x, tgt.y); ctx.stroke(); ctx.setLineDash([]);
+            const qx = (1 - fire) * (1 - fire) * gun.x + 2 * (1 - fire) * fire * mx + fire * fire * tgt.x;
+            const qy = (1 - fire) * (1 - fire) * gun.y + 2 * (1 - fire) * fire * my + fire * fire * tgt.y;
+            ctx.fillStyle = "#c94c24"; ctx.beginPath(); ctx.arc(qx, qy, 3.8, 0, TAU); ctx.fill();
+            if (this.t >= 0.72) {
+              ctx.strokeStyle = "rgba(186,44,28,0.88)"; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.arc(tgt.x, tgt.y, 11 + (reduce ? 0 : Math.sin(p * 4) * 2.5), 0, TAU); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = "rgba(68,94,104,0.72)"; ctx.font = "600 10.5px 'Songti SC',serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+          ctx.fillText("汉水", ix + iw - 18, iy + ih * 0.485);
+          ctx.fillStyle = "#5c4028"; ctx.font = "600 11px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+          ctx.fillText("1267–1273 襄阳城防与回回炮详图（示意图）", ix + 14, iy + 11);
         } else {
           // 1453 Constantinople water bodies + walls
           ctx.fillStyle = "rgba(148,184,192,0.52)";

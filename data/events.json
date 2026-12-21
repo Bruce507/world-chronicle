@@ -2026,6 +2026,33 @@
     }
   },
   {
+    "y": 208,
+    "lat": 29.88,
+    "lon": 113.62,
+    "c": "CN",
+    "rg": "ea",
+    "k": "war",
+    "s": "naval",
+    "t": [
+      "赤壁之战",
+      "Battle of Red Cliffs"
+    ],
+    "d": [
+      "孙权、刘备联军在长江赤壁借东南风以火船袭破曹操水军，奠定汉末三国鼎立格局。",
+      "Allied forces of Sun Quan and Liu Bei use fire ships under a southeast wind to rout Cao Cao's fleet on the Yangtze, setting the stage for China's Three Kingdoms."
+    ],
+    "tx": {
+      "es": "Batalla de los Acantilados Rojos",
+      "fr": "Bataille de la Falaise rouge",
+      "ar": "معركة المنحدرات الحمراء"
+    },
+    "dx": {
+      "es": "Las fuerzas aliadas de Sun Quan y Liu Bei usan brulotes con viento del sureste para derrotar a la flota de Cao Cao en el Yangtsé, abriendo la era de los Tres Reinos.",
+      "fr": "Les alliés Sun Quan et Liu Bei lancent des brûlots portés par le vent du sud-est contre la flotte de Cao Cao sur le Yangtsé, ouvrant l'ère des Trois Royaumes.",
+      "ar": "استخدم تحالف سون تشوان وليو بي السفن الحارقة بمساعدة الرياح الجنوبية الشرقية لهزيمة أسطول تساو تساو في نهر اليانغتسي، مما مهد لعصر الممالك الثلاث."
+    }
+  },
+  {
     "y": 220,
     "lat": 34.62,
     "lon": 112.45,
@@ -3489,6 +3516,33 @@
       "es": "Hulagu asalta la capital abasí, poniendo fin al califato y destruyendo la Casa de la Sabiduría e innumerables libros.",
       "fr": "Hulagu prend d'assaut la capitale abbasside, mettant fin au califat et détruisant la Maison de la Sagesse et d'innombrables livres.",
       "ar": "هولاكو يقتحم العاصمة العباسية، وينهي الخلافة ويدمر بيت الحكمة وكتبًا لا تعد ولا تحصى."
+    }
+  },
+  {
+    "y": 1267,
+    "lat": 32.01,
+    "lon": 112.14,
+    "c": "CN",
+    "rg": "ea",
+    "k": "war",
+    "s": "siege",
+    "t": [
+      "襄阳保卫战",
+      "Siege of Xiangyang"
+    ],
+    "d": [
+      "南宋军民依托汉水双城、马面瓮城与水军坚守六年；1273年元军动用配重投石机“回回炮”破樊城，打开灭宋门户。",
+      "Song defenders held the twin Han River cities with bastion walls and river fleets for six years until Yuan counterweight trebuchets breached Fancheng in 1273."
+    ],
+    "tx": {
+      "es": "Sitio de Xiangyang",
+      "fr": "Siège de Xiangyang",
+      "ar": "حصار شيانغيانغ"
+    },
+    "dx": {
+      "es": "Los defensores Song resistieron seis años en las ciudades gemelas del río Han hasta que los fundíbulos de contrapeso yuan abrieron brecha en Fancheng en 1273.",
+      "fr": "Les défenseurs Song tinrent six ans les cités jumelles du fleuve Han jusqu'à ce que les trébuchets à contrepoids yuan percent Fancheng en 1273.",
+      "ar": "صمد المدافعون عن أسرة سونغ ست سنوات في مدينتي نهر هان التوأم حتى خرقت منجنيقات يوان ذات الثقل الموازن أسوار فانتشنغ عام 1273."
     }
   },
   {

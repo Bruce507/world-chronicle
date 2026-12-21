@@ -616,6 +616,57 @@
         "zh": "三级液氧重型运载火箭，将阿波罗十一号乘组送往月球静海。",
         "en": "Super-heavy three-stage launch vehicle carrying Apollo 11 to the Moon."
       }
+    },
+    "louchuan-warship": {
+      "id": "louchuan-warship",
+      "category": "naval",
+      "sublayer": "cold",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "汉末楼船/斗舰",
+        "en": "Han Louchuan Tower-Ship"
+      },
+      "minYear": -250,
+      "maxYear": 1400,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "多层女墙甲板与硬帆桨橹并用的江河重战舰，高居临下供弓弩齐射与接舷压制。",
+        "en": "Multi-decked Chinese river warship with crenellated upper castles, battened sail, and oars for archery and boarding."
+      }
+    },
+    "fireship-raft": {
+      "id": "fireship-raft",
+      "category": "naval",
+      "sublayer": "cold",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "蒙冲火船",
+        "en": "Mengchong Fire-Ship"
+      },
+      "minYear": -200,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "轻疾蒙皮冲船装载灌油薪草与干苇，借风势突入连环舰阵纵火破敌。",
+        "en": "Fast fire-boat packed with oil-soaked reeds and timber, sailed downwind into chained enemy fleets."
+      }
+    },
+    "chinese-fortress-archers": {
+      "id": "chinese-fortress-archers",
+      "category": "land",
+      "sublayer": "cold",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "中国城防弩兵与马面瓮城",
+        "en": "Chinese Bastion Crossbowmen"
+      },
+      "minYear": -400,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "依托砖石包边城垣、突出马面侧射与瓮城夹击，配强弩及守城床弩轮射压制。",
+        "en": "Crossbow garrisons defending projecting mamian towers and barbican gates with interlocking flanking fire."
+      }
     }
   },
   "demos": {
@@ -6921,6 +6972,596 @@
             "zh": "地面投影示意发射与返回弧段，地月转移见右上徽章。",
             "en": "Ground track shows launch/return; lunar leg in inset."
           }
+        }
+      ]
+    },
+    "battle-of-red-cliffs": {
+      "id": "battle-of-red-cliffs",
+      "title": {
+        "zh": "赤壁之战（208）",
+        "en": "Battle of Red Cliffs (208)"
+      },
+      "era": {
+        "zh": "汉末三国 · 长江水战与火攻",
+        "en": "Late Han · Yangtze Naval Fire Attack"
+      },
+      "durationSec": 40,
+      "camera": [
+        29.88,
+        113.62,
+        5.2
+      ],
+      "dateSpan": {
+        "start": 208,
+        "end": 208,
+        "startLabel": "208年冬",
+        "endLabel": "208年冬"
+      },
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·水战",
+          "en": "Cold Naval"
+        },
+        "doctrine": {
+          "zh": "连环楼船斗舰 vs 东南风蒙冲火船",
+          "en": "Chained tower-ships vs downwind fire-boats"
+        },
+        "sequence": {
+          "zh": "曹军铁索连舟 → 黄盖诈降纵火 → 水陆夹击追亡",
+          "en": "Chained fleet → fire-ship strike → Yangtze rout"
+        },
+        "fixtureNote": {
+          "zh": "长江乌林火攻改变汉末三国鼎立格局",
+          "en": "Yangtze fire attack shaping the Three Kingdoms"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "208年冬",
+            "en": "Winter 208"
+          },
+          "title": {
+            "zh": "连环舰阵",
+            "en": "Chained Fleet"
+          },
+          "caption": {
+            "zh": "曹军水师进驻乌林北岸，北士不习水战以铁索连舟成排。",
+            "en": "Cao Cao anchors his northern fleet at Wulin in chained formations."
+          }
+        },
+        {
+          "t": 0.3,
+          "date": {
+            "zh": "借风纵火",
+            "en": "Fire Ships"
+          },
+          "title": {
+            "zh": "黄盖火船突击",
+            "en": "Huang Gai Strike"
+          },
+          "caption": {
+            "zh": "黄盖率数十艘灌油蒙冲诈降，借东南风举帆直冲乌林舰阵。",
+            "en": "Huang Gai sails oil-laden fire-boats downwind across the Yangtze under a ruse of surrender."
+          }
+        },
+        {
+          "t": 0.65,
+          "date": {
+            "zh": "火烧乌林",
+            "en": "Wulin Blaze"
+          },
+          "title": {
+            "zh": "火势连营与追击",
+            "en": "Blaze & Rout"
+          },
+          "caption": {
+            "zh": "烈焰顺风蔓延连环船队与北岸营垒，孙刘联军水陆掩杀。",
+            "en": "Flames sweep through the linked hulls and shore camp as allied ships press the rout."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 29.855,
+          "lon": 113.575,
+          "name": {
+            "zh": "赤壁南岸",
+            "en": "Chibi South"
+          }
+        },
+        {
+          "at": 0.12,
+          "lat": 29.936,
+          "lon": 113.688,
+          "name": {
+            "zh": "乌林北岸",
+            "en": "Wulin North"
+          }
+        },
+        {
+          "at": 0.72,
+          "lat": 29.946,
+          "lon": 113.552,
+          "name": {
+            "zh": "华容道",
+            "en": "Huarong Path"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "cao-fleet",
+          "archetype": "louchuan-warship",
+          "name": {
+            "zh": "曹操连环水军",
+            "en": "Cao Cao Fleet"
+          },
+          "commander": {
+            "zh": "曹操 / 毛玠·于禁",
+            "en": "Cao Cao"
+          },
+          "count": {
+            "zh": "号称八十万（史界估十余万）",
+            "en": "Claimed 800k (est. 100k+)"
+          },
+          "countBasis": {
+            "zh": "《三国志》与现代战史折算",
+            "en": "Sanguozhi & modern estimates"
+          },
+          "origin": {
+            "zh": "江陵顺流",
+            "en": "Jiangling"
+          },
+          "dest": {
+            "zh": "乌林锚地",
+            "en": "Wulin Anchorage"
+          },
+          "color": "#3b5672",
+          "certainty": "probable",
+          "appearAt": 0,
+          "retireAt": 0.76,
+          "note": {
+            "zh": "船舰首尾相接不利散避，火起后连环反成致命枷锁。",
+            "en": "Linked hulls steadied seasick troops but prevented scattering once fire struck."
+          },
+          "pts": [
+            [
+              0,
+              29.922,
+              113.628
+            ],
+            [
+              0.45,
+              29.918,
+              113.642
+            ],
+            [
+              0.76,
+              29.926,
+              113.658
+            ],
+            [
+              1,
+              29.936,
+              113.605
+            ]
+          ]
+        },
+        {
+          "id": "huanggai-fireships",
+          "archetype": "fireship-raft",
+          "name": {
+            "zh": "黄盖蒙冲火船队",
+            "en": "Huang Gai Fire-Ships"
+          },
+          "commander": {
+            "zh": "黄盖",
+            "en": "Huang Gai"
+          },
+          "count": {
+            "zh": "蒙冲斗舰十艘（前列）",
+            "en": "10 lead fire-boats"
+          },
+          "countBasis": {
+            "zh": "《三国志·吴书》",
+            "en": "Records of Three Kingdoms"
+          },
+          "origin": {
+            "zh": "赤壁南岸",
+            "en": "Chibi South"
+          },
+          "dest": {
+            "zh": "乌林连环阵",
+            "en": "Wulin Fleet"
+          },
+          "color": "#c84624",
+          "certainty": "confirmed",
+          "appearAt": 0.16,
+          "retireAt": 0.68,
+          "note": {
+            "zh": "以帷幕遮薪草油膏，驶至二里内齐燃疾冲，乘东南风撕开北军水阵。",
+            "en": "Curtained vessels packed with oiled brushwood ignited within two li and slammed into the fleet."
+          },
+          "pts": [
+            [
+              0.16,
+              29.856,
+              113.688
+            ],
+            [
+              0.38,
+              29.882,
+              113.668
+            ],
+            [
+              0.6,
+              29.914,
+              113.646
+            ],
+            [
+              0.68,
+              29.918,
+              113.642
+            ],
+            [
+              1,
+              29.918,
+              113.642
+            ]
+          ]
+        },
+        {
+          "id": "zhouyu-allies",
+          "archetype": "louchuan-warship",
+          "name": {
+            "zh": "孙刘联军主力舰队",
+            "en": "Sun–Liu Allied Fleet"
+          },
+          "commander": {
+            "zh": "周瑜 / 刘备·程普",
+            "en": "Zhou Yu & Liu Bei"
+          },
+          "count": {
+            "zh": "约三万至五万",
+            "en": "c. 30,000–50,000"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "赤壁南岸",
+            "en": "Chibi South"
+          },
+          "dest": {
+            "zh": "乌林北岸",
+            "en": "Wulin North"
+          },
+          "color": "#a83e2c",
+          "certainty": "probable",
+          "appearAt": 0.25,
+          "note": {
+            "zh": "火船奏效后立即擂鼓横渡，水陆夹击逼曹军退走华容道。",
+            "en": "Followed the blaze across the Yangtze to collapse the northern river camp."
+          },
+          "pts": [
+            [
+              0.25,
+              29.854,
+              113.588
+            ],
+            [
+              0.52,
+              29.878,
+              113.612
+            ],
+            [
+              0.74,
+              29.914,
+              113.635
+            ],
+            [
+              1,
+              29.94,
+              113.568
+            ]
+          ]
+        }
+      ]
+    },
+    "siege-of-xiangyang": {
+      "id": "siege-of-xiangyang",
+      "title": {
+        "zh": "襄阳保卫战（1267–1273）",
+        "en": "Siege of Xiangyang (1267–1273)"
+      },
+      "era": {
+        "zh": "宋元之交 · 马面瓮城与回回炮",
+        "en": "Song–Yuan · Bastion Siege & Counterweight Trebuchet"
+      },
+      "durationSec": 44,
+      "camera": [
+        32.01,
+        112.14,
+        5.2
+      ],
+      "dateSpan": {
+        "start": 1267,
+        "end": 1273,
+        "startLabel": "1267",
+        "endLabel": "1273"
+      },
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·攻城",
+          "en": "Siege Transition"
+        },
+        "doctrine": {
+          "zh": "宋代马面瓮城床弩防线 vs 浮桥锁江与配重回回炮",
+          "en": "Song mamian walls & crossbows vs pontoon blockade & counterweight trebuchet"
+        },
+        "sequence": {
+          "zh": "双城合围 → 浮桥断援六年 → 1273回回炮破樊城",
+          "en": "Twin-city siege → 6-year blockade → 1273 trebuchet breach"
+        },
+        "fixtureNote": {
+          "zh": "伊儿汗国工匠督造百五十斤巨石回回炮",
+          "en": "Ilkhanate engineers built heavy counterweight trebuchets"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1267年",
+            "en": "1267"
+          },
+          "title": {
+            "zh": "双城合围",
+            "en": "Twin-City Siege"
+          },
+          "caption": {
+            "zh": "1267 年元军自汉水南北围困襄阳、樊城，宋军依托宽壕砖墙与马面弩防。",
+            "en": "1267: Yuan armies invest both Xiangyang and Fancheng across the Han River."
+          }
+        },
+        {
+          "t": 0.32,
+          "date": {
+            "zh": "1270年",
+            "en": "1270"
+          },
+          "title": {
+            "zh": "浮桥锁江",
+            "en": "River Blockade"
+          },
+          "caption": {
+            "zh": "元军筑万山堡与汉水浮桥切断宋水师粮道，双城孤立坚守六年。",
+            "en": "Iron-chained pontoons cut river resupply while Song garrisons hold out."
+          }
+        },
+        {
+          "t": 0.6,
+          "date": {
+            "zh": "1273年",
+            "en": "1273"
+          },
+          "title": {
+            "zh": "回回炮破城",
+            "en": "Huihui Pao"
+          },
+          "caption": {
+            "zh": "1273 年伊儿汗国工匠督造配重投石机“回回炮”轰塌樊城谯楼，襄阳旋降。",
+            "en": "1273: Ilkhanate engineers build counterweight trebuchets that shatter Fancheng and force surrender."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 31.988,
+          "lon": 112.142,
+          "name": {
+            "zh": "襄阳城（南）",
+            "en": "Xiangyang"
+          }
+        },
+        {
+          "at": 0.08,
+          "lat": 32.044,
+          "lon": 112.146,
+          "name": {
+            "zh": "樊城（北）",
+            "en": "Fancheng"
+          }
+        },
+        {
+          "at": 0.34,
+          "lat": 32.026,
+          "lon": 112.126,
+          "name": {
+            "zh": "汉水浮桥",
+            "en": "Han Pontoon"
+          }
+        },
+        {
+          "at": 0.58,
+          "lat": 32.056,
+          "lon": 112.176,
+          "name": {
+            "zh": "回回炮阵地",
+            "en": "Trebuchet Battery"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "song-garrison",
+          "archetype": "chinese-fortress-archers",
+          "name": {
+            "zh": "南宋襄樊守军",
+            "en": "Song Garrison"
+          },
+          "commander": {
+            "zh": "吕文焕",
+            "en": "Lü Wenhuan"
+          },
+          "count": {
+            "zh": "守军及水师约数万",
+            "en": "Tens of thousands"
+          },
+          "countBasis": {
+            "zh": "《宋史》《元史》",
+            "en": "History of Song & Yuan"
+          },
+          "origin": {
+            "zh": "襄阳/樊城",
+            "en": "Xiangyang / Fancheng"
+          },
+          "dest": {
+            "zh": "马面瓮城",
+            "en": "Mamian Bastions"
+          },
+          "color": "#2f6b64",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "note": {
+            "zh": "利用马面侧射、瓮城夹击及神臂弩强射守城六年，为宋末最坚固要塞。",
+            "en": "Projecting mamian towers and heavy crossbows held Yuan forces at bay for six years."
+          },
+          "pts": [
+            [
+              0,
+              32.008,
+              112.142
+            ],
+            [
+              0.5,
+              32.012,
+              112.142
+            ],
+            [
+              1,
+              32.008,
+              112.142
+            ]
+          ]
+        },
+        {
+          "id": "yuan-blockade",
+          "archetype": "mongol-horse-archer",
+          "name": {
+            "zh": "元军围城骑兵",
+            "en": "Yuan Siege Cavalry"
+          },
+          "commander": {
+            "zh": "阿术 / 伯颜部",
+            "en": "Aju / Yuan Force"
+          },
+          "count": {
+            "zh": "围城主力逾十万",
+            "en": "100,000+ besiegers"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "鹿门·万山",
+            "en": "Lumen & Wanshan"
+          },
+          "dest": {
+            "zh": "汉水北岸",
+            "en": "North Han Bank"
+          },
+          "color": "#8c4632",
+          "certainty": "probable",
+          "appearAt": 0.08,
+          "note": {
+            "zh": "长期筑堡断道并以水军锁江，阻绝南宋张顺、张贵等水师突围补给。",
+            "en": "Constructed rings of forts and river chains to starve out Song relief convoys."
+          },
+          "pts": [
+            [
+              0.08,
+              32.054,
+              112.104
+            ],
+            [
+              0.35,
+              32.036,
+              112.126
+            ],
+            [
+              0.7,
+              32.048,
+              112.154
+            ],
+            [
+              1,
+              32.022,
+              112.144
+            ]
+          ]
+        },
+        {
+          "id": "huihui-trebuchet",
+          "archetype": "counterweight-trebuchet",
+          "name": {
+            "zh": "回回炮（配重投石机）",
+            "en": "Huihui Pao Trebuchet"
+          },
+          "commander": {
+            "zh": "亦思马因 / 阿老瓦丁",
+            "en": "Ismail & Ala al-Din"
+          },
+          "count": {
+            "zh": "重型配重巨炮十余座",
+            "en": "Heavy counterweight engines"
+          },
+          "countBasis": {
+            "zh": "《元史·方技传》",
+            "en": "History of Yuan"
+          },
+          "origin": {
+            "zh": "波斯伊儿汗国工匠",
+            "en": "Ilkhanate engineers"
+          },
+          "dest": {
+            "zh": "樊城东南隅",
+            "en": "Fancheng Wall"
+          },
+          "color": "#b0432c",
+          "certainty": "confirmed",
+          "appearAt": 0.56,
+          "note": {
+            "zh": "发射百五十斤巨石“声震天地”，毁樊城谯楼并击中襄阳谯楼，促成 1273 年开城。",
+            "en": "Threw massive stone shot shattering Fancheng towers and compelling Xiangyang's surrender in 1273."
+          },
+          "pts": [
+            [
+              0.56,
+              32.058,
+              112.178
+            ],
+            [
+              0.78,
+              32.052,
+              112.172
+            ],
+            [
+              1,
+              32.05,
+              112.168
+            ]
+          ]
         }
       ]
     }

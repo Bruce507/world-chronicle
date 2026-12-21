@@ -862,7 +862,7 @@
         this._drawFX(ts);
         return;
       }
-      const busy = this.theatreActive || this._flying || this.dragging || this.highlight || (window.SandboxTracks && window.SandboxTracks.active && !window.SandboxTracks.paused);
+      const busy = this.theatreActive || this._flying || this.dragging || this.highlight || (window.SandboxTracks && window.SandboxTracks.active && !window.SandboxTracks.paused) || (window.SpatialLayers && window.SpatialLayers.active);
       if (!busy && !this._fxDirty && ts - this._fxWakeAt > 4000) {
         // Idle power-saving cadence (~12fps) when user is reading passively.
         if (ts - this._lastFxAt < 83) return;
@@ -892,6 +892,7 @@
       if (this.toggles.events) this._drawPins(ctx, ts);
       if (window.AtlasNarrative) window.AtlasNarrative.drawFXFront(ctx, this, ts);
       if (window.AtlasWargame) window.AtlasWargame.drawOverlay(ctx, this, ts);
+      if (window.SpatialLayers && window.SpatialLayers.active) window.SpatialLayers.draw(ctx, this, ts);
       if (window.SandboxTracks && window.SandboxTracks.active) window.SandboxTracks.draw(ctx, this, ts);
     }
 

@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261221d";
+  const ASSET_V = "20261221e";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -604,7 +604,7 @@
       window.AtlasWargame.init({ map, state, A, byId, openEvent, triggerEvent, evTitle, L, fmtYear });
     }
     initDynastyUI();
-    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, openDeepDemo, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, lifecycle: window.PolityLifecycle, toggleDynastyDrawer, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
+    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, openDeepDemo, toggleSpatialLayers, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, lifecycle: window.PolityLifecycle, toggleDynastyDrawer, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
       shareCardBlob: (ev) => renderShareCard(eventCardSpec(ev || state.selected)),
       cardBlob: (kind, arg) => renderShareCard(kind === "country" ? countryCardSpec(arg || state.country) : kind === "route" ? routeCardSpec(arg || routeById(state.route)) : eventCardSpec(arg || state.selected)) };
     renderPanel(true);
@@ -629,7 +629,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261221d";
+    const v = "?v=20261221e";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -661,7 +661,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261221d")
+    detailsP = fetch("data/event_details.json?v=20261221e")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -678,7 +678,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261221d")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261221e")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -698,7 +698,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261221d")
+    fetch("data/world.geo.json?v=20261221e")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -814,6 +814,7 @@
     if (window.MapTheatre) window.MapTheatre.setLang(lang);
     if (window.StateChanges) window.StateChanges.setLang(lang);
     if (window.PolityLifecycle) window.PolityLifecycle.setLang(lang);
+    if (window.SpatialLayers) window.SpatialLayers.setLang(lang);
     renderDynastyDrawer();
     if (window.AtlasAudio) window.AtlasAudio.setLang(lang);
     if (window.AtlasNarrative) window.AtlasNarrative.syncUI();
@@ -4399,13 +4400,25 @@
     if (!sandboxLoadP) {
       sandboxLoadP = new Promise((res, rej) => {
         const sc = document.createElement("script");
-        sc.src = "js/sandbox-tracks.js?v=20261221d";
+        sc.src = "js/sandbox-tracks.js?v=20261221e";
         sc.onload = () => res(true);
         sc.onerror = (e) => { sandboxLoadP = null; rej(e); };
         document.head.appendChild(sc);
       });
     }
     return sandboxLoadP.then(launch);
+  }
+  let spatialLoadP = null;
+  function toggleSpatialLayers(force, presetId) {
+    const run = () => {
+      const S = window.SpatialLayers;
+      const open = typeof force === "boolean" ? force : !S.active;
+      if (open) S.open({ map, state, setYear: (y) => applyYear(y, null, { force: true }) }, presetId); else S.close();
+      return S.active;
+    };
+    if (window.SpatialLayers) return Promise.resolve(run());
+    if (!spatialLoadP) spatialLoadP = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "js/spatial-layers.js?v=20261221e"; sc.onload = () => res(true); sc.onerror = (e) => { spatialLoadP = null; rej(e); }; document.head.appendChild(sc); });
+    return spatialLoadP.then(run);
   }
 
   /* ── v5 M1-A Dynasty Swimlanes UI ──────────────── */
@@ -4433,7 +4446,9 @@
   function initDynastyUI() {
     const btn = document.getElementById("tl-dynasty-btn");
     const cls = document.getElementById("dyn-close");
+    const spb = document.getElementById("tl-spatial-btn");
     if (btn) btn.addEventListener("click", () => toggleDynastyDrawer());
+    if (spb) spb.addEventListener("click", () => toggleSpatialLayers());
     if (cls) cls.addEventListener("click", () => toggleDynastyDrawer(false));
     window.addEventListener("lifecycleload", () => { if (dynOpen) renderDynastyDrawer(); });
     window.addEventListener("lifecycleselect", () => { if (dynOpen) renderDynastyDrawer(); });

@@ -2,7 +2,7 @@
 
 Standard A: every event has a correct visual family; the 32 hero entries have bespoke illustration scenes (pilot batches: 12 + 6 + 6 + 6 themes).
 
-- 事件总数：521
+- 事件总数：523
 - 当前分派：56 个家族
 - 需要修正：0
 - 英雄条目：32
@@ -15,9 +15,9 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `city-modern` | 34 |
 | `revolution` | 33 |
 | `cannon` | 32 |
-| `naval` | 28 |
+| `naval` | 29 |
 | `disaster` | 19 |
-| `siege` | 18 |
+| `siege` | 19 |
 | `cavalry` | 18 |
 | `city-earlymodern` | 18 |
 | `caravel` | 15 |
@@ -150,6 +150,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 100 | `moche-civilization` | 莫切文明 | la | `pyramid` | `pyramid` |  |
 | 105 | `cai-lun-improves-papermaking` | 蔡伦改进造纸术 | ea | `paper` | `paper` | ★ |
 | 150 | `teotihuacan` | 特奥蒂瓦坎鼎盛 | la | `pyramid` | `pyramid` |  |
+| 208 | `battle-of-red-cliffs` | 赤壁之战 | ea | `naval` | `naval` |  |
 | 220 | `fall-of-the-han` | 汉朝终结 | ea | `cn-cavalry` | `cn-cavalry` |  |
 | 224 | `sasanian-persia` | 萨珊波斯兴起 | me | `cavalry` | `cavalry` |  |
 | 250 | `classic-maya` | 玛雅古典期 | la | `temple` | `temple` |  |
@@ -212,6 +213,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1250 | `great-zimbabwe` | 大津巴布韦 | af | `city-medieval` | `city-medieval` |  |
 | 1258 | `mongols-sack-baghdad` | 蒙古攻陷巴格达 | me | `siege` | `siege` |  |
 | 1260 | `chagatai-khanate` | 察合台汗国 | ca | `cavalry` | `cavalry` |  |
+| 1267 | `siege-of-xiangyang` | 襄阳保卫战 | ea | `siege` | `siege` |  |
 | 1271 | `yuan-dynasty` | 元朝建立 | ea | `cn-founding` | `cn-founding` |  |
 | 1274 | `mongol-invasions-of-japan` | 元军征日 | ea | `naval` | `naval` |  |
 | 1278 | `andorra-modern-statehood` | 安道尔 · 现代国家形成 | eu | `city-medieval` | `city-medieval` |  |
