@@ -646,17 +646,24 @@
       // route traffic
       (data.routes || []).forEach((r) => {
         const n = r.mode === "march" ? 3 : 1;
+        const once = !!r.dur;
         for (let i = 0; i < n; i++) {
-          units.push({
+          const u = {
             type: r.mode === "camel" ? "camel" : r.mode === "ship" ? "ship" : r.mode === "air" ? "plane" : r.mode === "rail" ? "rail" : r.mode === "pilgrim" ? "monk" : "march",
             side: r.side || "trade",
-            color: r.side ? (this.sideColor(r.side) || "#b98a34") : "#b98a34",
+            color: r.color || (r.side ? (this.sideColor(r.side) || "#b98a34") : "#b98a34"),
             path: r.pts,
             bowed: true,
             phase: i / n + rand() * 0.05,
             speed: r.mode === "rail" ? 0.022 + rand() * 0.01 : 0.012 + rand() * 0.01,
             size: 1,
-          });
+          };
+          if (once) {
+            u.once = true;
+            u.delay = r.delay || 0;
+            u.dur = r.dur;
+          }
+          units.push(u);
         }
       });
       return units;
@@ -710,13 +717,13 @@
       const hasPlateAsset = !!(plate && plate.asset);
       const st = this.stagePos(map);
       const still = this.reduceMotion || !!this.still;
-      const geoPrimary = isWar || this.mode === "atomic" || this.mode === "airlift" || this.mode === "founding" || this.mode === "disaster" || wgCamp;
+      const geoPrimary = isWar || this.mode === "atomic" || this.mode === "airlift" || this.mode === "founding" || this.mode === "disaster" || this.mode === "pilgrim" || wgCamp;
 
       if (!wgGlobal) {
         if (hasPlateAsset && geoPrimary) {
           // Tactical / geo-primary modes: softly blend copperplate UNDERNEATH live geographic overlays
-          if (st) window.AtlasPlates.drawMap(ctx, this.ev, st.x, st.y, st.r * 0.84, p, still, { alpha: 0.50, showRim: true });
-          if (this.mode !== "founding" && this.mode !== "airlift") this.drawSideTints(ctx, map, p);
+          if (st) window.AtlasPlates.drawMap(ctx, this.ev, st.x, st.y, st.r * 0.84, p, still, { alpha: this.mode === "pilgrim" ? 0.40 : 0.50, showRim: true });
+          if (this.mode !== "founding" && this.mode !== "airlift" && this.mode !== "pilgrim") this.drawSideTints(ctx, map, p);
           if (!wgCamp && this.mode !== "airlift") {
             this.drawRoutes(ctx, map, p);
             this.drawFronts(ctx, map, p);
@@ -955,12 +962,15 @@
     },
 
     drawRoutes(ctx, map, p) {
-      const grow = this.reduceMotion ? 1 : ease(clamp(p / 1.8, 0, 1));
       for (const route of this.routes) {
         if (!route.pts || route.pts.length < 2) continue;
+        const grow = route.dur
+          ? (this.reduceMotion ? 1 : ease(clamp((p - (route.delay || 0)) / route.dur, 0, 1)))
+          : (this.reduceMotion ? 1 : ease(clamp(p / 1.8, 0, 1)));
+        if (grow <= 0) continue;
         const spts = route.pts.map((q) => map.project(q[1], q[0]));
         const segs = buildScreenSegs(spts, true);
-        const col = route.mode === "ship" ? "#3f7a83" : route.mode === "rail" ? "#6d5238" : route.mode === "camel" || route.mode === "pilgrim" ? "#b98a34" : "#8a6a3f";
+        const col = route.color || (route.mode === "ship" ? "#3f7a83" : route.mode === "rail" ? "#6d5238" : route.mode === "camel" || route.mode === "pilgrim" ? "#b98a34" : "#8a6a3f");
         const tip = traceSegs(ctx, segs, grow);
         ctx.strokeStyle = hexA(col, 0.16);
         ctx.lineWidth = 6;
@@ -985,13 +995,27 @@
         const col = this.sideColor(b.side) || "#a83e2c";
         const kind = b.kind || "land";
         if (kind === "outbreak" || kind === "wave" || kind === "atomic") continue;
+        const isStation = kind === "camp" && this.mode === "pilgrim";
         const pulse = (p * 0.35 + hash(b.name ? b.name[1] : "b")) % 1;
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, (10 + pulse * 26) * mk, 0, TAU);
-        ctx.strokeStyle = hexA(col, 0.4 * (1 - pulse));
+        ctx.arc(pos.x, pos.y, (isStation ? (6 + pulse * 10) : (10 + pulse * 26)) * mk, 0, TAU);
+        ctx.strokeStyle = hexA(col, (isStation ? 0.32 : 0.4) * (1 - pulse));
         ctx.lineWidth = 1.2;
         ctx.stroke();
-        if (kind === "air" || kind === "naval") this.drawAir(ctx, pos.x, pos.y, 0.85 * mk, p, col);
+        if (isStation) {
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 7 * mk, 0, TAU);
+          ctx.strokeStyle = hexA(col, 0.55);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 4.2 * mk, 0, TAU);
+          ctx.fillStyle = hexA(col, 0.92);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(246,236,214,0.95)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        } else if (kind === "air" || kind === "naval") this.drawAir(ctx, pos.x, pos.y, 0.85 * mk, p, col);
         else if (kind === "urban" || kind === "artillery" || kind === "siege") this.drawFire(ctx, pos.x, pos.y, 0.9 * mk, p, col);
         else if (kind === "cavalry") this._drawCorpsCounter(ctx, "cavalry", pos.x, pos.y, 0.95 * mk, col);
         else if (kind === "crowd") this._drawCorpsCounter(ctx, "civic", pos.x, pos.y, 0.95 * mk, col);
@@ -1005,7 +1029,10 @@
       for (const u of this.units) {
         let sx, sy, flipX = false, tilt = 0, ang = 0;
         if (u.path) {
-          const t = (u.phase + p * u.speed) % 1;
+          if (u.once && !this.reduceMotion && p < u.delay) continue;
+          const t = u.once
+            ? (this.reduceMotion ? 1 : clamp((p - u.delay) / u.dur, 0, 1))
+            : (u.phase + p * u.speed) % 1;
           const spts = u.path.map((q) => map.project(q[1], q[0]));
           const segs = buildScreenSegs(spts, !!u.bowed);
           const samp = sampleSegs(segs, t);
@@ -2171,8 +2198,9 @@
         }
         for (const route of this.routes) {
           if (!route.label || !route.pts) continue;
+          if (route.dur && !this.reduceMotion && p < (route.delay || 0) + 0.6) continue;
           const q = pointAt(route.pts, 0.5);
-          chip(q[0], q[1], nameOf(route.label), "#b98a34", 0, -12, 9.5);
+          chip(q[0], q[1], nameOf(route.label), route.color || "#b98a34", 0, -12, 9.5);
         }
         if (this.end && this.end.label) {
           chip(this.end.lat, this.end.lon, nameOf(this.end.label) + " · " + this.end.year, "#3f6278", 0, 18, 9);
@@ -2195,8 +2223,9 @@
       }
       for (const route of this.routes) {
         if (!route.label || !route.pts) continue;
+        if (route.dur && !this.reduceMotion && p < (route.delay || 0) + 0.6) continue;
         const q = pointAt(route.pts, 0.5);
-        chip(q[0], q[1], nameOf(route.label), "#b98a34", 0, -12, 9.5);
+        chip(q[0], q[1], nameOf(route.label), route.color || "#b98a34", 0, -12, 9.5);
       }
       if (this.mode !== "civic") {
         for (const b of this.battles.slice(0, 8)) {
