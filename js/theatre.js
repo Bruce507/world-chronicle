@@ -332,6 +332,9 @@
       this.byIso = this.byIso || this.buildIso();
       this.units = this.buildUnits(ev, data);
       this.active = true;
+      if (!this._t1 && !this._t1P) {
+        this._t1P = fetch("data/t1_tracks.json").then((r) => (r.ok ? r.json() : null)).then((d) => { this._t1 = (d && d.tracks) || {}; }).catch(() => { this._t1 = {}; });
+      }
       this.map.setTheatreActive(true);
       const c = data.center || [ev.lat, ev.lon];
       // Hero / Variant scenes anchor at ev.lat/ev.lon so the parchment stage wraps the illustration.
@@ -388,6 +391,9 @@
       this.routes = routes.map((r) => ({ mode: r.mode, label: r.name, pts: unwrapPts(r.pts) }));
       this.units = this.buildUnits(null, { routes: this.routes, mode: "trade" });
       this.active = true;
+      if (!this._t1 && !this._t1P) {
+        this._t1P = fetch("data/t1_tracks.json").then((r) => (r.ok ? r.json() : null)).then((d) => { this._t1 = (d && d.tracks) || {}; }).catch(() => { this._t1 = {}; });
+      }
       this.map.setTheatreActive(true);
       this.stage = { lat: f.properties.ly, lon: f.properties.lx, seed: hash(iso || f.properties.n || "port"), country: f.properties.n };
       this.phase = "in";
@@ -807,9 +813,57 @@
         wg.drawTheatre(ctx, map, this.ev, p, this.reduceMotion || !!this.still);
       }
       if (!wgGlobal) this.drawLabels(ctx, map, p);
+      if (this.ev && this._t1 && this._t1[this.ev.id] && !(window.SandboxTracks && window.SandboxTracks.active)) {
+        this._drawT1Track(ctx, map, this._t1[this.ev.id], p, still);
+      }
       if (this.active && !this.settled && !this.reduceMotion && this.phase !== "out") {
         this.drawProgressLine(ctx, map, p);
       }
+      ctx.restore();
+    },
+
+    _drawT1Track(ctx, map, tr, p, still) {
+      const pts = tr.pts || [];
+      if (pts.length < 2) return;
+      const prog = still ? 1 : clamp(p / 11, 0, 1);
+      const prj = pts.map(([lat, lon]) => map.project(lon, lat));
+      const drawPath = (col, w, dash, endT) => {
+        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round";
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        const segs = prj.length - 1;
+        const maxU = endT * segs;
+        ctx.moveTo(prj[0].x, prj[0].y);
+        let tip = prj[0];
+        for (let i = 0; i < segs; i++) {
+          if (maxU <= i) break;
+          const a = prj[i], b = prj[i + 1];
+          const f = clamp(maxU - i, 0, 1);
+          if (Math.abs(b.x - a.x) > map.W * 0.45) { ctx.stroke(); ctx.beginPath(); ctx.moveTo(b.x, b.y); tip = b; continue; }
+          const nx = lerp(a.x, b.x, f), ny = lerp(a.y, b.y, f);
+          ctx.lineTo(nx, ny); tip = { x: nx, y: ny };
+        }
+        ctx.stroke(); ctx.restore();
+        return tip;
+      };
+      const dash = tr.certainty === "confirmed" ? null : tr.certainty === "probable" ? [6, 4] : [2, 4];
+      drawPath("rgba(251,244,230,0.68)", 4.6, null, prog);
+      const tip = drawPath(tr.color || "#a83e2c", 2.4, dash, prog);
+      ctx.save();
+      ctx.fillStyle = "#fbf4e6"; ctx.strokeStyle = tr.color || "#a83e2c"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(prj[0].x, prj[0].y, 4, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = tr.color || "#a83e2c"; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, 9.5, 0, TAU); ctx.fill(); ctx.stroke();
+      const gly = tr.mode === "naval" ? "⚓" : tr.mode === "air" ? "✈" : tr.mode === "cavalry" ? "♞" : tr.mode === "artillery" ? "◎" : "▸";
+      ctx.fillStyle = "#fbf4e6"; ctx.font = "700 9.5px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(gly, tip.x, tip.y + 0.5);
+      const lbl = "T1 · " + (this.lang === "zh" ? tr.unit.zh : tr.unit.en);
+      ctx.font = "600 9.5px 'PingFang SC',sans-serif";
+      const tw = ctx.measureText(lbl).width + 12;
+      const lx = clamp(tip.x - tw / 2, 12, map.W - tw - 12), ly = clamp(tip.y - 28, 52, map.H - 42);
+      ctx.fillStyle = "rgba(250,246,238,0.92)"; ctx.strokeStyle = hexA(tr.color || "#a83e2c", 0.58); ctx.lineWidth = 0.9;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, tw, 17, 3); else ctx.rect(lx, ly, tw, 17); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#322416"; ctx.textAlign = "left"; ctx.fillText(lbl, lx + 6, ly + 8.5);
       ctx.restore();
     },
 

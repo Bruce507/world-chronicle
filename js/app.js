@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261221h";
+  const ASSET_V = "20261221i";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -629,7 +629,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261221h";
+    const v = "?v=20261221i";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -661,7 +661,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261221h")
+    detailsP = fetch("data/event_details.json?v=20261221i")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -678,7 +678,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261221h")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261221i")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -698,7 +698,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261221h")
+    fetch("data/world.geo.json?v=20261221i")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -4411,7 +4411,7 @@
     if (!sandboxLoadP) {
       sandboxLoadP = new Promise((res, rej) => {
         const sc = document.createElement("script");
-        sc.src = "js/sandbox-tracks.js?v=20261221h";
+        sc.src = "js/sandbox-tracks.js?v=20261221i";
         sc.onload = () => res(true);
         sc.onerror = (e) => { sandboxLoadP = null; rej(e); };
         document.head.appendChild(sc);
@@ -4428,7 +4428,7 @@
       return S.active;
     };
     if (window.SpatialLayers) return Promise.resolve(run());
-    if (!spatialLoadP) spatialLoadP = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "js/spatial-layers.js?v=20261221h"; sc.onload = () => res(true); sc.onerror = (e) => { spatialLoadP = null; rej(e); }; document.head.appendChild(sc); });
+    if (!spatialLoadP) spatialLoadP = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "js/spatial-layers.js?v=20261221i"; sc.onload = () => res(true); sc.onerror = (e) => { spatialLoadP = null; rej(e); }; document.head.appendChild(sc); });
     return spatialLoadP.then(run);
   }
 

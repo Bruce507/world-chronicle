@@ -2,7 +2,7 @@
 
 Standard A: every event has a correct visual family; the 32 hero entries have bespoke illustration scenes (pilot batches: 12 + 6 + 6 + 6 themes).
 
-- 事件总数：531
+- 事件总数：533
 - 当前分派：56 个家族
 - 需要修正：0
 - 英雄条目：32
@@ -15,8 +15,8 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `revolution` | 34 |
 | `city-modern` | 34 |
 | `cannon` | 32 |
-| `naval` | 29 |
-| `siege` | 20 |
+| `naval` | 30 |
+| `siege` | 21 |
 | `disaster` | 19 |
 | `cavalry` | 18 |
 | `city-earlymodern` | 18 |
@@ -176,6 +176,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 691 | `dome-of-the-rock` | 圆顶清真寺 | me | `mosque` | `mosque` |  |
 | 700 | `rise-of-the-ghana-empire` | 加纳帝国兴起 | af | `african-founding` | `african-founding` |  |
 | 711 | `islam-enters-iberia` | 穆斯林渡海入伊比利亚 | eu | `cavalry` | `cavalry` |  |
+| 717 | `siege-of-constantinople-717` | 君士坦丁堡保卫战与希腊火 | eu | `naval` | `naval` |  |
 | 732 | `battle-of-tours` | 图尔战役 | eu | `phalanx` | `phalanx` |  |
 | 751 | `battle-of-talas` | 怛罗斯之战 | ca | `cavalry` | `cavalry` |  |
 | 762 | `baghdad-founded` | 巴格达建城 | me | `islamic-founding` | `islamic-founding` |  |
@@ -334,6 +335,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1828 | `uruguay-independent` | 乌拉圭独立 | la | `modern-founding` | `modern-founding` |  |
 | 1839 | `opium-war` | 鸦片战争 | ea | `naval` | `naval` |  |
 | 1844 | `dominican-independence` | 多米尼加独立 | la | `modern-founding` | `modern-founding` |  |
+| 1845 | `flagstaff-war-and-maori-pa` | 毛利旗杆战争与帕堡防线 | oc | `siege` | `siege` |  |
 | 1845 | `irish-famine` | 爱尔兰大饥荒 | eu | `plague` | `plague` |  |
 | 1848 | `revolutions-of-1848` | 1848 年欧洲革命 | eu | `revolution` | `revolution` |  |
 | 1849 | `denmark-modern-statehood` | 丹麦 · 现代国家形成 | eu | `city-earlymodern` | `city-earlymodern` |  |

@@ -905,6 +905,57 @@
         "zh": "如马蒂尼-亨利后装步枪，射速远胜前装燧发枪但在弹药断供与合围下仍可被突破。",
         "en": "Rapid-fire breech-loading infantry line vulnerable to flanking encirclement when ammunition runs low."
       }
+    },
+    "cataphract-greek-fire": {
+      "id": "cataphract-greek-fire",
+      "category": "naval",
+      "sublayer": "cold",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "拜占庭希腊火战舰与具装骑兵",
+        "en": "Byzantine Greek Fire & Cataphract"
+      },
+      "minYear": 650,
+      "maxYear": 1250,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "以青铜虹吸管喷射遇水不灭的“希腊火”配合重甲具装骑兵陆上反击。",
+        "en": "Siphon-projected incendiary weapon paired with armored cataphract shock cavalry."
+      }
+    },
+    "maori-pa-fort": {
+      "id": "maori-pa-fort",
+      "category": "land",
+      "sublayer": "transitional",
+      "rangeClass": "musket",
+      "name": {
+        "zh": "毛利帕堡与勇士防线",
+        "en": "Māori Gunfighter Pā Fort"
+      },
+      "minYear": 1500,
+      "maxYear": 1880,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "大洋洲独创的防炮木栅土垒、地下掩体与折线射壕体系，有效化解殖民火炮优势。",
+        "en": "Oceania's anti-artillery earthwork palisade system with underground shelters and flanking trenches."
+      }
+    },
+    "civic-corridor": {
+      "id": "civic-corridor",
+      "category": "land",
+      "sublayer": "civic",
+      "rangeClass": "civic",
+      "name": {
+        "zh": "行进队伍 / 历史波及",
+        "en": "March / Historical Corridor"
+      },
+      "minYear": -12000,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "用于非重装坦克类的徒步行军、和平示威、使团外交、条约波及与现代经贸走廊。",
+        "en": "Universal non-combat marker for foot marches, civic movements, diplomacy, and trade corridors."
+      }
     }
   },
   "demos": {
@@ -10259,6 +10310,429 @@
               1,
               -28.36,
               30.65
+            ]
+          ]
+        }
+      ]
+    },
+    "siege-of-constantinople-717": {
+      "id": "siege-of-constantinople-717",
+      "title": {
+        "zh": "君士坦丁堡保卫战 · 希腊火",
+        "en": "Siege of Constantinople (717)"
+      },
+      "era": {
+        "zh": "拜占庭 · 希腊火与具装骑兵",
+        "en": "Byzantine · Greek Fire & Cataphract"
+      },
+      "durationSec": 38,
+      "camera": [
+        41,
+        29,
+        4.4
+      ],
+      "spanLabel": {
+        "zh": "717–718年",
+        "en": "717–718"
+      },
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·希腊火",
+          "en": "Greek Fire"
+        },
+        "doctrine": {
+          "zh": "希腊火虹吸喷焰舰 + 重装具装骑兵 + 保加尔援军",
+          "en": "Greek Fire dromons + cataphracts + Bulgar allies"
+        },
+        "sequence": {
+          "zh": "海陆合围 → 希腊火烧毁倭马亚舰队 → 严冬与援军解围",
+          "en": "Blockade → Greek Fire naval strike → Bulgar relief"
+        },
+        "fixtureNote": {
+          "zh": "守住拜占庭与东南欧七百余年",
+          "en": "Preserved Byzantium for seven more centuries"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "717年夏",
+            "en": "Summer 717"
+          },
+          "title": {
+            "zh": "倭马亚海陆合围",
+            "en": "Umayyad Siege"
+          },
+          "caption": {
+            "zh": "倭马亚大军与千余舰船围困君士坦丁堡陆海防线。",
+            "en": "Umayyad army and massive fleet surround Constantinople."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "博斯普鲁斯火海",
+            "en": "Greek Fire"
+          },
+          "title": {
+            "zh": "希腊火破舰",
+            "en": "Fire Strike"
+          },
+          "caption": {
+            "zh": "拜占庭德罗蒙战舰喷射遇水不灭的希腊火重创补给船队。",
+            "en": "Dromons siphon Greek Fire across the Bosporus into Umayyad supply ships."
+          }
+        },
+        {
+          "t": 0.82,
+          "date": {
+            "zh": "718年8月",
+            "en": "Aug 718"
+          },
+          "title": {
+            "zh": "撤围解救",
+            "en": "Siege Lifted"
+          },
+          "caption": {
+            "zh": "严寒饥饿与具装骑兵、保加尔盟军夹击迫使围城终结。",
+            "en": "Winter attrition and allied cavalry force full retreat."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 41.01,
+          "lon": 28.98,
+          "name": {
+            "zh": "君士坦丁堡",
+            "en": "Constantinople"
+          }
+        },
+        {
+          "at": 0.42,
+          "lat": 41.08,
+          "lon": 29.06,
+          "name": {
+            "zh": "博斯普鲁斯海峡",
+            "en": "Bosporus"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "byz-gf",
+          "archetype": "cataphract-greek-fire",
+          "name": {
+            "zh": "拜占庭希腊火舰队与骑兵",
+            "en": "Byzantine Greek Fire Fleet"
+          },
+          "commander": {
+            "zh": "利奥三世",
+            "en": "Leo III"
+          },
+          "count": {
+            "zh": "德罗蒙战舰与守军",
+            "en": "Dromons & garrison"
+          },
+          "countBasis": {
+            "zh": "编年史记载",
+            "en": "Chronicles"
+          },
+          "origin": {
+            "zh": "金角湾",
+            "en": "Golden Horn"
+          },
+          "dest": {
+            "zh": "博斯普鲁斯海峡",
+            "en": "Bosporus"
+          },
+          "color": "#c85e24",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              41.02,
+              28.97
+            ],
+            [
+              0.45,
+              41.07,
+              29.05
+            ],
+            [
+              0.85,
+              41.01,
+              28.98
+            ],
+            [
+              1,
+              41.01,
+              28.98
+            ]
+          ]
+        },
+        {
+          "id": "um-fl",
+          "archetype": "louchuan-warship",
+          "name": {
+            "zh": "倭马亚围城舰队",
+            "en": "Umayyad Fleet"
+          },
+          "commander": {
+            "zh": "马斯拉玛",
+            "en": "Maslama"
+          },
+          "count": {
+            "zh": "数百至千余艘（史界有争议）",
+            "en": "Hundreds+ (debated)"
+          },
+          "countBasis": {
+            "zh": "通说折算",
+            "en": "Estimate"
+          },
+          "origin": {
+            "zh": "马尔马拉海",
+            "en": "Marmara"
+          },
+          "dest": {
+            "zh": "海峡北口",
+            "en": "N. Bosporus"
+          },
+          "color": "#2f6e5c",
+          "certainty": "probable",
+          "appearAt": 0.08,
+          "retireAt": 0.85,
+          "pts": [
+            [
+              0.08,
+              40.82,
+              28.88
+            ],
+            [
+              0.5,
+              41.04,
+              29.06
+            ],
+            [
+              0.85,
+              40.78,
+              28.75
+            ],
+            [
+              1,
+              40.7,
+              28.6
+            ]
+          ]
+        }
+      ]
+    },
+    "flagstaff-war-and-maori-pa": {
+      "id": "flagstaff-war-and-maori-pa",
+      "title": {
+        "zh": "毛利旗杆战争 · 帕堡防线",
+        "en": "Flagstaff War · Māori Pā (1845)"
+      },
+      "era": {
+        "zh": "大洋洲 · 防炮土垒帕堡",
+        "en": "Oceania · Gunfighter Pā"
+      },
+      "durationSec": 36,
+      "camera": [
+        -35.26,
+        174.12,
+        5.1
+      ],
+      "spanLabel": {
+        "zh": "1845–1846年",
+        "en": "1845–1846"
+      },
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·大洋洲",
+          "en": "Māori Pā Fort"
+        },
+        "doctrine": {
+          "zh": "防炮弹性木栅+地下坑道射壕 vs 英军野战火炮",
+          "en": "Anti-artillery elastic palisades & trenches vs cannon"
+        },
+        "sequence": {
+          "zh": "英军炮击土垒 → 地下掩体避炮 → 近距火力击退强攻",
+          "en": "Artillery barrage → bunker shelter → repulse assault"
+        },
+        "fixtureNote": {
+          "zh": "鲁阿佩卡佩卡帕堡领先近代壕沟防御数十年",
+          "en": "Ruapekapeka pā foreshadowed modern trench warfare"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1845年",
+            "en": "1845"
+          },
+          "title": {
+            "zh": "构筑防炮帕堡",
+            "en": "Building the Pā"
+          },
+          "caption": {
+            "zh": "毛利首领卡维蒂与赫凯构筑双层木栅、亚麻缓冲帘与深壕。",
+            "en": "Kawiti and Heke build double palisades with flax screens and bunkers."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "1845年7月",
+            "en": "Ohaeawai"
+          },
+          "title": {
+            "zh": "炮击无效反击",
+            "en": "Cannon Absorbed"
+          },
+          "caption": {
+            "zh": "英军密集炮火未能摧毁地下掩体，强攻惨败。",
+            "en": "British cannon fail to crush underground bunkers; storming repulsed."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "1846年1月",
+            "en": "Peace"
+          },
+          "title": {
+            "zh": "战局相持议和",
+            "en": "Truce"
+          },
+          "caption": {
+            "zh": "鲁阿佩卡佩卡战役后双方达成体面休战。",
+            "en": "Campaign ends in a negotiated settlement."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": -35.26,
+          "lon": 174.12,
+          "name": {
+            "zh": "科罗拉雷卡",
+            "en": "Kororāreka"
+          }
+        },
+        {
+          "at": 0.42,
+          "lat": -35.35,
+          "lon": 173.88,
+          "name": {
+            "zh": "奥海瓦伊帕堡",
+            "en": "Ōhaeawai Pā"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "mp-pa",
+          "archetype": "maori-pa-fort",
+          "name": {
+            "zh": "毛利帕堡守军",
+            "en": "Māori Pā Defenders"
+          },
+          "commander": {
+            "zh": "卡维蒂 / 赫凯",
+            "en": "Kawiti / Heke"
+          },
+          "count": {
+            "zh": "数百精锐战士",
+            "en": "Hundreds of defenders"
+          },
+          "countBasis": {
+            "zh": "新西兰档案馆",
+            "en": "NZ archives"
+          },
+          "origin": {
+            "zh": "奥海瓦伊",
+            "en": "Ōhaeawai"
+          },
+          "dest": {
+            "zh": "鲁阿佩卡佩卡",
+            "en": "Ruapekapeka"
+          },
+          "color": "#2f6b64",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              -35.35,
+              173.88
+            ],
+            [
+              0.55,
+              -35.35,
+              173.88
+            ],
+            [
+              1,
+              -35.45,
+              174.14
+            ]
+          ]
+        },
+        {
+          "id": "mp-br",
+          "archetype": "musket-line",
+          "name": {
+            "zh": "英军殖民远征队",
+            "en": "British Expedition"
+          },
+          "commander": {
+            "zh": "德斯帕德",
+            "en": "Despard"
+          },
+          "count": {
+            "zh": "约 600–1,000 人",
+            "en": "c. 600–1,000"
+          },
+          "countBasis": {
+            "zh": "官方战史",
+            "en": "Official records"
+          },
+          "origin": {
+            "zh": "岛屿湾",
+            "en": "Bay of Islands"
+          },
+          "dest": {
+            "zh": "奥海瓦伊帕堡",
+            "en": "Ōhaeawai Pā"
+          },
+          "color": "#a83e2c",
+          "certainty": "confirmed",
+          "appearAt": 0.1,
+          "pts": [
+            [
+              0.1,
+              -35.26,
+              174.12
+            ],
+            [
+              0.5,
+              -35.34,
+              173.92
+            ],
+            [
+              1,
+              -35.44,
+              174.12
             ]
           ]
         }

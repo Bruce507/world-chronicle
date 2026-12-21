@@ -606,6 +606,23 @@
       ctx.fillStyle = "#fbf4e6"; ctx.fillRect(-1.5, -6, 3, 12);
       ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(5, 6); ctx.lineTo(11, -6); ctx.stroke();
+    } else if (kind === "cataphract-greek-fire") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#52321e"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-16, 1); ctx.lineTo(-13, 6); ctx.lineTo(14, 6); ctx.lineTo(17, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e05a24";
+      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(24, -4); ctx.lineTo(22, 3); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffd36a";
+      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(20, -1.5); ctx.lineTo(19, 1.5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f3ead6"; ctx.beginPath(); ctx.moveTo(-6, 1); ctx.lineTo(0, -12); ctx.lineTo(6, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "maori-pa-fort") {
+      ctx.scale(s, s);
+      ctx.fillStyle = "#6e5638"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.roundRect(-13, -6, 26, 13, 3); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#f2e5c9"; ctx.lineWidth = 1.2;
+      for (let x0 = -10; x0 <= 10; x0 += 4) { ctx.beginPath(); ctx.moveTo(x0, -6); ctx.lineTo(x0, -11); ctx.stroke(); }
+      ctx.fillStyle = color; ctx.fillRect(-8, -2, 16, 6);
     } else {
       // Corps banner counter (zero stick figures)
       ctx.scale(s, s);

@@ -2696,6 +2696,33 @@
     }
   },
   {
+    "y": 717,
+    "lat": 41.01,
+    "lon": 28.98,
+    "c": "TR",
+    "rg": "eu",
+    "k": "war",
+    "s": "naval",
+    "t": [
+      "君士坦丁堡保卫战与希腊火",
+      "Siege of Constantinople 717"
+    ],
+    "d": [
+      "拜占庭皇帝利奥三世依托希腊火战舰与重装具装骑兵（卡塔夫拉克特）击退倭马亚大军，守住东南欧门户。",
+      "Emperor Leo III defeats the Umayyad siege using Greek Fire ships and heavily armored cataphract cavalry, halting Arab expansion into southeastern Europe."
+    ],
+    "tx": {
+      "es": "Sitio de Constantinopla (717)",
+      "fr": "Siège de Constantinople (717)",
+      "ar": "حصار القسطنطينية (717)"
+    },
+    "dx": {
+      "es": "León III rechaza el asedio omeya con fuego griego y caballería catafracta.",
+      "fr": "Léon III repousse le siège omeyyade grâce au feu grégeois et aux cataphractaires.",
+      "ar": "صد الإمبراطور ليو الثالث الحصار الأموي باستخدام النار الإغريقية وفرسان الكاتافراكت."
+    }
+  },
+  {
     "y": 732,
     "lat": 47.39,
     "lon": 0.69,
@@ -6236,6 +6263,33 @@
       "es": "La plaga de la papa destruye el cultivo básico; la ayuda fracasa bajo el dominio británico, matando a un millón de personas y obligando a un millón a emigrar.",
       "fr": "La brûlure de la pomme de terre détruit la culture de base ; Les secours échouent sous la domination britannique, tuant un million de personnes et en poussant un million à émigrer.",
       "ar": "آفة البطاطس تدمر المحصول الأساسي. فشلت الإغاثة في ظل الحكم البريطاني، مما أسفر عن مقتل مليون شخص ودفع مليون إلى الهجرة."
+    }
+  },
+  {
+    "y": 1845,
+    "lat": -35.26,
+    "lon": 174.12,
+    "c": "NZ",
+    "rg": "oc",
+    "k": "war",
+    "s": "siege",
+    "t": [
+      "毛利旗杆战争与帕堡防线",
+      "Flagstaff War and Maori Pa"
+    ],
+    "d": [
+      "新西兰北部毛利战士首创防炮土垒帕堡（pā），以地下坑道与交错射击壕有效抵御英军野战火炮轰击。",
+      "Northern Māori defenders innovate anti-artillery gunfighter pā earthworks with bunkers and flanking trenches that thwart British cannon assaults."
+    ],
+    "tx": {
+      "es": "Guerra del Asta y pā maoríes",
+      "fr": "Guerre du Mât et pā maoris",
+      "ar": "حرب السارية وحصون با الماورية"
+    },
+    "dx": {
+      "es": "Los defensores maoríes innovan fortificaciones pā resistentes a la artillería británica.",
+      "fr": "Les défenseurs maoris inventent des forts pā résistants à l'artillerie britannique.",
+      "ar": "ابتكر الماوري تحصينات با الترابية المقاومة للمدفعية البريطانية."
     }
   },
   {

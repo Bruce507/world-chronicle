@@ -243,7 +243,29 @@ if (fs.existsSync(spatialPath)) {
   }
 }
 
-console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles, ${sandboxDemoCount} sandbox demos, ${sandboxArchCount} archetypes, ${spatialCount} spatial datasets.`);
+// v5 Batch 3 T1 trajectory layer validator (same anachronism guard as T2)
+const t1Path = path.join(ROOT, "data/t1_tracks.json");
+let t1Count = 0;
+if (fs.existsSync(t1Path) && fs.existsSync(sandboxPath)) {
+  const t1 = JSON.parse(fs.readFileSync(t1Path, "utf8")).tracks || {};
+  const archs = JSON.parse(fs.readFileSync(sandboxPath, "utf8")).archetypes || {};
+  const evById = new Map(events.map((e) => [e.id || slugify(e.t[1]), e]));
+  for (const [tid, tr] of Object.entries(t1)) {
+    t1Count++;
+    if (!ids.has(tid)) add(`t1 "${tid}" does not match any event slug`);
+    const arch = archs[tr.archetype];
+    if (!arch) { add(`t1 ${tid}: unknown archetype "${tr.archetype}"`); continue; }
+    const ev = evById.get(tid);
+    if (ev) {
+      if (ev.y < arch.minYear || ev.y > arch.maxYear) add(`t1 anachronism: ${tid} (${ev.y}) uses ${tr.archetype} [${arch.minYear}, ${arch.maxYear}]`);
+      if (Array.isArray(arch.forbidRegions) && arch.forbidRegions.includes(ev.rg)) add(`t1 anachronism: ${tid} (${ev.rg}) forbids ${tr.archetype}`);
+    }
+    if (!["confirmed", "probable", "conjectured"].includes(tr.certainty)) add(`t1 ${tid}: bad certainty`);
+    if (!Array.isArray(tr.pts) || tr.pts.length < 2) add(`t1 ${tid}: needs >= 2 pts`);
+  }
+}
+
+console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles, ${sandboxDemoCount} sandbox demos, ${sandboxArchCount} archetypes, ${spatialCount} spatial datasets, ${t1Count} T1 tracks.`);
 if (warns.length) {
   console.log(`\n${warns.length} warning(s):`);
   for (const w of warns) console.log("  ⚠ " + w);
