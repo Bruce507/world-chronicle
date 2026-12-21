@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261221a";
+  const ASSET_V = "20261221b";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -604,7 +604,7 @@
       window.AtlasWargame.init({ map, state, A, byId, openEvent, triggerEvent, evTitle, L, fmtYear });
     }
     initDynastyUI();
-    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, lifecycle: window.PolityLifecycle, toggleDynastyDrawer, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
+    window.atlasAPI = { map, state, openEvent, openEventModal, openCountry, openDeepDemo, theatre: window.MapTheatre, narrative: window.AtlasNarrative, plates: window.AtlasPlates, wargame: window.AtlasWargame, lifecycle: window.PolityLifecycle, toggleDynastyDrawer, placeInfo, setPanel, setSheet, setYear: (y) => applyYear(y, null, { force: true }),
       shareCardBlob: (ev) => renderShareCard(eventCardSpec(ev || state.selected)),
       cardBlob: (kind, arg) => renderShareCard(kind === "country" ? countryCardSpec(arg || state.country) : kind === "route" ? routeCardSpec(arg || routeById(state.route)) : eventCardSpec(arg || state.selected)) };
     renderPanel(true);
@@ -629,7 +629,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261221a";
+    const v = "?v=20261221b";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -652,7 +652,7 @@
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261221a")
+    detailsP = fetch("data/event_details.json?v=20261221b")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -669,7 +669,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261221a")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261221b")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -689,7 +689,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261221a")
+    fetch("data/world.geo.json?v=20261221b")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -1326,6 +1326,9 @@
     html += `<button type="button" data-share-card="1">${L("分享卡片", "Share card", "Tarjeta para compartir", "Carte à partager", "بطاقة للمشاركة")}</button>`;
     if (ev._country) html += `<button type="button" data-country-open="${countryKey(ev._country)}">${L("国家沿革", "Country chronicle", "Crónica del país", "Chronique du pays", "سجل الدولة")}</button>`;
     html += `</div></details></div>`;
+    if (DEEP_DEMO_IDS.has(ev.id)) {
+      html += `<div class="ev-deep-bar"><button type="button" class="ev-deep-btn" data-deep-demo="${ev.id}" style="width:100%;margin-top:6px;padding:6px 10px;border:1px solid rgba(146,104,42,.55);background:rgba(168,62,44,.08);color:#8a2c1c;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer">▶ ${L("进入深演示 · 实体轨迹与时间透镜", "Deep Demo · Tracks & Time Lens")}</button></div>`;
+    }
     html += `<div class="ev-verify${d.verification === "verified" ? " is-verified" : d.verification === "pending" ? " is-pending" : ""}"><i></i>${verifyLabel(d.verification || "brief")}${d.verification === "brief" ? " · " + L("长文待补，不编造", "long form pending, not invented", "texto largo pendiente", "texte long à compléter", "النص الطويل قيد الإضافة") : ""}</div>`;
 
     el["panel-body"].innerHTML = html;
@@ -2028,6 +2031,7 @@
     state.year = y;
     state.pos = pos == null ? timeline.toPos(y) : clamp(pos, 0, 1);
     if (map) map.setYear(y);
+    if (window.SandboxTracks && window.SandboxTracks.active) window.SandboxTracks.pauseToStill();
     updateChrome();
     renderDynastyDrawer();
     if (changed) {
@@ -3703,6 +3707,8 @@
       if (closeEv) { closeTheatre(); return; }
       const modalBtn = e.target.closest("[data-ev-modal]");
       if (modalBtn) { openEventModal(byId[modalBtn.getAttribute("data-ev-modal")]); return; }
+      const deepBtn = e.target.closest("[data-deep-demo]");
+      if (deepBtn) { openDeepDemo(deepBtn.getAttribute("data-deep-demo")); return; }
       const countryBtn = e.target.closest("[data-country-open]");
       if (countryBtn) {
         const key = countryBtn.getAttribute("data-country-open");
@@ -4372,6 +4378,25 @@
         syncURL(false);
       }, 0);
     }
+  }
+
+  /* ── v5 M1-B Lazy Deep Demo Loader ────────────── */
+  const DEEP_DEMO_IDS = new Set(["zheng-hes-voyages", "columbus-reaches-the-americas", "magellans-circumnavigation", "fall-of-constantinople", "xuanzangs-journey-to-the-west"]);
+  let sandboxLoadP = null;
+  function openDeepDemo(id) {
+    if (!DEEP_DEMO_IDS.has(id)) return Promise.resolve(false);
+    const launch = () => window.SandboxTracks && window.SandboxTracks.open(id, { map, state, L, fmtYear });
+    if (window.SandboxTracks) return launch();
+    if (!sandboxLoadP) {
+      sandboxLoadP = new Promise((res, rej) => {
+        const sc = document.createElement("script");
+        sc.src = "js/sandbox-tracks.js?v=20261221b";
+        sc.onload = () => res(true);
+        sc.onerror = (e) => { sandboxLoadP = null; rej(e); };
+        document.head.appendChild(sc);
+      });
+    }
+    return sandboxLoadP.then(launch);
   }
 
   /* ── v5 M1-A Dynasty Swimlanes UI ──────────────── */

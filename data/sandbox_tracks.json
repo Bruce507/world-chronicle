@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "note": "v5 M1-B sandbox entity tracks, time-lens demos, and build-time anachronism archetype registry.",
+  "archetypes": {
+    "treasure-ship": {
+      "id": "treasure-ship",
+      "category": "naval",
+      "name": { "zh": "明代宝船（多桅硬帆）", "en": "Ming Treasure Ship" },
+      "minYear": 1368,
+      "maxYear": 1644,
+      "spriteUrl": null,
+      "spec": { "zh": "宽体多桅竹骨横肋硬帆，用于远洋朝贡与示威航行。注：《明史》记“修四十四丈”，现代造船史界对大船实际尺度存在较大争议。", "en": "Multi-masted battened-lug junk. Note: Ming History cites 44 zhang, though modern naval historians debate actual hull length." }
+    },
+    "fuchuan": {
+      "id": "fuchuan",
+      "category": "naval",
+      "name": { "zh": "明代福船（伴航战船）", "en": "Fuchuan Escort Vessel" },
+      "minYear": 1000,
+      "maxYear": 1850,
+      "spriteUrl": null,
+      "spec": { "zh": "尖底高艏双至三桅海船，吃水较深、抗风浪强，适合护航与远洋分遣。", "en": "Deep-V keeled, high-bowed escort ship suited for rough blue-water patrols and detachments." }
+    },
+    "carrack": {
+      "id": "carrack",
+      "category": "naval",
+      "name": { "zh": "卡拉克大帆船", "en": "Carrack (Nao)" },
+      "minYear": 1400,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": { "zh": "高大艏尾楼、横帆为主的三桅远洋货战船，代表为圣玛丽亚号与维多利亚号。", "en": "High-castled, square-rigged ocean ship exemplified by Santa María and Victoria." }
+    },
+    "caravel": {
+      "id": "caravel",
+      "category": "naval",
+      "name": { "zh": "卡拉维尔轻帆船", "en": "Caravel" },
+      "minYear": 1430,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": { "zh": "轻捷浅吃水，配拉丁三角帆便于逆风抢航，代表为尼尼亚号与平塔号。", "en": "Nimble shallow-draft vessel with lateen sails able to tack windward (Niña, Pinta)." }
+    },
+    "ottoman-bombard": {
+      "id": "ottoman-bombard",
+      "category": "artillery",
+      "name": { "zh": "乌尔班巨炮阵地", "en": "Urban Super-Bombard" },
+      "minYear": 1440,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": { "zh": "早期青铜铸造超重型臼炮，发射石弹轰击砖石城墙，标志着冷热兵器交替转折。", "en": "Cast-bronze siege bombard firing heavy stone shot — a watershed in gunpowder warfare." }
+    },
+    "ottoman-galley": {
+      "id": "ottoman-galley",
+      "category": "naval",
+      "name": { "zh": "奥斯曼桨帆战舰", "en": "Ottoman Galley" },
+      "minYear": 1300,
+      "maxYear": 1750,
+      "spriteUrl": null,
+      "spec": { "zh": "狭长低舷桨帆船，1453 年曾借油脂滚木自陆路拖越佩拉山绕过金角湾铁链。", "en": "Long oared warship famously hauled overland on greased logs into the Golden Horn in 1453." }
+    },
+    "janissary-corps": {
+      "id": "janissary-corps",
+      "category": "land",
+      "name": { "zh": "耶尼切里军团", "en": "Janissary Corps" },
+      "minYear": 1440,
+      "maxYear": 1826,
+      "spriteUrl": null,
+      "spec": { "zh": "奥斯曼常备精锐步兵，与早期火铳及攻城炮兵协同突击圣罗马努斯门缺口。", "en": "Standing Ottoman elite infantry pairing early firearms and assault tactics with siege guns." }
+    },
+    "byzantine-garrison": {
+      "id": "byzantine-garrison",
+      "category": "land",
+      "name": { "zh": "拜占庭守军", "en": "Byzantine Garrison" },
+      "minYear": 395,
+      "maxYear": 1453,
+      "spriteUrl": null,
+      "spec": { "zh": "依托狄奥多西三重城墙与金角湾铁链坚守，兵力约七千余人。", "en": "Roughly 7,000 defenders holding the Theodosian triple walls and Golden Horn boom." }
+    },
+    "pilgrim-caravan": {
+      "id": "pilgrim-caravan",
+      "category": "land",
+      "name": { "zh": "求法驼马队", "en": "Pilgrim Caravan" },
+      "minYear": 200,
+      "maxYear": 1500,
+      "spriteUrl": null,
+      "spec": { "zh": "西行轻装独行与绿洲商旅结伴，归程据载以二十匹白马驮负梵文佛经 657 部返长安。", "en": "Silk Road pilgrim band; returned east with 20 horses carrying 657 Sanskrit scriptures." }
+    },
+    "tank": {
+      "id": "tank",
+      "category": "land",
+      "name": { "zh": "早期/现代坦克", "en": "Tank" },
+      "minYear": 1916,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": { "zh": "一战索姆河首现的履带装甲战车（错代检查基线）。", "en": "Tracked armored fighting vehicle (first deployed 1916)." }
+    },
+    "matchlock-eu": {
+      "id": "matchlock-eu",
+      "category": "land",
+      "name": { "zh": "欧洲火绳枪", "en": "European Matchlock" },
+      "minYear": 1450,
+      "maxYear": 1720,
+      "spriteUrl": null,
+      "spec": { "zh": "15 世纪中叶后于欧洲普及，常与长矛方阵协同（错代检查基线）。", "en": "Early European matchlock paired with pike formations." }
+    },
+    "counterweight-trebuchet": {
+      "id": "counterweight-trebuchet",
+      "category": "artillery",
+      "name": { "zh": "配重投石机", "en": "Counterweight Trebuchet" },
+      "minYear": 1150,
+      "maxYear": 1550,
+      "forbidRegions": ["am"],
+      "spriteUrl": null,
+      "spec": { "zh": "欧亚中世纪重型攻城抛石器械，美洲前哥伦布时期不存在（错代检查基线）。", "en": "Medieval Eurasian siege engine; absent in pre-Columbian Americas." }
+    }
+  },
+  "demos": {
+    "zheng-hes-voyages": {
+      "title": { "zh": "郑和下西洋 · 宝船船队", "en": "Zheng He's Voyages" },
+      "spanLabel": { "zh": "1405年7月 — 1433年7月", "en": "Jul 1405 — Jul 1433" },
+      "durationSec": 40,
+      "camera": [12, 82, 1.85],
+      "chapters": [
+        { "t": 0.0, "date": { "zh": "1405年7月", "en": "Jul 1405" }, "title": { "zh": "龙江启航", "en": "Sail from Nanjing" }, "caption": { "zh": "约 62 艘主力大船与护航船队自苏州刘家港出海。", "en": "Main fleet departs the Yangtze estuary." }, "focus": [22, 114, 2.2] },
+        { "t": 0.25, "date": { "zh": "1406年", "en": "1406" }, "title": { "zh": "满剌加中转", "en": "Malacca Hub" }, "caption": { "zh": "依托季风经占城、爪哇，建立马六甲补给官厂。", "en": "Monsoon staging hub along the Strait of Malacca." }, "focus": [8, 102, 2.3] },
+        { "t": 0.55, "date": { "zh": "1407年", "en": "1407" }, "title": { "zh": "横渡印度洋", "en": "Calicut & Ceylon" }, "caption": { "zh": "抵达古里（卡利卡特），连接印度洋贸易网络。", "en": "Fleet calls at Ceylon and Calicut." }, "focus": [11, 78, 2.1] },
+        { "t": 0.8, "date": { "zh": "1417–1433", "en": "1417–1433" }, "title": { "zh": "忽鲁谟斯与东非", "en": "Hormuz & East Africa" }, "caption": { "zh": "分遣船队远达木骨都束、麻林迪，确立朝贡与商贸往来。", "en": "Detachments reach Hormuz, Mogadishu, and Malindi." }, "focus": [9, 60, 1.9] }
+      ],
+      "waypoints": [
+        { "at": 0.0, "lat": 32.06, "lon": 118.8, "name": { "zh": "南京 · 龙江", "en": "Nanjing" } },
+        { "at": 0.18, "lat": 12.24, "lon": 109.19, "name": { "zh": "占城", "en": "Champa" } },
+        { "at": 0.30, "lat": 2.2, "lon": 102.25, "name": { "zh": "满剌加", "en": "Malacca" } },
+        { "at": 0.50, "lat": 6.93, "lon": 79.85, "name": { "zh": "锡兰", "en": "Ceylon" } },
+        { "at": 0.62, "lat": 11.25, "lon": 75.78, "name": { "zh": "古里", "en": "Calicut" } },
+        { "at": 0.82, "lat": 27.07, "lon": 56.45, "name": { "zh": "忽鲁谟斯", "en": "Hormuz" } },
+        { "at": 0.90, "lat": 2.05, "lon": 45.32, "name": { "zh": "木骨都束", "en": "Mogadishu" } }
+      ],
+      "entities": [
+        {
+          "id": "zh-main",
+          "name": { "zh": "郑和主力船队", "en": "Zheng He Main Fleet" },
+          "archetype": "treasure-ship",
+          "faction": "ming",
+          "color": "#a83e2c",
+          "commander": { "zh": "郑和 / 王景弘", "en": "Zheng He / Wang Jinghong" },
+          "count": { "zh": "主力约 62 艘 · 27,800 人", "en": "~62 main ships · 27,800 crew" },
+          "countBasis": { "zh": "通说（《明史》）", "en": "Traditional (Ming History)" },
+          "origin": { "zh": "南京龙江", "en": "Nanjing" },
+          "dest": { "zh": "忽鲁谟斯", "en": "Hormuz" },
+          "certainty": "probable",
+          "appearAt": 0.0,
+          "pts": [
+            [0.0, 32.06, 118.8], [0.06, 31.5, 122.4], [0.14, 21.5, 116.5],
+            [0.20, 12.24, 109.19], [0.30, 2.2, 102.25], [0.40, 5.5, 95.3],
+            [0.50, 6.93, 79.85], [0.62, 11.25, 75.78], [0.74, 20.0, 66.5],
+            [0.84, 26.8, 56.6], [1.0, 27.07, 56.45]
+          ],
+          "note": { "zh": "各次航程略有差异，本线示意主力北印度洋主干航线（通说虚线）。", "en": "Representative trunk route across seven voyages (probable)." }
+        },
+        {
+          "id": "zh-africa",
+          "name": { "zh": "东非分遣舰队", "en": "East Africa Detachment" },
+          "archetype": "fuchuan",
+          "faction": "ming",
+          "color": "#c27a2e",
+          "commander": { "zh": "分遣正副使", "en": "Squadron Envoys" },
+          "count": { "zh": "分遣数艘", "en": "Several escort ships" },
+          "countBasis": { "zh": "史料综合推断", "en": "Composite sources" },
+          "origin": { "zh": "古里", "en": "Calicut" },
+          "dest": { "zh": "木骨都束", "en": "Mogadishu" },
+          "certainty": "probable",
+          "appearAt": 0.62,
+          "pts": [
+            [0.62, 11.25, 75.78], [0.75, 12.78, 45.03], [0.88, 2.05, 45.32], [1.0, -3.22, 40.12]
+          ],
+          "note": { "zh": "自古里分航至亚丁、木骨都束与麻林迪。", "en": "Branch fleet reaching Aden, Mogadishu, and Malindi." }
+        }
+      ]
+    },
+    "columbus-reaches-the-americas": {
+      "title": { "zh": "哥伦布首航 · 三船对照", "en": "Columbus's First Voyage" },
+      "spanLabel": { "zh": "1492年8月3日 — 1493年3月15日", "en": "Aug 3, 1492 — Mar 15, 1493" },
+      "durationSec": 36,
+      "camera": [26, -42, 1.9],
+      "chapters": [
+        { "t": 0.0, "date": { "zh": "1492年8月3日", "en": "Aug 3, 1492" }, "title": { "zh": "帕洛斯启航", "en": "Depart Palos" }, "caption": { "zh": "一艘卡拉克旗舰与两艘卡拉维尔轻帆船南下加那利。", "en": "One carrack flagship and two caravels leave Spain." }, "focus": [33, -12, 2.5] },
+        { "t": 0.22, "date": { "zh": "1492年9月6日", "en": "Sep 6, 1492" }, "title": { "zh": "改帆西渡", "en": "Leave Canaries" }, "caption": { "zh": "将尼尼亚号改挂方帆，乘信风横渡未知大西洋。", "en": "Catch the northeast trade winds west." }, "focus": [27, -34, 2.0] },
+        { "t": 0.55, "date": { "zh": "1492年10月12日", "en": "Oct 12, 1492" }, "title": { "zh": "抵达圣萨尔瓦多", "en": "San Salvador" }, "caption": { "zh": "抵达巴哈马与古巴、伊斯帕尼奥拉岛。", "en": "Landfall in the Bahamas and Hispaniola." }, "focus": [22, -72, 2.6] },
+        { "t": 0.76, "date": { "zh": "1492年12月—1493年3月", "en": "Dec 1492–Mar 1493" }, "title": { "zh": "旗舰搁浅与返航", "en": "Wreck & Return" }, "caption": { "zh": "圣玛丽亚号圣诞夜触礁，尼尼亚与平塔号乘西风带归西班牙。", "en": "Santa María runs aground; caravels sail home." }, "focus": [31, -40, 1.9] }
+      ],
+      "waypoints": [
+        { "at": 0.0, "lat": 37.23, "lon": -6.89, "name": { "zh": "帕洛斯", "en": "Palos" } },
+        { "at": 0.20, "lat": 28.09, "lon": -17.11, "name": { "zh": "加那利群岛", "en": "Canaries" } },
+        { "at": 0.55, "lat": 24.05, "lon": -74.53, "name": { "zh": "圣萨尔瓦多", "en": "San Salvador" } },
+        { "at": 0.72, "lat": 19.72, "lon": -72.18, "name": { "zh": "圣诞夜搁浅", "en": "La Navidad" } },
+        { "at": 0.90, "lat": 37.74, "lon": -25.67, "name": { "zh": "亚速尔", "en": "Azores" } }
+      ],
+      "entities": [
+        {
+          "id": "col-santa-maria",
+          "name": { "zh": "圣玛丽亚号（旗舰）", "en": "Santa María (Flagship)" },
+          "archetype": "carrack",
+          "faction": "castile",
+          "color": "#8f3b2c",
+          "commander": { "zh": "克里斯托弗·哥伦布", "en": "Christopher Columbus" },
+          "count": { "zh": "1 艘 · 约 40 人", "en": "1 carrack · ~40 crew" },
+          "countBasis": { "zh": "航海日志（确证）", "en": "Ship log (confirmed)" },
+          "origin": { "zh": "帕洛斯", "en": "Palos" },
+          "dest": { "zh": "伊斯帕尼奥拉", "en": "Hispaniola" },
+          "certainty": "confirmed",
+          "appearAt": 0.0,
+          "retireAt": 0.72,
+          "pts": [
+            [0.0, 37.23, -6.89], [0.18, 28.09, -17.11], [0.36, 26.8, -46.0],
+            [0.55, 24.05, -74.53], [0.65, 21.1, -76.0], [0.72, 19.72, -72.18]
+          ],
+          "note": { "zh": "高船楼方帆卡拉克，1492年12月25日在伊斯帕尼奥拉北岸触礁弃船。", "en": "High-castled carrack wrecked off Hispaniola on Dec 25, 1492." }
+        },
+        {
+          "id": "col-caravels",
+          "name": { "zh": "尼尼亚 / 平塔号", "en": "Niña & Pinta" },
+          "archetype": "caravel",
+          "faction": "castile",
+          "color": "#3d6a7c",
+          "commander": { "zh": "平松兄弟", "en": "Pinzón brothers" },
+          "count": { "zh": "2 艘 · 约 50 人", "en": "2 caravels · ~50 crew" },
+          "countBasis": { "zh": "航海日志（确证）", "en": "Ship log (confirmed)" },
+          "origin": { "zh": "帕洛斯", "en": "Palos" },
+          "dest": { "zh": "帕洛斯（返航）", "en": "Palos (return)" },
+          "certainty": "confirmed",
+          "appearAt": 0.0,
+          "pts": [
+            [0.0, 37.23, -6.89], [0.18, 28.09, -17.11], [0.36, 26.4, -47.0],
+            [0.55, 24.05, -74.53], [0.70, 19.9, -71.8], [0.80, 33.5, -54.0],
+            [0.90, 37.74, -25.67], [1.0, 37.23, -6.89]
+          ],
+          "note": { "zh": "轻捷三角帆卡拉维尔，逆风机动性强，完成跨洋返航。", "en": "Nimble caravels that completed the return voyage to Spain." }
+        }
+      ]
+    },
+    "magellans-circumnavigation": {
+      "title": { "zh": "麦哲伦–埃尔卡诺环球航行", "en": "Magellan–Elcano Circumnavigation" },
+      "spanLabel": { "zh": "1519年9月20日 — 1522年9月6日", "en": "Sep 1519 — Sep 1522" },
+      "durationSec": 44,
+      "camera": [4, 22, 1.15],
+      "chapters": [
+        { "t": 0.0, "date": { "zh": "1519年9月", "en": "Sep 1519" }, "title": { "zh": "五船启航", "en": "Five Ships Sail" }, "caption": { "zh": "约 270 人自圣卢卡尔出发寻找通往香料群岛的西航道。", "en": "Five carracks seek a western passage to the Spice Islands." }, "focus": [12, -28, 1.5] },
+        { "t": 0.28, "date": { "zh": "1520年11月", "en": "Nov 1520" }, "title": { "zh": "突破麦哲伦海峡", "en": "Magellan Strait" }, "caption": { "zh": "克服哗变与失船，穿越惊涛海峡进入太平洋。", "en": "Fleet threads the southern strait into the Pacific." }, "focus": [-45, -68, 2.2] },
+        { "t": 0.56, "date": { "zh": "1521年4月", "en": "Apr 1521" }, "title": { "zh": "宿务与麦哲伦殒命", "en": "Cebu & Mactan" }, "caption": { "zh": "横渡太平洋 99 天后抵宿务；麦哲伦阵亡于麦克坦岛。", "en": "After 99 days on the Pacific, Magellan falls at Mactan." }, "focus": [10, 128, 2.0] },
+        { "t": 0.78, "date": { "zh": "1522年9月6日", "en": "Sep 6, 1522" }, "title": { "zh": "维多利亚号归港", "en": "Victoria Returns" }, "caption": { "zh": "埃尔卡诺率仅存 1 艘维多利亚号与 18 人绕好望角返抵西班牙。", "en": "Elcano brings Victoria home with 18 survivors." }, "focus": [-15, 22, 1.4] }
+      ],
+      "waypoints": [
+        { "at": 0.0, "lat": 36.78, "lon": -6.35, "name": { "zh": "圣卢卡尔", "en": "Sanlúcar" } },
+        { "at": 0.30, "lat": -53.0, "lon": -70.9, "name": { "zh": "麦哲伦海峡", "en": "Magellan Strait" } },
+        { "at": 0.54, "lat": 13.44, "lon": 144.79, "name": { "zh": "关岛", "en": "Guam" } },
+        { "at": 0.62, "lat": 10.31, "lon": 123.89, "name": { "zh": "宿务 · 1521", "en": "Cebu" } },
+        { "at": 0.80, "lat": -34.36, "lon": 18.47, "name": { "zh": "好望角", "en": "Cape of Good Hope" } }
+      ],
+      "entities": [
+        {
+          "id": "mag-victoria",
+          "name": { "zh": "麦哲伦船队 → 维多利亚号", "en": "Magellan Fleet → Victoria" },
+          "archetype": "carrack",
+          "faction": "castile",
+          "color": "#5b7191",
+          "commander": { "zh": "麦哲伦 / 埃尔卡诺", "en": "Magellan / Elcano" },
+          "count": { "zh": "5 艘 270 人 → 1 艘 18 人", "en": "5 ships (270) → 1 ship (18)" },
+          "countBasis": { "zh": "皮加费塔航行记（确证）", "en": "Pigafetta log (confirmed)" },
+          "origin": { "zh": "圣卢卡尔", "en": "Sanlúcar" },
+          "dest": { "zh": "圣卢卡尔（环球）", "en": "Sanlúcar (global)" },
+          "certainty": "confirmed",
+          "appearAt": 0.0,
+          "pts": [
+            [0.0, 36.78, -6.35], [0.10, -22.9, -43.2], [0.22, -46.0, -64.0],
+            [0.30, -53.0, -70.9], [0.36, -42.0, -82.0], [0.43, -10.0, -135.0],
+            [0.48, 4.0, -172.0], [0.51, 8.0, 168.0], [0.54, 13.44, 144.79],
+            [0.62, 10.31, 123.89], [0.68, 0.78, 127.37], [0.74, -22.0, 72.0],
+            [0.80, -34.36, 18.47], [0.90, 14.9, -23.5], [1.0, 36.78, -6.35]
+          ],
+          "note": { "zh": "跨越 180° 国际日期变更线处自动分段绘制，避免错误横穿地图。", "en": "Route automatically splits cleanly across the 180° antimeridian." }
+        }
+      ]
+    },
+    "fall-of-constantinople": {
+      "title": { "zh": "君士坦丁堡陷落 · 1453 破城", "en": "Fall of Constantinople (1453)" },
+      "spanLabel": { "zh": "1453年4月6日 — 5月29日", "en": "Apr 6 — May 29, 1453" },
+      "durationSec": 36,
+      "camera": [41.03, 28.96, 8.2],
+      "chapters": [
+        { "t": 0.0, "date": { "zh": "1453年4月6日", "en": "Apr 6, 1453" }, "title": { "zh": "乌尔班巨炮开火", "en": "Bombardment" }, "caption": { "zh": "奥斯曼巨炮日夜轰击狄奥多西三重城墙。", "en": "Super-bombards pound the triple Theodosian Walls." }, "focus": [41.02, 28.94, 8.2] },
+        { "t": 0.42, "date": { "zh": "1453年4月22日", "en": "Apr 22, 1453" }, "title": { "zh": "陆路拖船入金角湾", "en": "Overland Galley Haul" }, "caption": { "zh": "约 70 艘桨帆战舰铺设油脂滚木翻越佩拉山，绕过铁链封锁。", "en": "~70 galleys hauled over Pera behind the Golden Horn chain." }, "focus": [41.04, 28.98, 8.4] },
+        { "t": 0.78, "date": { "zh": "1453年5月29日", "en": "May 29, 1453" }, "title": { "zh": "圣罗马努斯门破城", "en": "Final Breach" }, "caption": { "zh": "耶尼切里精锐突入城墙缺口，千年东罗马帝国落幕。", "en": "Janissaries storm the breach; Eastern Rome ends." }, "focus": [41.015, 28.95, 8.5] }
+      ],
+      "fixtures": [
+        { "type": "theodosian-wall", "pts": [[41.039, 28.938], [41.020, 28.926], [40.996, 28.921]], "breach": [41.019, 28.925], "bombard": [41.018, 28.898] },
+        { "type": "golden-horn-chain", "pts": [[41.017, 28.984], [41.024, 28.986]] }
+      ],
+      "waypoints": [
+        { "at": 0.0, "lat": 41.019, "lon": 28.925, "name": { "zh": "圣罗马努斯门", "en": "St. Romanus Gate" } },
+        { "at": 0.35, "lat": 41.024, "lon": 28.986, "name": { "zh": "金角湾铁链", "en": "Golden Horn Chain" } },
+        { "at": 0.50, "lat": 41.040, "lon": 28.992, "name": { "zh": "佩拉高地", "en": "Pera Ridge" } },
+        { "at": 0.85, "lat": 41.008, "lon": 28.980, "name": { "zh": "圣索菲亚", "en": "Hagia Sophia" } }
+      ],
+      "entities": [
+        {
+          "id": "c1453-bombard",
+          "name": { "zh": "乌尔班巨炮阵地", "en": "Urban Bombard Battery" },
+          "archetype": "ottoman-bombard",
+          "faction": "ottoman",
+          "color": "#a83e2c",
+          "commander": { "zh": "穆罕默德二世", "en": "Mehmed II" },
+          "count": { "zh": "重炮阵地十余门", "en": "Heavy siege battery" },
+          "countBasis": { "zh": "围城目击记录", "en": "Eyewitness accounts" },
+          "origin": { "zh": "色雷斯", "en": "Thrace" },
+          "dest": { "zh": "圣罗马努斯门", "en": "St. Romanus Gate" },
+          "certainty": "confirmed",
+          "appearAt": 0.0,
+          "pts": [[0.0, 41.018, 28.898], [1.0, 41.018, 28.902]],
+          "note": { "zh": "巨型青铜臼炮持续轰击 53 天，彻底改变欧洲筑城史。", "en": "53-day bombardment ending the age of medieval stone walls." }
+        },
+        {
+          "id": "c1453-galley",
+          "name": { "zh": "陆路拖运桨帆船队", "en": "Overland Galley Squadron" },
+          "archetype": "ottoman-galley",
+          "faction": "ottoman",
+          "color": "#9b5a2e",
+          "commander": { "zh": "奥斯曼水师", "en": "Ottoman Navy" },
+          "count": { "zh": "约 70 艘", "en": "~70 galleys" },
+          "countBasis": { "zh": "通说（多方纪事）", "en": "Probable (chronicles)" },
+          "origin": { "zh": "博斯普鲁斯西岸", "en": "Bosphorus" },
+          "dest": { "zh": "金角湾内港", "en": "Inner Golden Horn" },
+          "certainty": "probable",
+          "appearAt": 0.36,
+          "pts": [
+            [0.36, 41.036, 29.000], [0.46, 41.045, 28.993],
+            [0.58, 41.040, 28.972], [0.72, 41.031, 28.958], [1.0, 41.028, 28.955]
+          ],
+          "note": { "zh": "4月22日一夜绕过金角湾铁链，迫使守军分兵北线。", "en": "Bypassed the defensive chain, stretching defenders thin." }
+        },
+        {
+          "id": "c1453-janissary",
+          "name": { "zh": "耶尼切里突击队", "en": "Janissary Assault Corps" },
+          "archetype": "janissary-corps",
+          "faction": "ottoman",
+          "color": "#b0432c",
+          "commander": { "zh": "穆罕默德二世亲率", "en": "Mehmed II" },
+          "count": { "zh": "精锐约 5,000–10,000", "en": "~5,000–10,000 elite" },
+          "countBasis": { "zh": "现代学界区间", "en": "Scholarly estimate" },
+          "origin": { "zh": "城外大营", "en": "Ottoman Camp" },
+          "dest": { "zh": "城内中心", "en": "City Center" },
+          "certainty": "probable",
+          "appearAt": 0.65,
+          "pts": [
+            [0.65, 41.026, 28.905], [0.78, 41.019, 28.926], [0.92, 41.014, 28.956], [1.0, 41.008, 28.978]
+          ],
+          "note": { "zh": "5月29日黎明发起总攻，自中段缺口突破进入市区。", "en": "Dawn assault broke through the middle wall breach." }
+        },
+        {
+          "id": "c1453-byz",
+          "name": { "zh": "拜占庭守军", "en": "Byzantine Defenders" },
+          "archetype": "byzantine-garrison",
+          "faction": "byzantium",
+          "color": "#6f4a7a",
+          "commander": { "zh": "君士坦丁十一世", "en": "Constantine XI" },
+          "count": { "zh": "约 7,000 人", "en": "~7,000 defenders" },
+          "countBasis": { "zh": "通说（弗朗茨纪事）", "en": "Traditional estimate" },
+          "origin": { "zh": "君士坦丁堡", "en": "Constantinople" },
+          "dest": { "zh": "狄奥多西墙", "en": "Theodosian Wall" },
+          "certainty": "probable",
+          "appearAt": 0.0,
+          "retireAt": 0.9,
+          "pts": [[0.0, 41.021, 28.940], [0.9, 41.019, 28.932]],
+          "note": { "zh": "依托三重石墙与热那亚援军顽强抵御近两月。", "en": "Held the walls with Genoese allies for 53 days." }
+        }
+      ]
+    },
+    "xuanzangs-journey-to-the-west": {
+      "title": { "zh": "玄奘西行往返 · 时间透镜", "en": "Xuanzang Round Trip" },
+      "spanLabel": { "zh": "629年8月 — 645年正月", "en": "629 CE — 645 CE" },
+      "durationSec": 42,
+      "camera": [33, 84, 1.75],
+      "chapters": [
+        { "t": 0.0, "date": { "zh": "629年秋", "en": "Autumn 629" }, "title": { "zh": "长安西行出玉门", "en": "Leave Chang'an" }, "caption": { "zh": "冒禁令沿河西走廊出瓜州、高昌，王礼相送西进。", "en": "Crosses Hexi Corridor to Gaochang." }, "focus": [40, 96, 2.1] },
+        { "t": 0.28, "date": { "zh": "630年", "en": "630 CE" }, "title": { "zh": "天山北道与梵衍那", "en": "Central Asia & Bamiyan" }, "caption": { "zh": "翻凌山、过素叶城与飒秣建，瞻礼梵衍那大佛。", "en": "Crosses Tianshan, Suyab, Samarkand, and Bamiyan." }, "focus": [39, 71, 2.1] },
+        { "t": 0.52, "date": { "zh": "631–642年", "en": "631–642 CE" }, "title": { "zh": "那烂陀与曲女城", "en": "Nalanda & Kannauj" }, "caption": { "zh": "从戒贤法师习唯识论，曲女城法会名震五印。", "en": "Studies at Nalanda; triumphs at Kannauj debate." }, "focus": [26, 82, 2.3] },
+        { "t": 0.72, "date": { "zh": "643–645年", "en": "643–645 CE" }, "title": { "zh": "南道东归长安", "en": "Southern Return" }, "caption": { "zh": "越帕米尔、经于阗敦煌，二十匹白马驮 657 部佛经抵长安。", "en": "Returns via Pamirs, Khotan & Dunhuang with 657 texts." }, "focus": [38, 86, 2.0] }
+      ],
+      "waypoints": [
+        { "at": 0.0, "lat": 34.27, "lon": 108.95, "name": { "zh": "长安 · 629/645", "en": "Chang'an" } },
+        { "at": 0.14, "lat": 42.85, "lon": 89.53, "name": { "zh": "高昌", "en": "Gaochang" } },
+        { "at": 0.28, "lat": 42.8, "lon": 75.2, "name": { "zh": "素叶城", "en": "Suyab" } },
+        { "at": 0.40, "lat": 34.82, "lon": 67.83, "name": { "zh": "梵衍那", "en": "Bamiyan" } },
+        { "at": 0.54, "lat": 25.14, "lon": 85.44, "name": { "zh": "那烂陀", "en": "Nalanda" } },
+        { "at": 0.64, "lat": 27.05, "lon": 79.92, "name": { "zh": "曲女城 · 642", "en": "Kannauj" } },
+        { "at": 0.80, "lat": 37.11, "lon": 79.92, "name": { "zh": "于阗", "en": "Khotan" } },
+        { "at": 0.90, "lat": 40.14, "lon": 94.66, "name": { "zh": "敦煌", "en": "Dunhuang" } }
+      ],
+      "entities": [
+        {
+          "id": "xz-out",
+          "name": { "zh": "玄奘西行（北道去程）", "en": "Xuanzang Outbound (North)" },
+          "archetype": "pilgrim-caravan",
+          "faction": "tang",
+          "color": "#b98a34",
+          "commander": { "zh": "玄奘法师", "en": "Xuanzang" },
+          "count": { "zh": "轻装求法，历时 4 年抵印", "en": "Solo pilgrim + oasis escorts" },
+          "countBasis": { "zh": "《大唐西域记》", "en": "Great Tang Records" },
+          "origin": { "zh": "长安", "en": "Chang'an" },
+          "dest": { "zh": "那烂陀", "en": "Nalanda" },
+          "certainty": "probable",
+          "appearAt": 0.0,
+          "retireAt": 0.58,
+          "pts": [
+            [0.0, 34.27, 108.95], [0.07, 40.52, 95.78], [0.14, 42.85, 89.53],
+            [0.21, 41.72, 82.96], [0.28, 42.8, 75.2], [0.34, 39.65, 66.96],
+            [0.40, 34.82, 67.83], [0.46, 34.01, 71.58], [0.54, 25.14, 85.44]
+          ],
+          "note": { "zh": "天山北道经碎叶、撒马尔罕与巴米扬（主要节点据行记，路段虚线示意）。", "en": "Northern outbound route via Tianshan, Samarkand & Bamiyan." }
+        },
+        {
+          "id": "xz-ret",
+          "name": { "zh": "玄奘东归（南道载经）", "en": "Xuanzang Return (South)" },
+          "archetype": "pilgrim-caravan",
+          "faction": "tang",
+          "color": "#8e3b2f",
+          "commander": { "zh": "玄奘法师", "en": "Xuanzang" },
+          "count": { "zh": "20 匹白马 · 657 部佛经", "en": "20 white horses · 657 texts" },
+          "countBasis": { "zh": "《大慈恩寺三藏法师传》", "en": "Biography of Xuanzang" },
+          "origin": { "zh": "曲女城", "en": "Kannauj" },
+          "dest": { "zh": "长安", "en": "Chang'an" },
+          "certainty": "probable",
+          "appearAt": 0.62,
+          "pts": [
+            [0.62, 27.05, 79.92], [0.68, 34.96, 69.29], [0.74, 37.45, 73.7],
+            [0.78, 39.47, 75.99], [0.83, 37.11, 79.92], [0.91, 40.14, 94.66], [1.0, 34.27, 108.95]
+          ],
+          "note": { "zh": "越瓦罕与帕米尔经于阗、敦煌返回长安，开启大唐译经盛业。", "en": "Southern return across Pamirs, Khotan & Dunhuang to Chang'an." }
+        }
+      ]
+    }
+  }
+}

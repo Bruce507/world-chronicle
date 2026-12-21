@@ -171,7 +171,49 @@ else {
   }
 }
 
-console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles.`);
+// v5 M1-B sandbox tracks & build-time anachronism validator
+const sandboxPath = path.join(ROOT, "data/sandbox_tracks.json");
+let sandboxDemoCount = 0, sandboxArchCount = 0;
+if (fs.existsSync(sandboxPath)) {
+  const sb = JSON.parse(fs.readFileSync(sandboxPath, "utf8"));
+  const archs = sb.archetypes || {};
+  const demos = sb.demos || {};
+  sandboxArchCount = Object.keys(archs).length;
+  const evById = new Map(events.map((e) => [e.id || slugify(e.t[1]), e]));
+  for (const [did, demo] of Object.entries(demos)) {
+    sandboxDemoCount++;
+    if (!ids.has(did)) add(`sandbox demo "${did}" does not match any event slug`);
+    const ev = evById.get(did);
+    for (const ent of demo.entities || []) {
+      const arch = archs[ent.archetype];
+      if (!arch) { add(`sandbox ${did}/${ent.id}: unknown archetype "${ent.archetype}"`); continue; }
+      if (ev) {
+        if (ev.y < arch.minYear || ev.y > arch.maxYear) {
+          add(`anachronism: ${did} (${ev.y}) uses ${ent.archetype} allowed [${arch.minYear}, ${arch.maxYear}]`);
+        }
+        if (Array.isArray(arch.forbidRegions) && arch.forbidRegions.includes(ev.rg)) {
+          add(`anachronism: ${did} (region=${ev.rg}) forbids archetype ${ent.archetype}`);
+        }
+      }
+      if (!["confirmed", "probable", "conjectured"].includes(ent.certainty)) {
+        add(`sandbox ${did}/${ent.id}: invalid certainty "${ent.certainty}"`);
+      }
+      if (!Array.isArray(ent.pts) || ent.pts.length < 2) {
+        add(`sandbox ${did}/${ent.id}: pts needs >= 2 waypoints`);
+      } else {
+        let prevT = -1;
+        for (const pt of ent.pts) {
+          if (!Array.isArray(pt) || pt.length !== 3 || pt[0] < 0 || pt[0] > 1 || pt[0] <= prevT || Math.abs(pt[1]) > 90 || Math.abs(pt[2]) > 180) {
+            add(`sandbox ${did}/${ent.id}: bad track point ${JSON.stringify(pt)}`);
+          }
+          prevT = pt[0];
+        }
+      }
+    }
+  }
+}
+
+console.log(`Checked ${events.length} events, ${polities.length} polities, ${keys.length} theatres, ${(theatre.tradeRoutes || []).length} trade routes, ${(states.births || []).length} state births, ${(states.dissolutions || []).length} dissolutions, ${chronicleCount} country chronicles, ${sandboxDemoCount} sandbox demos, ${sandboxArchCount} archetypes.`);
 if (warns.length) {
   console.log(`\n${warns.length} warning(s):`);
   for (const w of warns) console.log("  ⚠ " + w);

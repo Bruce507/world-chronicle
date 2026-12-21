@@ -862,7 +862,7 @@
         this._drawFX(ts);
         return;
       }
-      const busy = this.theatreActive || this._flying || this.dragging || this.highlight;
+      const busy = this.theatreActive || this._flying || this.dragging || this.highlight || (window.SandboxTracks && window.SandboxTracks.active && !window.SandboxTracks.paused);
       if (!busy && !this._fxDirty && ts - this._fxWakeAt > 4000) {
         // Idle power-saving cadence (~12fps) when user is reading passively.
         if (ts - this._lastFxAt < 83) return;
@@ -892,6 +892,7 @@
       if (this.toggles.events) this._drawPins(ctx, ts);
       if (window.AtlasNarrative) window.AtlasNarrative.drawFXFront(ctx, this, ts);
       if (window.AtlasWargame) window.AtlasWargame.drawOverlay(ctx, this, ts);
+      if (window.SandboxTracks && window.SandboxTracks.active) window.SandboxTracks.draw(ctx, this, ts);
     }
 
     _drawHighlight(ctx, ts) {
@@ -1486,6 +1487,10 @@
       }
 
       // hover detection
+      if (window.SandboxTracks && window.SandboxTracks.active && window.SandboxTracks.onHover(p.x, p.y)) {
+        this.canvas.style.cursor = "pointer";
+        return;
+      }
       const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
       const wHit = window.AtlasWargame && window.AtlasWargame.hitTest(p.x, p.y);
       const hit = nHit ? nHit.ev : wHit ? wHit.ev : this._eventAt(p.x, p.y);
@@ -1512,6 +1517,8 @@
         this._drawPicking();
         if (!this.moved) {
           const p = this._local(e);
+          const sHit = window.SandboxTracks && window.SandboxTracks.hitTest(p.x, p.y);
+          if (sHit && window.SandboxTracks.activateHit(sHit)) return;
           const nHit = window.AtlasNarrative && window.AtlasNarrative.hitTest(p.x, p.y);
           if (nHit && window.AtlasNarrative.activateHit(nHit)) return;
           const wHit = window.AtlasWargame && window.AtlasWargame.hitTest(p.x, p.y);
