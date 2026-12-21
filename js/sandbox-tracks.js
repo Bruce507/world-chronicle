@@ -51,6 +51,7 @@
 .st-w-tag.cold { background: #7e5a32; }
 .st-w-tag.transitional { background: #a85f28; }
 .st-w-tag.gunpowder { background: #4a545e; }
+.st-w-tag.civic { background: #3f7368; }
 .st-w-tag.memorial { background: #5a5e63; }
 .st-w-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 #sandbox-entity-card {
@@ -91,6 +92,7 @@
 
   let dataCache = null, dataPromise = null;
   function loadData(version) {
+    if (window._SANDBOX_DATA) { dataCache = window._SANDBOX_DATA; return Promise.resolve(dataCache); }
     if (dataCache) return Promise.resolve(dataCache);
     if (dataPromise) return dataPromise;
     const q = version ? `?v=${version}` : "";
@@ -363,6 +365,119 @@
       ctx.lineTo(-13, -1.8); ctx.lineTo(-16, -6); ctx.lineTo(-17, 0); ctx.lineTo(-16, 6); ctx.lineTo(-13, 1.8);
       ctx.lineTo(-2.5, 2.2); ctx.lineTo(-2.5, 16); ctx.lineTo(1, 16); ctx.lineTo(3, 2.2);
       ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "mammoth-herd") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#6e543d"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.ellipse(-1, -1, 10, 7, -0.06, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(8, -5, 5, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-8, 3, 4, 6); ctx.fillRect(2, 3, 4, 6);
+      // Trunk + curved tusks
+      ctx.strokeStyle = "#6e543d"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(12, -3); ctx.quadraticCurveTo(16, 2, 13, 7); ctx.stroke();
+      ctx.strokeStyle = "#f3ebd6"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(11, -1); ctx.quadraticCurveTo(18, 2, 19, -5); ctx.stroke();
+    } else if (kind === "paleolithic-hunter") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-6, 4); ctx.lineTo(6, -5); ctx.moveTo(-3, 5); ctx.lineTo(7, -2); ctx.stroke();
+    } else if (kind === "bronze-chariot") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#8c6838"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.arc(-6, 4, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = color; ctx.fillRect(-10, -4, 8, 7); ctx.strokeRect(-10, -4, 8, 7);
+      ctx.fillStyle = "#7b5634"; ctx.beginPath(); ctx.ellipse(7, 1, 7, 3.2, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(11, -1); ctx.lineTo(15, -6); ctx.lineTo(17, -4); ctx.lineTo(13, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "phalanx-hoplite") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.roundRect(-12, -6, 24, 12, 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#f3e6c8"; ctx.lineWidth = 1.1;
+      for (let ox = -8; ox <= 8; ox += 4) { ctx.beginPath(); ctx.moveTo(ox, 2); ctx.lineTo(ox + 2, -13); ctx.stroke(); }
+    } else if (kind === "qin-crossbow") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#f3e6c8"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.roundRect(-12, -7, 24, 14, 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#f3e6c8"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(-6, -1); ctx.quadraticCurveTo(0, -6, 6, -1); ctx.moveTo(0, -5); ctx.lineTo(0, 5); ctx.stroke();
+    } else if (kind === "war-elephant") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#6e6862"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.ellipse(-1, 0, 9.5, 6.2, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-7, 3, 3.5, 6); ctx.fillRect(2, 3, 3.5, 6);
+      ctx.beginPath(); ctx.arc(8, -2, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+      // Howdah tower + tusks
+      ctx.fillStyle = color; ctx.fillRect(-6, -10, 9, 6); ctx.strokeRect(-6, -10, 9, 6);
+      ctx.strokeStyle = "#f5eedc"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(11, -1); ctx.quadraticCurveTo(16, 1, 17, -4); ctx.stroke();
+    } else if (kind === "galleass") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#52321e"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(-16, 1); ctx.lineTo(-13, 6); ctx.lineTo(13, 6); ctx.lineTo(18, 0); ctx.lineTo(11, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f3ead6"; ctx.strokeStyle = "#4d3d2e";
+      ctx.beginPath(); ctx.moveTo(-8, 1); ctx.lineTo(-2, -13); ctx.lineTo(3, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(3, 1); ctx.lineTo(9, -11); ctx.lineTo(12, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#d9a441";
+      for (const px of [-8, -2, 4, 10]) ctx.fillRect(px, 3, 2, 1.5);
+    } else if (kind === "galleon") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#4a2c1c"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(-16, -4); ctx.lineTo(-12, 7); ctx.lineTo(13, 7); ctx.lineTo(17, 0); ctx.lineTo(10, 1); ctx.lineTo(-8, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f3ead6"; ctx.strokeStyle = "#4f3e2f";
+      ctx.fillRect(-7, -14, 7, 12); ctx.strokeRect(-7, -14, 7, 12);
+      ctx.fillRect(2, -11, 6, 9); ctx.strokeRect(2, -11, 6, 9);
+      ctx.fillStyle = color; ctx.fillRect(-5, -18, 6, 3);
+    } else if (kind === "steam-ironclad") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#414a52"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-17, 1); ctx.lineTo(-15, 6); ctx.lineTo(14, 6); ctx.lineTo(18, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Funnel + smoke + paddle wheel
+      ctx.fillStyle = "#2b2f34"; ctx.fillRect(-2, -11, 4, 12);
+      ctx.fillStyle = "rgba(96,96,96,0.45)";
+      ctx.beginPath(); ctx.arc(-6, -13, 3.2, 0, TAU); ctx.arc(-11, -15, 4.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#a83e2c"; ctx.strokeStyle = "#f7eedb";
+      ctx.beginPath(); ctx.arc(0, 4, 4.2, 0, TAU); ctx.fill(); ctx.stroke();
+    } else if (kind === "panzer-wedge") {
+      ctx.rotate(angle);
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 0.9;
+      ctx.fillRect(-10, -6.5, 20, 13); ctx.strokeRect(-10, -6.5, 20, 13);
+      ctx.fillStyle = "#3a3530"; ctx.beginPath(); ctx.arc(-1, 0, 4.2, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(14, 0); ctx.stroke();
+    } else if (kind === "fighter-interceptor") {
+      ctx.rotate(angle);
+      ctx.scale(s * 0.9, s * 0.9);
+      ctx.fillStyle = color; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 0.7;
+      for (const [ox, oy] of [[5, -5], [-4, 6]]) {
+        ctx.beginPath();
+        ctx.moveTo(ox + 8, oy); ctx.lineTo(ox + 1, oy - 1.5); ctx.lineTo(ox, oy - 7.5); ctx.lineTo(ox - 2.5, oy - 1.5);
+        ctx.lineTo(ox - 7, oy); ctx.lineTo(ox - 2.5, oy + 1.5); ctx.lineTo(ox, oy + 7.5); ctx.lineTo(ox + 1, oy + 1.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    } else if (kind === "airlift-transport") {
+      ctx.rotate(angle);
+      ctx.scale(s * 0.95, s * 0.95);
+      ctx.fillStyle = "#5b7191"; ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(12, 0); ctx.lineTo(3, -2); ctx.lineTo(1, -13); ctx.lineTo(-2, -13); ctx.lineTo(-2, -2);
+      ctx.lineTo(-12, -1.5); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.lineTo(-12, 1.5);
+      ctx.lineTo(-2, 2); ctx.lineTo(-2, 13); ctx.lineTo(1, 13); ctx.lineTo(3, 2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "saturn-v") {
+      ctx.scale(s, s);
+      ctx.fillStyle = "#fbf8f0"; ctx.strokeStyle = "#2b2f34"; ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(3.5, -10); ctx.lineTo(3.5, 9); ctx.lineTo(6, 12); ctx.lineTo(-6, 12); ctx.lineTo(-3.5, 9); ctx.lineTo(-3.5, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#2b2f34"; ctx.fillRect(-3.5, -3, 7, 5);
+      ctx.fillStyle = "rgba(235,126,48,0.82)";
+      ctx.beginPath(); ctx.moveTo(-2.5, 12); ctx.lineTo(0, 19); ctx.lineTo(2.5, 12); ctx.closePath(); ctx.fill();
     } else {
       // Corps banner counter (zero stick figures)
       ctx.scale(s, s);
@@ -884,6 +999,33 @@
         ctx.strokeStyle = "rgba(92,98,104,0.45)"; ctx.lineWidth = 0.8; ctx.stroke();
         ctx.fillStyle = "#3c4045"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("1945年8月6日 08:15 · 和平纪念", hp.x, hp.y + 92);
+        ctx.restore();
+      }
+
+      // 2c. Radar fan for Battle of Britain
+      if (wOn && this.demoId === "battle-of-britain") {
+        const dp = map.project(1.15, 51.05);
+        ctx.save();
+        ctx.fillStyle = "rgba(63,122,128,0.12)";
+        ctx.strokeStyle = "rgba(63,122,128,0.48)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(dp.x, dp.y); ctx.arc(dp.x, dp.y, 120, -0.3, 1.25); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2d. Earth-Moon inset medallion for Apollo 11
+      if (this.demoId === "apollo-11" && this.t >= 0.25) {
+        const rx = map.W - 118, ry = 196, rr = 66;
+        ctx.save();
+        ctx.fillStyle = "rgba(26,34,48,0.92)"; ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(rx, ry, rr, 0, TAU); ctx.fill(); ctx.stroke();
+        // Earth & Moon + transfer curve
+        ctx.fillStyle = "#4d7ea8"; ctx.beginPath(); ctx.arc(rx - 28, ry + 12, 13, 0, TAU); ctx.fill();
+        ctx.fillStyle = "#d8d4c8"; ctx.beginPath(); ctx.arc(rx + 28, ry - 16, 8.5, 0, TAU); ctx.fill();
+        ctx.strokeStyle = "rgba(232,195,106,0.88)"; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(rx - 16, ry + 6); ctx.quadraticCurveTo(rx - 2, ry - 32, rx + 21, ry - 19); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#fbf4e6"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("1969·7·20", rx, ry + 40);
+        ctx.fillText("静海着陆", rx, ry + 52);
         ctx.restore();
       }
 

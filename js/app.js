@@ -19,7 +19,7 @@
     return;
   }
   const A = window.WORLD_ATLAS;
-  const ASSET_V = "20261221c";
+  const ASSET_V = "20261221d";
   const $ = (s) => document.querySelector(s);
   let heroScenesP = null, variantScenesP = null;
   function loadScriptOnce(src) {
@@ -629,7 +629,7 @@
   }
 
   function loadAuxData() {
-    const v = "?v=20261221c";
+    const v = "?v=20261221d";
     A.detailsLoading = true;
     A.detailsLoading = true;
     fetch("data/state_changes.json" + v)
@@ -646,13 +646,22 @@
       window.PolityLifecycle.setLang(state.lang);
       window.PolityLifecycle.load("data/polity_lifecycle.json" + v);
     }
+    fetch("data/sandbox_tracks.json" + v)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !d.demos) return;
+        window._SANDBOX_DATA = d;
+        Object.keys(d.demos).forEach((k) => DEEP_DEMO_IDS.add(k));
+        if (state.eventView && state.panelOpen) { lastPanelKey = ""; renderPanel(true); }
+      })
+      .catch(() => {});
   }
 
   function ensureDetails() {
     if (A.eventDetails) { A.detailsLoading = false; return Promise.resolve(A.eventDetails); }
     if (detailsP) return detailsP;
     A.detailsLoading = true;
-    detailsP = fetch("data/event_details.json?v=20261221c")
+    detailsP = fetch("data/event_details.json?v=20261221d")
       .then((r) => { if (!r.ok) throw new Error("details " + r.status); return r.json(); })
       .then((d) => {
         A.eventDetails = d || {};
@@ -669,7 +678,7 @@
   function ensureChronicles() {
     if (A.chronicles) return Promise.resolve(A.chronicles);
     if (chroniclesP) return chroniclesP;
-    chroniclesP = fetch("data/country_chronicles.json?v=20261221c")
+    chroniclesP = fetch("data/country_chronicles.json?v=20261221d")
       .then((r) => { if (!r.ok) throw new Error("chronicles " + r.status); return r.json(); })
       .then((d) => {
         A.chronicles = d || {};
@@ -689,7 +698,7 @@
     loading.innerHTML = '<div class="map-loading-inner"><b>正在展开舆图…</b><div class="map-skeleton" aria-hidden="true"><i></i><i></i><i></i></div><small>UNFOLDING THE ATLAS</small></div>';
     $("#map-stage").appendChild(loading);
 
-    fetch("data/world.geo.json?v=20261221c")
+    fetch("data/world.geo.json?v=20261221d")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((geo) => {
         map.setWorld(geo);
@@ -4381,17 +4390,16 @@
     }
   }
 
-  /* ── v5 M1-B Lazy Deep Demo Loader ────────────── */
-  const DEEP_DEMO_IDS = new Set(["zheng-hes-voyages", "columbus-reaches-the-americas", "magellans-circumnavigation", "fall-of-constantinople", "xuanzangs-journey-to-the-west", "genghis-khan", "first-crusade", "battle-of-waterloo", "battle-of-verdun", "pearl-harbor", "battle-of-midway", "hiroshima"]);
+  /* ── v5 M1-B Lazy Deep Demo Loader (dynamic index) ─ */
+  const DEEP_DEMO_IDS = new Set();
   let sandboxLoadP = null;
   function openDeepDemo(id) {
-    if (!DEEP_DEMO_IDS.has(id)) return Promise.resolve(false);
     const launch = () => window.SandboxTracks && window.SandboxTracks.open(id, { map, state, L, fmtYear });
     if (window.SandboxTracks) return launch();
     if (!sandboxLoadP) {
       sandboxLoadP = new Promise((res, rej) => {
         const sc = document.createElement("script");
-        sc.src = "js/sandbox-tracks.js?v=20261221c";
+        sc.src = "js/sandbox-tracks.js?v=20261221d";
         sc.onload = () => res(true);
         sc.onerror = (e) => { sandboxLoadP = null; rej(e); };
         document.head.appendChild(sc);

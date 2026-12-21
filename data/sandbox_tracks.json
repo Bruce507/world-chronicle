@@ -395,6 +395,227 @@
         "zh": "增压四发远程重轰炸机（仅作客观历史航迹与纪念标注，不含炫酷特效）。",
         "en": "Long-range pressurized four-engine bomber (historical memorial record)."
       }
+    },
+    "paleolithic-hunter": {
+      "id": "paleolithic-hunter",
+      "category": "hunt",
+      "sublayer": "cold",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "史前投矛围猎群体",
+        "en": "Paleolithic Hunting Band"
+      },
+      "minYear": -20000,
+      "maxYear": -3000,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "以木矛、石簇标枪与投石索协作驱赶大型更新世动物。",
+        "en": "Cooperative bands armed with spears and stone-tipped darts."
+      }
+    },
+    "mammoth-herd": {
+      "id": "mammoth-herd",
+      "category": "hunt",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "更新世猛犸象群",
+        "en": "Woolly Mammoth Herd"
+      },
+      "minYear": -20000,
+      "maxYear": -2000,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "冰期冻原巨型植食动物，沿河谷草场季节性迁徙。",
+        "en": "Ice-age megafauna migrating seasonally across steppe valleys."
+      }
+    },
+    "bronze-chariot": {
+      "id": "bronze-chariot",
+      "category": "cavalry",
+      "sublayer": "cold",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "青铜双马战车",
+        "en": "Bronze Age War Chariot"
+      },
+      "minYear": -2000,
+      "maxYear": -300,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "轻便辐条木轮双马战车，搭载弓手与御手实施高速机动射击。",
+        "en": "Spoked-wheel two-horse chariot carrying archer and driver."
+      }
+    },
+    "phalanx-hoplite": {
+      "id": "phalanx-hoplite",
+      "category": "land",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "马其顿长枪方阵",
+        "en": "Macedonian Phalanx"
+      },
+      "minYear": -700,
+      "maxYear": 0,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "手持 4–6 米萨里萨长矛密集推进的正面牵制步兵墙（锤砧之砧）。",
+        "en": "Dense sarissa pike wall pinning the enemy center (the anvil)."
+      }
+    },
+    "qin-crossbow": {
+      "id": "qin-crossbow",
+      "category": "land",
+      "sublayer": "cold",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "战国—秦弩阵与戈戟步兵",
+        "en": "Qin Crossbow & Halberd Corps"
+      },
+      "minYear": -500,
+      "maxYear": 220,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "标准化青铜弩机齐射与长戈步兵、战车协同灭六国。",
+        "en": "Standardized bronze-trigger crossbows paired with halberd infantry."
+      }
+    },
+    "war-elephant": {
+      "id": "war-elephant",
+      "category": "cavalry",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "古典战象",
+        "en": "War Elephant"
+      },
+      "minYear": -400,
+      "maxYear": 1600,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "高大震撼力量，迦太基曾携 37 头战象翻越阿尔卑斯雪山。",
+        "en": "Shock mounts; Hannibal crossed the Alps with 37 elephants."
+      }
+    },
+    "galleass": {
+      "id": "galleass",
+      "category": "naval",
+      "sublayer": "transitional",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "重装桨帆炮舰（加莱亚斯）",
+        "en": "Galleass Gunship"
+      },
+      "minYear": 1500,
+      "maxYear": 1750,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "勒班陀海战神圣同盟秘密武器：既可划桨转向又配重炮舷射。",
+        "en": "Heavy oared gunship merging broadside artillery with galley agility."
+      }
+    },
+    "galleon": {
+      "id": "galleon",
+      "category": "naval",
+      "sublayer": "transitional",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "高尾楼盖伦战舰",
+        "en": "Armed Galleon"
+      },
+      "minYear": 1530,
+      "maxYear": 1760,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "多层火炮甲板与高耸尾楼，标志风帆火炮战列海战兴起。",
+        "en": "Multi-deck ocean gun platform marking the rise of broadside combat."
+      }
+    },
+    "steam-ironclad": {
+      "id": "steam-ironclad",
+      "category": "naval",
+      "sublayer": "gunpowder",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "明轮蒸汽铁甲炮舰",
+        "en": "Steam Paddle Gunboat"
+      },
+      "minYear": 1835,
+      "maxYear": 1890,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "铁壳明轮蒸汽动力（代表：复仇女神号），可逆风逆水突入内河。",
+        "en": "Iron-hulled paddle steamer (e.g., Nemesis) independent of wind."
+      }
+    },
+    "panzer-wedge": {
+      "id": "panzer-wedge",
+      "category": "land",
+      "sublayer": "gunpowder",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "机械化装甲突击群",
+        "en": "Armored Spearhead"
+      },
+      "minYear": 1935,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "坦克、摩托化步兵与俯冲航空兵协同的纵深穿插突击。",
+        "en": "Combined-arms armor spearhead driving deep encirclements."
+      }
+    },
+    "fighter-interceptor": {
+      "id": "fighter-interceptor",
+      "category": "air",
+      "sublayer": "gunpowder",
+      "rangeClass": "air",
+      "name": {
+        "zh": "雷达引导截击机群",
+        "en": "Fighter Interceptor Wing"
+      },
+      "minYear": 1936,
+      "maxYear": 1960,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "依托早期雷达预警网精准爬升拦截敌方轰炸编队。",
+        "en": "Radar-vectored interceptors (Spitfire/Hurricane) defending airspace."
+      }
+    },
+    "airlift-transport": {
+      "id": "airlift-transport",
+      "category": "air",
+      "sublayer": "civic",
+      "rangeClass": "air",
+      "name": {
+        "zh": "四发远程运输机编队",
+        "en": "Airlift Transport Formation"
+      },
+      "minYear": 1942,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "C-54/C-47 高密度空中走廊人道补给，日均运送数千吨物资。",
+        "en": "Continuous C-54/C-47 air corridor delivering vital city supplies."
+      }
+    },
+    "saturn-v": {
+      "id": "saturn-v",
+      "category": "air",
+      "sublayer": "civic",
+      "rangeClass": "strategic",
+      "name": {
+        "zh": "土星五号重型火箭",
+        "en": "Saturn V Rocket"
+      },
+      "minYear": 1965,
+      "maxYear": 1980,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "三级液氧重型运载火箭，将阿波罗十一号乘组送往月球静海。",
+        "en": "Super-heavy three-stage launch vehicle carrying Apollo 11 to the Moon."
+      }
     }
   },
   "demos": {
@@ -3574,8 +3795,8 @@
         },
         {
           "at": 0.45,
-          "lat": 30.6,
-          "lon": -178.2,
+          "lat": 31.4,
+          "lon": -178.4,
           "name": {
             "zh": "日航母受创区",
             "en": "Carrier Strike Zone"
@@ -3947,6 +4168,2758 @@
           "note": {
             "zh": "克制纪念模式：不配火焰爆炸与音效，仅呈现客观航迹与科学等值环。",
             "en": "Solemn memorial mode: objective track and scaled contours only."
+          }
+        }
+      ]
+    },
+    "mammoth-steppe-hunt": {
+      "title": {
+        "zh": "西伯利亚猛犸猎场 · 史前围猎",
+        "en": "Mammoth Steppe Hunt"
+      },
+      "spanLabel": {
+        "zh": "约公元前 11,000 年 · 冰期",
+        "en": "~11,000 BCE · Ice Age"
+      },
+      "durationSec": 32,
+      "camera": [
+        60,
+        100,
+        2.2
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·史前",
+          "en": "Paleolithic"
+        },
+        "doctrine": {
+          "zh": "木矛/石簇投矛围猎（考古推测）",
+          "en": "Spear & dart encirclement (conjectured)"
+        },
+        "sequence": {
+          "zh": "追踪迁徙群 → 借河谷地形驱赶 → 协作合围",
+          "en": "Track herd → drive into valley → surround"
+        },
+        "fixtureNote": {
+          "zh": "点线严格标注为考古推测示意，无虚构精确路线",
+          "en": "Dotted tracks indicate archaeological conjecture"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "约前11000年 · 迁徙",
+            "en": "Migration"
+          },
+          "title": {
+            "zh": "跟踪象群",
+            "en": "Track the Herd"
+          },
+          "caption": {
+            "zh": "冰期冻原猎人沿河谷追踪季节性南迁的猛犸象群。",
+            "en": "Hunters follow woolly mammoths along steppe rivers."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "驱赶阶段",
+            "en": "Drive"
+          },
+          "title": {
+            "zh": "地形驱赶",
+            "en": "Valley Funnel"
+          },
+          "caption": {
+            "zh": "利用冰雪缓坡与火光限制象群转向。",
+            "en": "Terrain features slow and funnel the herd."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "协作合围",
+            "en": "Encircle"
+          },
+          "title": {
+            "zh": "投矛协作",
+            "en": "Cooperative Hunt"
+          },
+          "caption": {
+            "zh": "投矛与石制工具支撑冰期高纬生存。",
+            "en": "Coordinated spear hunting sustained Ice Age bands."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 62.5,
+          "lon": 93,
+          "name": {
+            "zh": "冻原草场",
+            "en": "Steppe Grazing"
+          }
+        },
+        {
+          "at": 0.55,
+          "lat": 60,
+          "lon": 100,
+          "name": {
+            "zh": "河谷猎场",
+            "en": "River Valley"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "mm-herd",
+          "name": {
+            "zh": "猛犸象迁徙群",
+            "en": "Mammoth Herd"
+          },
+          "archetype": "mammoth-herd",
+          "faction": "fauna",
+          "color": "#7d6248",
+          "commander": {
+            "zh": "自然迁徙",
+            "en": "Seasonal drift"
+          },
+          "count": {
+            "zh": "示意象群",
+            "en": "Schematic herd"
+          },
+          "countBasis": {
+            "zh": "考古遗址推测",
+            "en": "Archaeological inference"
+          },
+          "origin": {
+            "zh": "高纬冻原",
+            "en": "Northern steppe"
+          },
+          "dest": {
+            "zh": "河谷越冬地",
+            "en": "River valley"
+          },
+          "certainty": "conjectured",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              62.5,
+              93
+            ],
+            [
+              0.5,
+              60.6,
+              98.2
+            ],
+            [
+              1,
+              59.8,
+              101.2
+            ]
+          ],
+          "note": {
+            "zh": "路线仅作史前生态与生存方式示意（点线=推测）。",
+            "en": "Conjectured prehistoric migration corridor."
+          }
+        },
+        {
+          "id": "mm-hunters",
+          "name": {
+            "zh": "史前围猎小队",
+            "en": "Hunting Band"
+          },
+          "archetype": "paleolithic-hunter",
+          "faction": "humans",
+          "color": "#a84c32",
+          "commander": {
+            "zh": "群体协作",
+            "en": "Band cooperation"
+          },
+          "count": {
+            "zh": "小型氏族群体",
+            "en": "Small kin band"
+          },
+          "countBasis": {
+            "zh": "人类学对比推测",
+            "en": "Ethnographic analogy"
+          },
+          "origin": {
+            "zh": "冬季营地",
+            "en": "Camp"
+          },
+          "dest": {
+            "zh": "河谷侧翼",
+            "en": "Valley flank"
+          },
+          "certainty": "conjectured",
+          "appearAt": 0.25,
+          "pts": [
+            [
+              0.25,
+              58.6,
+              96.5
+            ],
+            [
+              0.6,
+              59.7,
+              99.4
+            ],
+            [
+              1,
+              60.2,
+              100.4
+            ]
+          ],
+          "note": {
+            "zh": "使用木矛与石刃投射工具协同围猎。",
+            "en": "Armed with spears and stone-tipped projectiles."
+          }
+        }
+      ]
+    },
+    "battle-of-kadesh": {
+      "title": {
+        "zh": "卡迭石之战 · 青铜战车对决",
+        "en": "Battle of Kadesh (1274 BCE)"
+      },
+      "spanLabel": {
+        "zh": "约公元前 1274 年 5 月",
+        "en": "May 1274 BCE"
+      },
+      "durationSec": 34,
+      "camera": [
+        34.56,
+        36.52,
+        4.2
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·青铜",
+          "en": "Bronze Age"
+        },
+        "doctrine": {
+          "zh": "双马轻型战车机动突击 vs 伏击重车",
+          "en": "Light chariot bow vs ambush heavy chariots"
+        },
+        "sequence": {
+          "zh": "诱敌孤军北进 → 赫梯渡河突袭 → 援军反击成和",
+          "en": "Decoy advance → river ambush → relief"
+        },
+        "fixtureNote": {
+          "zh": "人类最早有完整文献记载的大型战车会战",
+          "en": "Earliest well-recorded chariot battle"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "前1274年",
+            "en": "1274 BCE"
+          },
+          "title": {
+            "zh": "埃及四军团北进",
+            "en": "Egyptian Advance"
+          },
+          "caption": {
+            "zh": "拉美西斯二世率阿蒙军团孤军深入卡迭石城下。",
+            "en": "Ramesses II pushes ahead with the Amun division."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "伏击突袭",
+            "en": "Ambush"
+          },
+          "title": {
+            "zh": "赫梯战车冲阵",
+            "en": "Hittite Strike"
+          },
+          "caption": {
+            "zh": "木瓦塔利二世两千余战车自东岸突击拉军团。",
+            "en": "Over 2,000 Hittite chariots ambush the marching column."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "援军解围",
+            "en": "Stalemate"
+          },
+          "title": {
+            "zh": "纳阿林援军与和约",
+            "en": "Relief & Peace"
+          },
+          "caption": {
+            "zh": "海岸援军驰援稳住战局，双方日后缔结最早成文和约。",
+            "en": "Relief troops save Ramesses; leads to the first peace treaty."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 34.56,
+          "lon": 36.52,
+          "name": {
+            "zh": "卡迭石",
+            "en": "Kadesh"
+          }
+        },
+        {
+          "at": 0.4,
+          "lat": 34,
+          "lon": 36.2,
+          "name": {
+            "zh": "埃及大营",
+            "en": "Egyptian Camp"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "kd-eg",
+          "name": {
+            "zh": "埃及战车军团",
+            "en": "Egyptian Chariots"
+          },
+          "archetype": "bronze-chariot",
+          "faction": "egypt",
+          "color": "#c2933a",
+          "commander": {
+            "zh": "拉美西斯二世",
+            "en": "Ramesses II"
+          },
+          "count": {
+            "zh": "约 2,000 战车 · 20,000 人",
+            "en": "~2,000 chariots"
+          },
+          "countBasis": {
+            "zh": "神庙铭文与史学折算",
+            "en": "Temple reliefs"
+          },
+          "origin": {
+            "zh": "埃及本土",
+            "en": "Egypt"
+          },
+          "dest": {
+            "zh": "卡迭石",
+            "en": "Kadesh"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              33.4,
+              35.9
+            ],
+            [
+              0.5,
+              34.5,
+              36.45
+            ],
+            [
+              1,
+              34.6,
+              36.48
+            ]
+          ],
+          "note": {
+            "zh": "轻便双人弓箭战车机动灵活。",
+            "en": "Fast two-man archer chariots."
+          }
+        },
+        {
+          "id": "kd-hi",
+          "name": {
+            "zh": "赫梯重型战车群",
+            "en": "Hittite Chariots"
+          },
+          "archetype": "bronze-chariot",
+          "faction": "hittite",
+          "color": "#9c442e",
+          "commander": {
+            "zh": "木瓦塔利二世",
+            "en": "Muwatalli II"
+          },
+          "count": {
+            "zh": "约 2,500–3,500 战车",
+            "en": "~2,500+ chariots"
+          },
+          "countBasis": {
+            "zh": "铭文通说",
+            "en": "Chronicle estimates"
+          },
+          "origin": {
+            "zh": "奥龙特斯河东",
+            "en": "East Bank"
+          },
+          "dest": {
+            "zh": "西岸伏击点",
+            "en": "Ambush Zone"
+          },
+          "certainty": "probable",
+          "appearAt": 0.25,
+          "pts": [
+            [
+              0.25,
+              34.65,
+              36.9
+            ],
+            [
+              0.55,
+              34.48,
+              36.55
+            ],
+            [
+              1,
+              34.62,
+              36.65
+            ]
+          ],
+          "note": {
+            "zh": "重型三人战车以冲击力破阵。",
+            "en": "Heavy three-man shock chariots."
+          }
+        }
+      ]
+    },
+    "battle-of-gaugamela": {
+      "title": {
+        "zh": "高加米拉之战 · 锤砧战术",
+        "en": "Battle of Gaugamela (331 BCE)"
+      },
+      "spanLabel": {
+        "zh": "公元前 331 年 10 月 1 日",
+        "en": "Oct 1, 331 BCE"
+      },
+      "durationSec": 34,
+      "camera": [
+        36.56,
+        43.44,
+        4
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·古典",
+          "en": "Classical"
+        },
+        "doctrine": {
+          "zh": "马其顿长枪方阵（砧）+ 伙友骑兵斜刺（锤）",
+          "en": "Sarissa phalanx + cavalry wedge"
+        },
+        "sequence": {
+          "zh": "右翼斜移拉扯缺口 → 方阵正面钉牢 → 骑兵楔入直捣中军",
+          "en": "Lateral drift → pin center → wedge charge"
+        },
+        "fixtureNote": {
+          "zh": "经典“锤砧战术”范例，瓦解阿契美尼德波斯",
+          "en": "Classic hammer-and-anvil encirclement"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "前331年10月1日",
+            "en": "Oct 1, 331 BCE"
+          },
+          "title": {
+            "zh": "斜行拉扯阵线",
+            "en": "Oblique Right Shift"
+          },
+          "caption": {
+            "zh": "亚历山大向右翼斜移，诱导波斯左翼跟随而拉裂中军。",
+            "en": "Alexander angles right to pull a gap in Darius's line."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "中段接战",
+            "en": "Pin & Breach"
+          },
+          "title": {
+            "zh": "锤砧楔形突击",
+            "en": "The Hammer Falls"
+          },
+          "caption": {
+            "zh": "长枪方阵抵住正面，骑兵楔队直扑大流士三世本阵。",
+            "en": "Phalanx pins while Companions charge straight at Darius."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "战局定鼎",
+            "en": "Victory"
+          },
+          "title": {
+            "zh": "波斯帝国崩解",
+            "en": "Fall of Achaemenids"
+          },
+          "caption": {
+            "zh": "大流士逃离，巴比伦与波斯波利斯相继易手。",
+            "en": "Darius flees; Mesopotamia opens to Alexander."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 36.56,
+          "lon": 43.44,
+          "name": {
+            "zh": "高加米拉平原",
+            "en": "Gaugamela"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 33.31,
+          "lon": 44.36,
+          "name": {
+            "zh": "巴比伦（战后）",
+            "en": "Babylon"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "gg-mac",
+          "name": {
+            "zh": "马其顿长枪方阵",
+            "en": "Macedonian Phalanx"
+          },
+          "archetype": "phalanx-hoplite",
+          "faction": "macedon",
+          "color": "#5b7191",
+          "commander": {
+            "zh": "亚历山大大帝",
+            "en": "Alexander the Great"
+          },
+          "count": {
+            "zh": "约 47,000 人",
+            "en": "~47,000 troops"
+          },
+          "countBasis": {
+            "zh": "古典史料通说",
+            "en": "Classical sources"
+          },
+          "origin": {
+            "zh": "底格里斯河西",
+            "en": "West Bank"
+          },
+          "dest": {
+            "zh": "高加米拉",
+            "en": "Gaugamela"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              36.4,
+              42.9
+            ],
+            [
+              0.5,
+              36.56,
+              43.44
+            ],
+            [
+              1,
+              36.5,
+              43.6
+            ]
+          ],
+          "note": {
+            "zh": "正面萨里萨长矛林稳如磐石。",
+            "en": "Sarissa pike forest anchored the center."
+          }
+        },
+        {
+          "id": "gg-per",
+          "name": {
+            "zh": "波斯镰刀战车与中军",
+            "en": "Persian Chariots"
+          },
+          "archetype": "bronze-chariot",
+          "faction": "persia",
+          "color": "#b08a3a",
+          "commander": {
+            "zh": "大流士三世",
+            "en": "Darius III"
+          },
+          "count": {
+            "zh": "逾 100,000（古典夸大存疑）",
+            "en": "100,000+ (debated)"
+          },
+          "countBasis": {
+            "zh": "现代史学倾向折减",
+            "en": "Moderns revise downward"
+          },
+          "origin": {
+            "zh": "高加米拉东",
+            "en": "Persian Camp"
+          },
+          "dest": {
+            "zh": "后撤",
+            "en": "Retreat East"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              36.68,
+              43.85
+            ],
+            [
+              0.48,
+              36.58,
+              43.5
+            ],
+            [
+              1,
+              36.8,
+              44.3
+            ]
+          ],
+          "note": {
+            "zh": "平整地面难阻马其顿斜向楔击。",
+            "en": "Level field could not blunt the oblique wedge."
+          }
+        }
+      ]
+    },
+    "qin-unifies-china": {
+      "title": {
+        "zh": "秦统一六国 · 弩阵横扫",
+        "en": "Qin Unification of China"
+      },
+      "spanLabel": {
+        "zh": "公元前 230 年 — 前 221 年",
+        "en": "230 BCE — 221 BCE"
+      },
+      "durationSec": 38,
+      "camera": [
+        35.5,
+        113.5,
+        2.7
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·战国",
+          "en": "Warring States"
+        },
+        "doctrine": {
+          "zh": "标准化弩阵 + 戈戟步兵 + 郡县后勤",
+          "en": "Crossbow volleys + halberd armies"
+        },
+        "sequence": {
+          "zh": "远交近攻 → 按序灭韩赵魏楚燕齐 → 郡县一统",
+          "en": "Sequential annexations → imperial unity"
+        },
+        "fixtureNote": {
+          "zh": "六国都城按灭国年份（前230→前221）逐一点亮",
+          "en": "Six capitals fall in exact chronological order"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "前230–前228年",
+            "en": "230–228 BCE"
+          },
+          "title": {
+            "zh": "灭韩破赵",
+            "en": "Han & Zhao Fall"
+          },
+          "caption": {
+            "zh": "内史腾灭韩，王翦攻克邯郸平赵。",
+            "en": "Qin absorbs Han and captures Zhao's capital Handan."
+          }
+        },
+        {
+          "t": 0.42,
+          "date": {
+            "zh": "前225–前223年",
+            "en": "225–223 BCE"
+          },
+          "title": {
+            "zh": "水淹大梁灭魏楚",
+            "en": "Wei & Chu Fall"
+          },
+          "caption": {
+            "zh": "引河灌大梁灭魏；王翦六十万大军平楚。",
+            "en": "Wei falls to flooding; Wang Jian subdues Chu."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "前222–前221年",
+            "en": "222–221 BCE"
+          },
+          "title": {
+            "zh": "定燕灭齐一统",
+            "en": "Yan & Qi Fall"
+          },
+          "caption": {
+            "zh": "前221年灭齐，嬴政称始皇帝，郡县制确立。",
+            "en": "Qi surrenders in 221 BCE; Qin Shi Huang unifies China."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 34.27,
+          "lon": 108.95,
+          "name": {
+            "zh": "咸阳 · 秦",
+            "en": "Xianyang"
+          }
+        },
+        {
+          "at": 0.16,
+          "lat": 34.39,
+          "lon": 113.73,
+          "name": {
+            "zh": "韩 · 前230",
+            "en": "Han 230 BCE"
+          }
+        },
+        {
+          "at": 0.3,
+          "lat": 36.61,
+          "lon": 114.49,
+          "name": {
+            "zh": "赵 · 前228",
+            "en": "Zhao 228 BCE"
+          }
+        },
+        {
+          "at": 0.46,
+          "lat": 34.79,
+          "lon": 114.3,
+          "name": {
+            "zh": "魏 · 前225",
+            "en": "Wei 225 BCE"
+          }
+        },
+        {
+          "at": 0.64,
+          "lat": 32.56,
+          "lon": 116.78,
+          "name": {
+            "zh": "楚 · 前223",
+            "en": "Chu 223 BCE"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 39.9,
+          "lon": 116.4,
+          "name": {
+            "zh": "燕 · 前222",
+            "en": "Yan 222 BCE"
+          }
+        },
+        {
+          "at": 0.92,
+          "lat": 36.82,
+          "lon": 118.33,
+          "name": {
+            "zh": "齐 · 前221",
+            "en": "Qi 221 BCE"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "qin-north",
+          "name": {
+            "zh": "秦北路主攻军团",
+            "en": "Qin Northern Army"
+          },
+          "archetype": "qin-crossbow",
+          "faction": "qin",
+          "color": "#4e392d",
+          "commander": {
+            "zh": "王翦 · 王贲",
+            "en": "Wang Jian & Wang Ben"
+          },
+          "count": {
+            "zh": "主力数十万",
+            "en": "Hundreds of thousands"
+          },
+          "countBasis": {
+            "zh": "《史记》",
+            "en": "Shiji"
+          },
+          "origin": {
+            "zh": "咸阳",
+            "en": "Xianyang"
+          },
+          "dest": {
+            "zh": "邯郸 / 蓟 / 临淄",
+            "en": "North & East"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              34.27,
+              108.95
+            ],
+            [
+              0.16,
+              34.39,
+              113.73
+            ],
+            [
+              0.3,
+              36.61,
+              114.49
+            ],
+            [
+              0.46,
+              34.79,
+              114.3
+            ],
+            [
+              0.8,
+              39.9,
+              116.4
+            ],
+            [
+              0.95,
+              36.82,
+              118.33
+            ],
+            [
+              1,
+              36.82,
+              118.33
+            ]
+          ],
+          "note": {
+            "zh": "以耕战郡县制支撑十年连续灭国战争。",
+            "en": "Legalist logistics powered ten years of conquests."
+          }
+        },
+        {
+          "id": "qin-south",
+          "name": {
+            "zh": "秦南路伐楚军团",
+            "en": "Qin Southern Chu Army"
+          },
+          "archetype": "qin-crossbow",
+          "faction": "qin",
+          "color": "#8a4230",
+          "commander": {
+            "zh": "王翦",
+            "en": "Wang Jian"
+          },
+          "count": {
+            "zh": "约 60 万（《史记》）",
+            "en": "~600,000 (Shiji)"
+          },
+          "countBasis": {
+            "zh": "文献通说",
+            "en": "Classical chronicle"
+          },
+          "origin": {
+            "zh": "咸阳",
+            "en": "Xianyang"
+          },
+          "dest": {
+            "zh": "寿春（楚都）",
+            "en": "Shouchun"
+          },
+          "certainty": "probable",
+          "appearAt": 0.44,
+          "pts": [
+            [
+              0.44,
+              34.27,
+              108.95
+            ],
+            [
+              0.54,
+              32.98,
+              112.53
+            ],
+            [
+              0.68,
+              32.56,
+              116.78
+            ],
+            [
+              1,
+              31.2,
+              119.5
+            ]
+          ],
+          "note": {
+            "zh": "坚壁蓄势后一举攻破楚军。",
+            "en": "Deliberate attrition campaign crushed Chu."
+          }
+        }
+      ]
+    },
+    "hannibal-crosses-the-alps": {
+      "title": {
+        "zh": "汉尼拔翻越阿尔卑斯 · 战象",
+        "en": "Hannibal Crosses the Alps"
+      },
+      "spanLabel": {
+        "zh": "公元前 218 年春 — 秋",
+        "en": "218 BCE"
+      },
+      "durationSec": 34,
+      "camera": [
+        43,
+        4.5,
+        2.75
+      ],
+      "weaponry": {
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·古典",
+          "en": "Classical"
+        },
+        "doctrine": {
+          "zh": "战象翻山奇袭 + 北意侧后迂回",
+          "en": "War-elephant Alpine crossing"
+        },
+        "sequence": {
+          "zh": "北渡埃布罗河 → 横越罗讷河 → 翻越雪山入波河平原",
+          "en": "Ebro → Rhône → Alps → Po Valley"
+        },
+        "fixtureNote": {
+          "zh": "携带 37 头战象，高寒严酷造成重大非战斗损耗",
+          "en": "37 elephants suffered severe Alpine losses"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "前218年春",
+            "en": "Spring 218 BCE"
+          },
+          "title": {
+            "zh": "新迦太基启程",
+            "en": "Leave Iberia"
+          },
+          "caption": {
+            "zh": "汉尼拔率步骑兵与 37 头战象北出西班牙。",
+            "en": "Hannibal marches north from New Carthage with 37 elephants."
+          }
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "前218年秋",
+            "en": "Autumn 218 BCE"
+          },
+          "title": {
+            "zh": "强渡阿尔卑斯",
+            "en": "Alpine Crossing"
+          },
+          "caption": {
+            "zh": "历经暴雪、落石与山地部落袭扰越过山口。",
+            "en": "Braves snow, avalanches, and ambushes in high passes."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "抵达北意",
+            "en": "Po Valley"
+          },
+          "title": {
+            "zh": "震动罗马共和",
+            "en": "Enter Italy"
+          },
+          "caption": {
+            "zh": "自罗马意想不到的北方山口现身，重创罗马前哨。",
+            "en": "Emerged into Italy bypassing Roman sea dominance."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 37.6,
+          "lon": -0.99,
+          "name": {
+            "zh": "新迦太基",
+            "en": "New Carthage"
+          }
+        },
+        {
+          "at": 0.35,
+          "lat": 43.95,
+          "lon": 4.81,
+          "name": {
+            "zh": "罗讷河",
+            "en": "Rhône River"
+          }
+        },
+        {
+          "at": 0.65,
+          "lat": 45.2,
+          "lon": 6.9,
+          "name": {
+            "zh": "阿尔卑斯山口",
+            "en": "Alpine Pass"
+          }
+        },
+        {
+          "at": 0.9,
+          "lat": 45.07,
+          "lon": 7.69,
+          "name": {
+            "zh": "波河平原",
+            "en": "Po Valley"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "hn-ele",
+          "name": {
+            "zh": "汉尼拔远征军与战象",
+            "en": "Hannibal & War Elephants"
+          },
+          "archetype": "war-elephant",
+          "faction": "carthage",
+          "color": "#8c5a32",
+          "commander": {
+            "zh": "汉尼拔·巴卡",
+            "en": "Hannibal Barca"
+          },
+          "count": {
+            "zh": "37 头战象 · 约 5 万入山",
+            "en": "37 elephants · ~50,000"
+          },
+          "countBasis": {
+            "zh": "波利比乌斯 / 李维",
+            "en": "Polybius & Livy"
+          },
+          "origin": {
+            "zh": "伊比利亚",
+            "en": "Iberia"
+          },
+          "dest": {
+            "zh": "北意大利",
+            "en": "Northern Italy"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              37.6,
+              -0.99
+            ],
+            [
+              0.2,
+              41.39,
+              2.17
+            ],
+            [
+              0.38,
+              43.95,
+              4.81
+            ],
+            [
+              0.64,
+              45.2,
+              6.9
+            ],
+            [
+              0.9,
+              45.07,
+              7.69
+            ],
+            [
+              1,
+              44.8,
+              9.6
+            ]
+          ],
+          "note": {
+            "zh": "具体山口学界仍有数说（通说虚线示意）。",
+            "en": "Exact Alpine pass remains debated by historians."
+          }
+        }
+      ]
+    },
+    "battle-of-lepanto": {
+      "title": {
+        "zh": "勒班陀海战 · 桨帆与舷炮",
+        "en": "Battle of Lepanto (1571)"
+      },
+      "spanLabel": {
+        "zh": "1571年10月7日",
+        "en": "Oct 7, 1571"
+      },
+      "durationSec": 32,
+      "camera": [
+        38.35,
+        21.15,
+        4.2
+      ],
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·海战",
+          "en": "Transitional Naval"
+        },
+        "doctrine": {
+          "zh": "加莱亚斯重炮破阵 + 桨帆接舷白刃",
+          "en": "Galleass guns + boarding"
+        },
+        "sequence": {
+          "zh": "重装炮舰前出轰散弯月阵 → 桨帆船贴身火铳接舷",
+          "en": "Gunships break line → boarding action"
+        },
+        "fixtureNote": {
+          "zh": "地中海最后一场大规模桨帆海战",
+          "en": "Last major oared galley battle"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1571年10月7日 晨",
+            "en": "Morning"
+          },
+          "title": {
+            "zh": "双方列阵帕特雷湾",
+            "en": "Line of Battle"
+          },
+          "caption": {
+            "zh": "神圣同盟将 6 艘加莱亚斯重炮舰置于阵前。",
+            "en": "Six heavy galleasses anchor ahead of the Holy League line."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "正午接战",
+            "en": "Midday"
+          },
+          "title": {
+            "zh": "重炮破阵与接舷",
+            "en": "Cannons & Boarding"
+          },
+          "caption": {
+            "zh": "火炮先重创奥斯曼弯月阵，随后展开惨烈接舷肉搏。",
+            "en": "Artillery shatters the crescent before brutal boarding."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "战局落定",
+            "en": "End"
+          },
+          "title": {
+            "zh": "遏制西地中海扩张",
+            "en": "Ottoman Naval Check"
+          },
+          "caption": {
+            "zh": "神圣同盟获胜，标志火炮地位彻底压倒弓箭接舷。",
+            "en": "Decisive check to Ottoman expansion westward."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 38.35,
+          "lon": 21.15,
+          "name": {
+            "zh": "勒班陀海域",
+            "en": "Gulf of Patras"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "lp-hl",
+          "name": {
+            "zh": "神圣同盟加莱亚斯舰队",
+            "en": "Holy League Galleasses"
+          },
+          "archetype": "galleass",
+          "faction": "league",
+          "color": "#456488",
+          "commander": {
+            "zh": "奥地利的唐·约翰",
+            "en": "Don John of Austria"
+          },
+          "count": {
+            "zh": "6 艘加莱亚斯 + 206 桨帆",
+            "en": "6 galleasses + 206 galleys"
+          },
+          "countBasis": {
+            "zh": "档案记录（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "西翼",
+            "en": "West"
+          },
+          "dest": {
+            "zh": "中央海域",
+            "en": "Center"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              38.32,
+              20.6
+            ],
+            [
+              0.55,
+              38.35,
+              21.15
+            ],
+            [
+              1,
+              38.38,
+              21.3
+            ]
+          ],
+          "note": {
+            "zh": "以侧舷重炮提前瓦解对手冲锋队形。",
+            "en": "Broadside fire disrupted enemy formations."
+          }
+        },
+        {
+          "id": "lp-ot",
+          "name": {
+            "zh": "奥斯曼弯月舰队",
+            "en": "Ottoman Galley Fleet"
+          },
+          "archetype": "ottoman-galley",
+          "faction": "ottoman",
+          "color": "#a83e2c",
+          "commander": {
+            "zh": "穆阿津扎德·阿里",
+            "en": "Müezzinzade Ali"
+          },
+          "count": {
+            "zh": "约 220–270 艘桨帆",
+            "en": "~220–270 galleys"
+          },
+          "countBasis": {
+            "zh": "战史区间",
+            "en": "Scholarly range"
+          },
+          "origin": {
+            "zh": "勒班陀港",
+            "en": "Lepanto"
+          },
+          "dest": {
+            "zh": "西迎",
+            "en": "Westward"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "retireAt": 0.88,
+          "pts": [
+            [
+              0,
+              38.38,
+              21.75
+            ],
+            [
+              0.55,
+              38.36,
+              21.22
+            ],
+            [
+              0.88,
+              38.4,
+              21.4
+            ]
+          ],
+          "note": {
+            "zh": "面对重炮甲板战损严重。",
+            "en": "Suffered severe losses under heavy gun decks."
+          }
+        }
+      ]
+    },
+    "the-spanish-armada": {
+      "title": {
+        "zh": "西班牙无敌舰队 · 盖伦海战",
+        "en": "The Spanish Armada (1588)"
+      },
+      "spanLabel": {
+        "zh": "1588年7月 — 9月",
+        "en": "Jul — Sep 1588"
+      },
+      "durationSec": 36,
+      "camera": [
+        52.2,
+        -3.5,
+        2.3
+      ],
+      "weaponry": {
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·风帆炮战",
+          "en": "Galleon Broadside"
+        },
+        "doctrine": {
+          "zh": "新月盖伦编队 vs 远距火炮/火船扰阵",
+          "en": "Crescent formation vs fireships"
+        },
+        "sequence": {
+          "zh": "海峡远程追击炮战 → 加来夜袭火船 → 风暴北绕归航",
+          "en": "Channel skirmish → fireships → northern storm"
+        },
+        "fixtureNote": {
+          "zh": "标志海上霸权转向机动长射程火炮战列",
+          "en": "Shift to long-range naval artillery"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1588年7月",
+            "en": "Jul 1588"
+          },
+          "title": {
+            "zh": "新月阵入英吉利海峡",
+            "en": "Enter the Channel"
+          },
+          "caption": {
+            "zh": "约 130 艘西班牙战舰沿英吉利海峡东进准备接应陆军。",
+            "en": "130 Spanish ships sail up the English Channel."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "1588年8月7–8日",
+            "en": "Aug 7–8, 1588"
+          },
+          "title": {
+            "zh": "加来火船与格拉沃利讷",
+            "en": "Fireships & Gravelines"
+          },
+          "caption": {
+            "zh": "英军火船夜袭逼散新月阵，炮战重创西班牙舰队。",
+            "en": "English fireships break the crescent off Calais."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "1588年8–9月",
+            "en": "Aug–Sep 1588"
+          },
+          "title": {
+            "zh": "风暴绕行苏格兰",
+            "en": "Storms & Retreat"
+          },
+          "caption": {
+            "zh": "无敌舰队被迫绕行苏格兰与爱尔兰，遇风暴惨重折损。",
+            "en": "Forced north around Scotland into Atlantic gales."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 49.9,
+          "lon": -5.4,
+          "name": {
+            "zh": "利泽德角",
+            "en": "Lizard Point"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 50.96,
+          "lon": 1.85,
+          "name": {
+            "zh": "加来 · 火船",
+            "en": "Calais"
+          }
+        },
+        {
+          "at": 0.75,
+          "lat": 58.6,
+          "lon": -3.2,
+          "name": {
+            "zh": "苏格兰北海",
+            "en": "Northern Isles"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "ar-sp",
+          "name": {
+            "zh": "西班牙无敌舰队",
+            "en": "Spanish Armada"
+          },
+          "archetype": "galleon",
+          "faction": "spain",
+          "color": "#a83e2c",
+          "commander": {
+            "zh": "梅迪纳·西多尼亚公爵",
+            "en": "Medina Sidonia"
+          },
+          "count": {
+            "zh": "约 130 艘 · 逾 2.7 万人",
+            "en": "~130 ships"
+          },
+          "countBasis": {
+            "zh": "西班牙档案（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "里斯本",
+            "en": "Lisbon"
+          },
+          "dest": {
+            "zh": "绕苏格兰归航",
+            "en": "Home via Scotland"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              49.8,
+              -5.8
+            ],
+            [
+              0.22,
+              50.2,
+              -2.5
+            ],
+            [
+              0.46,
+              51,
+              1.9
+            ],
+            [
+              0.64,
+              55.2,
+              0.5
+            ],
+            [
+              0.78,
+              59,
+              -3.5
+            ],
+            [
+              1,
+              54.5,
+              -10.5
+            ]
+          ],
+          "note": {
+            "zh": "遇风暴损失近半数舰船。",
+            "en": "Roughly half lost to battle and Atlantic storms."
+          }
+        },
+        {
+          "id": "ar-en",
+          "name": {
+            "zh": "英格兰机动分舰队",
+            "en": "English Squadron"
+          },
+          "archetype": "galleon",
+          "faction": "england",
+          "color": "#3d5e7a",
+          "commander": {
+            "zh": "霍华德 · 德雷克",
+            "en": "Howard & Drake"
+          },
+          "count": {
+            "zh": "约 100+ 艘轻捷战舰",
+            "en": "~100+ nimble ships"
+          },
+          "countBasis": {
+            "zh": "海军档案",
+            "en": "Naval records"
+          },
+          "origin": {
+            "zh": "普利茅斯",
+            "en": "Plymouth"
+          },
+          "dest": {
+            "zh": "加来海峡",
+            "en": "Calais"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.1,
+          "pts": [
+            [
+              0.1,
+              50.35,
+              -4.15
+            ],
+            [
+              0.3,
+              50.35,
+              -1.2
+            ],
+            [
+              0.48,
+              51.1,
+              1.7
+            ],
+            [
+              0.68,
+              54.2,
+              -0.1
+            ]
+          ],
+          "note": {
+            "zh": "长炮齐射加火船战术赢得制海主动。",
+            "en": "Longer-range gunnery and fireships won the day."
+          }
+        }
+      ]
+    },
+    "opium-war": {
+      "title": {
+        "zh": "鸦片战争 · 蒸汽铁甲与风帆",
+        "en": "First Opium War (1839–1842)"
+      },
+      "spanLabel": {
+        "zh": "1839年 — 1842年8月29日",
+        "en": "1839 — Aug 29, 1842"
+      },
+      "durationSec": 36,
+      "camera": [
+        27.5,
+        117.5,
+        2.5
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·蒸汽铁甲",
+          "en": "Industrial Naval"
+        },
+        "doctrine": {
+          "zh": "明轮蒸汽铁甲炮舰 vs 传统风帆水师",
+          "en": "Steam ironclad vs sail junks"
+        },
+        "sequence": {
+          "zh": "虎门封锁 → 北上定海/天津 → 突入长江断漕运",
+          "en": "Pearl River → Zhoushan → Yangtze blockade"
+        },
+        "fixtureNote": {
+          "zh": "工业动力对风帆水师的代差冲击",
+          "en": "Sharp technological asymmetry at sea & river"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1839–1840年",
+            "en": "1839–1840"
+          },
+          "title": {
+            "zh": "虎门销烟与珠江口",
+            "en": "Pearl River Clash"
+          },
+          "caption": {
+            "zh": "英军远征舰队封锁珠江口并北上逼迫清廷。",
+            "en": "British fleet blockades Canton and moves north."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "1841年",
+            "en": "1841"
+          },
+          "title": {
+            "zh": "复仇女神号逆流突入",
+            "en": "Nemesis Enters River"
+          },
+          "caption": {
+            "zh": "浅水铁壳蒸汽舰逆风逆水击沉多艘传统战船。",
+            "en": "Shallow-draft iron steamer neutralizes sail junks."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "1842年8月",
+            "en": "Aug 1842"
+          },
+          "title": {
+            "zh": "截断大运河与南京条约",
+            "en": "Treaty of Nanjing"
+          },
+          "caption": {
+            "zh": "英军入长江抵南京江面，迫签中国近代首个不平等条约。",
+            "en": "Cutting the Grand Canal forces the Treaty of Nanjing."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 22.8,
+          "lon": 113.6,
+          "name": {
+            "zh": "虎门 / 珠江口",
+            "en": "Humen"
+          }
+        },
+        {
+          "at": 0.38,
+          "lat": 30,
+          "lon": 122.1,
+          "name": {
+            "zh": "定海 / 舟山",
+            "en": "Zhoushan"
+          }
+        },
+        {
+          "at": 0.78,
+          "lat": 32.06,
+          "lon": 118.8,
+          "name": {
+            "zh": "南京江面 · 1842",
+            "en": "Nanjing"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "ow-nemesis",
+          "name": {
+            "zh": "英军蒸汽舰队（复仇女神号）",
+            "en": "HMS Nemesis Squadron"
+          },
+          "archetype": "steam-ironclad",
+          "faction": "britain",
+          "color": "#3d5e7a",
+          "commander": {
+            "zh": "懿律 / 璞鼎查",
+            "en": "Elliot & Pottinger"
+          },
+          "count": {
+            "zh": "铁壳明轮蒸汽舰及远征船队",
+            "en": "Iron steamer + naval force"
+          },
+          "countBasis": {
+            "zh": "海军档案",
+            "en": "Admiralty logs"
+          },
+          "origin": {
+            "zh": "印度 / 珠江口",
+            "en": "Pearl River"
+          },
+          "dest": {
+            "zh": "长江南京",
+            "en": "Nanjing"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              22.3,
+              114.1
+            ],
+            [
+              0.22,
+              22.8,
+              113.6
+            ],
+            [
+              0.42,
+              30,
+              122.1
+            ],
+            [
+              0.64,
+              31.3,
+              121.5
+            ],
+            [
+              0.85,
+              32.06,
+              118.8
+            ],
+            [
+              1,
+              32.06,
+              118.8
+            ]
+          ],
+          "note": {
+            "zh": "蒸汽动力摆脱风向潮汐制约。",
+            "en": "Steam propulsion overcame winds and tides."
+          }
+        },
+        {
+          "id": "ow-qing",
+          "name": {
+            "zh": "清军风帆水师",
+            "en": "Qing Sail Fleet"
+          },
+          "archetype": "fuchuan",
+          "faction": "qing",
+          "color": "#b08a3a",
+          "commander": {
+            "zh": "关天培等",
+            "en": "Guan Tianpei"
+          },
+          "count": {
+            "zh": "木质风帆战船",
+            "en": "Wooden sail junks"
+          },
+          "countBasis": {
+            "zh": "清史档案",
+            "en": "Qing records"
+          },
+          "origin": {
+            "zh": "广州/虎门",
+            "en": "Canton"
+          },
+          "dest": {
+            "zh": "沿海水师防区",
+            "en": "Coastal defense"
+          },
+          "certainty": "probable",
+          "appearAt": 0,
+          "retireAt": 0.72,
+          "pts": [
+            [
+              0,
+              23.1,
+              113.3
+            ],
+            [
+              0.45,
+              22.82,
+              113.62
+            ],
+            [
+              0.72,
+              29.8,
+              121.6
+            ]
+          ],
+          "note": {
+            "zh": "将士奋勇殉国，但武器与动力存在代差。",
+            "en": "Heavy industrial asymmetry against iron steamers."
+          }
+        }
+      ]
+    },
+    "battle-of-britain": {
+      "title": {
+        "zh": "不列颠空战 · 雷达网截击",
+        "en": "Battle of Britain (1940)"
+      },
+      "spanLabel": {
+        "zh": "1940年7月10日 — 10月31日",
+        "en": "Jul 10 — Oct 31, 1940"
+      },
+      "durationSec": 34,
+      "camera": [
+        51,
+        0.2,
+        3.8
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·二战防空",
+          "en": "Radar Air Defense"
+        },
+        "doctrine": {
+          "zh": "链家雷达预警网 + 喷火/飓风截击机",
+          "en": "Chain Home radar + interceptors"
+        },
+        "sequence": {
+          "zh": "海峡雷达早期发现 → 调度中队精准爬升 → 护航耗尽迫返",
+          "en": "Radar detect → vector fighters → repel"
+        },
+        "fixtureNote": {
+          "zh": "英格兰南岸淡青扇面示意链家雷达预警范围",
+          "en": "Cyan arcs depict Chain Home radar coverage"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1940年7–8月",
+            "en": "Jul–Aug 1940"
+          },
+          "title": {
+            "zh": "护航海峡与机场争夺",
+            "en": "Airfield Assaults"
+          },
+          "caption": {
+            "zh": "德军轰炸机群跨海攻击英格兰雷达站与前线机场。",
+            "en": "Luftwaffe strikes coastal radar and airfields."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "1940年9月15日",
+            "en": "Sep 15, 1940"
+          },
+          "title": {
+            "zh": "不列颠空战日",
+            "en": "Battle of Britain Day"
+          },
+          "caption": {
+            "zh": "英国战斗机司令部依托雷达精准调配主力击退大编队。",
+            "en": "RAF Dowding system defeats peak daylight raids."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "1940年10月",
+            "en": "Oct 1940"
+          },
+          "title": {
+            "zh": "海狮计划无限期推迟",
+            "en": "Invasion Postponed"
+          },
+          "caption": {
+            "zh": "德国未能夺取英伦制空权，放弃跨海登陆企图。",
+            "en": "Failure to win air superiority halts Sea Lion."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 51.05,
+          "lon": 1.15,
+          "name": {
+            "zh": "多佛尔海峡",
+            "en": "Dover Strait"
+          }
+        },
+        {
+          "at": 0.5,
+          "lat": 51.5,
+          "lon": -0.12,
+          "name": {
+            "zh": "伦敦防区",
+            "en": "London Sector"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "bob-raf",
+          "name": {
+            "zh": "英国皇家空军截击群",
+            "en": "RAF Fighter Command"
+          },
+          "archetype": "fighter-interceptor",
+          "faction": "uk",
+          "color": "#3d6282",
+          "commander": {
+            "zh": "休·道丁",
+            "en": "Hugh Dowding"
+          },
+          "count": {
+            "zh": "喷火 / 飓风战斗机中队",
+            "en": "Spitfire & Hurricane wings"
+          },
+          "countBasis": {
+            "zh": "空军档案",
+            "en": "RAF records"
+          },
+          "origin": {
+            "zh": "11 战斗机联队",
+            "en": "No. 11 Group"
+          },
+          "dest": {
+            "zh": "肯特/海峡上空",
+            "en": "Kent & Channel"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              51.45,
+              -0.4
+            ],
+            [
+              0.48,
+              51.18,
+              0.8
+            ],
+            [
+              0.85,
+              51.42,
+              0.15
+            ],
+            [
+              1,
+              51.5,
+              -0.12
+            ]
+          ],
+          "note": {
+            "zh": "世界首次一体化雷达指挥防空体系胜利。",
+            "en": "First integrated radar-directed air defense victory."
+          }
+        },
+        {
+          "id": "bob-lw",
+          "name": {
+            "zh": "德军跨海轰炸编队",
+            "en": "Luftwaffe Raid Waves"
+          },
+          "archetype": "dive-bomber",
+          "faction": "germany",
+          "color": "#68584c",
+          "commander": {
+            "zh": "戈林 / 凯塞林",
+            "en": "Kesselring"
+          },
+          "count": {
+            "zh": "逾千架轰炸与护航机",
+            "en": "1,000+ bombers & escorts"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archival records"
+          },
+          "origin": {
+            "zh": "法国北部机场",
+            "en": "Pas-de-Calais"
+          },
+          "dest": {
+            "zh": "伦敦 / 机场",
+            "en": "Southern England"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.08,
+          "pts": [
+            [
+              0.08,
+              50.6,
+              2.2
+            ],
+            [
+              0.48,
+              51.28,
+              0.3
+            ],
+            [
+              0.82,
+              50.9,
+              1.4
+            ],
+            [
+              1,
+              50.5,
+              2.1
+            ]
+          ],
+          "note": {
+            "zh": "护航战斗机滞空时间受限，战损攀升。",
+            "en": "Short escort range left bombers exposed."
+          }
+        }
+      ]
+    },
+    "operation-barbarossa": {
+      "title": {
+        "zh": "巴巴罗萨行动 · 三路装甲突击",
+        "en": "Operation Barbarossa (1941)"
+      },
+      "spanLabel": {
+        "zh": "1941年6月22日 — 12月",
+        "en": "Jun 22 — Dec 1941"
+      },
+      "durationSec": 36,
+      "camera": [
+        54.2,
+        30.5,
+        2.15
+      ],
+      "weaponry": {
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·机械化",
+          "en": "WWII Combined Arms"
+        },
+        "doctrine": {
+          "zh": "北方/中央/南方三路装甲楔形大纵深",
+          "en": "Three-army-group armor blitz"
+        },
+        "sequence": {
+          "zh": "边境装甲穿插合围 → 泥泞与补给线拉长 → 莫斯科城下受阻",
+          "en": "Deep pockets → overextension → Moscow halt"
+        },
+        "fixtureNote": {
+          "zh": "呈现苏德东线北中南三轴纵深推进",
+          "en": "North, Center & South axes of advance"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1941年6月22日",
+            "en": "Jun 22, 1941"
+          },
+          "title": {
+            "zh": "三路越界闪击",
+            "en": "Three-Axis Strike"
+          },
+          "caption": {
+            "zh": "逾三百万轴心军沿北、中、南三路突破边境。",
+            "en": "Over 3 million troops launch a three-pronged offensive."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "1941年9月",
+            "en": "Sep 1941"
+          },
+          "title": {
+            "zh": "基辅合围与围困",
+            "en": "Kiev & Leningrad"
+          },
+          "caption": {
+            "zh": "北路逼近列宁格勒，南路围歼基辅。",
+            "en": "North reaches Leningrad; South encircles Kiev."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "1941年12月",
+            "en": "Dec 1941"
+          },
+          "title": {
+            "zh": "莫斯科冬季反击",
+            "en": "Moscow Counteroffensive"
+          },
+          "caption": {
+            "zh": "严寒与补给枯竭下，苏军反击粉碎闪击战图谋。",
+            "en": "Soviet winter counteroffensive halts the blitzkrieg."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 53.9,
+          "lon": 27.57,
+          "name": {
+            "zh": "明斯克",
+            "en": "Minsk"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 50.45,
+          "lon": 30.52,
+          "name": {
+            "zh": "基辅",
+            "en": "Kiev"
+          }
+        },
+        {
+          "at": 0.5,
+          "lat": 59.93,
+          "lon": 30.33,
+          "name": {
+            "zh": "列宁格勒",
+            "en": "Leningrad"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 55.76,
+          "lon": 37.62,
+          "name": {
+            "zh": "莫斯科",
+            "en": "Moscow"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "bb-north",
+          "name": {
+            "zh": "北方集团军群",
+            "en": "Army Group North"
+          },
+          "archetype": "panzer-wedge",
+          "faction": "axis",
+          "color": "#5e646a",
+          "commander": {
+            "zh": "勒布",
+            "en": "von Leeb"
+          },
+          "count": {
+            "zh": "装甲与步兵集群",
+            "en": "Panzer & infantry group"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archival records"
+          },
+          "origin": {
+            "zh": "东普鲁士",
+            "en": "East Prussia"
+          },
+          "dest": {
+            "zh": "列宁格勒",
+            "en": "Leningrad"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              54.7,
+              21
+            ],
+            [
+              0.5,
+              59.8,
+              30.1
+            ],
+            [
+              1,
+              59.9,
+              30.3
+            ]
+          ],
+          "note": {
+            "zh": "转入长达 872 天的列宁格勒围困战。",
+            "en": "Led to the 872-day Siege of Leningrad."
+          }
+        },
+        {
+          "id": "bb-center",
+          "name": {
+            "zh": "中央集团军群",
+            "en": "Army Group Center"
+          },
+          "archetype": "panzer-wedge",
+          "faction": "axis",
+          "color": "#a83e2c",
+          "commander": {
+            "zh": "博克 / 古德里安",
+            "en": "von Bock & Guderian"
+          },
+          "count": {
+            "zh": "德军主力装甲矛头",
+            "en": "Primary panzer thrust"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archival records"
+          },
+          "origin": {
+            "zh": "布列斯特",
+            "en": "Brest"
+          },
+          "dest": {
+            "zh": "莫斯科近郊",
+            "en": "Moscow"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              52.1,
+              23.7
+            ],
+            [
+              0.3,
+              53.9,
+              27.57
+            ],
+            [
+              0.55,
+              54.78,
+              32.04
+            ],
+            [
+              0.85,
+              55.76,
+              37.1
+            ],
+            [
+              1,
+              55.4,
+              35.8
+            ]
+          ],
+          "note": {
+            "zh": "在莫斯科城下遭冬季反击击退。",
+            "en": "Driven back before Moscow in December 1941."
+          }
+        },
+        {
+          "id": "bb-south",
+          "name": {
+            "zh": "南方集团军群",
+            "en": "Army Group South"
+          },
+          "archetype": "panzer-wedge",
+          "faction": "axis",
+          "color": "#8c5432",
+          "commander": {
+            "zh": "龙德施泰特",
+            "en": "von Rundstedt"
+          },
+          "count": {
+            "zh": "装甲与仆从军集群",
+            "en": "Southern spearhead"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archival records"
+          },
+          "origin": {
+            "zh": "波兰南翼",
+            "en": "Southern Poland"
+          },
+          "dest": {
+            "zh": "基辅 / 罗斯托夫",
+            "en": "Kiev / Rostov"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              49.8,
+              24
+            ],
+            [
+              0.45,
+              50.45,
+              30.52
+            ],
+            [
+              0.85,
+              47.2,
+              39.7
+            ],
+            [
+              1,
+              47.5,
+              38.2
+            ]
+          ],
+          "note": {
+            "zh": "乌克兰战线极度拉长。",
+            "en": "Overextended supply lines across Ukraine."
+          }
+        }
+      ]
+    },
+    "berlin-airlift": {
+      "title": {
+        "zh": "柏林空运 · 三走廊空中桥梁",
+        "en": "Berlin Airlift (1948–1949)"
+      },
+      "spanLabel": {
+        "zh": "1948年6月26日 — 1949年5月12日",
+        "en": "Jun 1948 — May 1949"
+      },
+      "durationSec": 34,
+      "camera": [
+        52.2,
+        10.6,
+        3.6
+      ],
+      "weaponry": {
+        "sublayer": "civic",
+        "sublayerName": {
+          "zh": "当代·人道空运",
+          "en": "Humanitarian Airlift"
+        },
+        "doctrine": {
+          "zh": "三通道雷达空管高密度补给机群",
+          "en": "Three-corridor cargo air bridge"
+        },
+        "sequence": {
+          "zh": "北/中/南三走廊错层飞入 → 滕珀尔霍夫快卸 → 27 万架次",
+          "en": "3 staggered corridors → rapid turnaround"
+        },
+        "fixtureNote": {
+          "zh": "展示非战争状态下大规模现代物流实体动态",
+          "en": "Non-combat logistics at massive scale"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1948年6月26日",
+            "en": "Jun 1948"
+          },
+          "title": {
+            "zh": "开辟三条空中走廊",
+            "en": "Three Corridors"
+          },
+          "caption": {
+            "zh": "地面封锁后，美英启动自汉堡/汉诺威/法兰克福直飞西柏林。",
+            "en": "Allies open Hamburg, Hanover & Frankfurt air corridors."
+          }
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "1948年冬",
+            "en": "Winter 1948"
+          },
+          "title": {
+            "zh": "高峰日运逾万吨",
+            "en": "Peak Operations"
+          },
+          "caption": {
+            "zh": "每数分钟即有一架 C-54/C-47 降落运送煤炭与粮食。",
+            "en": "Cargo planes land every few minutes with coal and food."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "1949年5月12日",
+            "en": "May 12, 1949"
+          },
+          "title": {
+            "zh": "封锁解除",
+            "en": "Blockade Lifted"
+          },
+          "caption": {
+            "zh": "累计飞行约 27.8 万架次、运送 232 万吨物资。",
+            "en": "~278,000 flights delivered 2.3 million tons."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 53.55,
+          "lon": 9.99,
+          "name": {
+            "zh": "汉堡 · 北走廊",
+            "en": "Hamburg"
+          }
+        },
+        {
+          "at": 0,
+          "lat": 52.37,
+          "lon": 9.73,
+          "name": {
+            "zh": "汉诺威 · 中走廊",
+            "en": "Hanover"
+          }
+        },
+        {
+          "at": 0,
+          "lat": 50.11,
+          "lon": 8.68,
+          "name": {
+            "zh": "法兰克福 · 南走廊",
+            "en": "Frankfurt"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 52.47,
+          "lon": 13.4,
+          "name": {
+            "zh": "西柏林 · 滕珀尔霍夫",
+            "en": "Tempelhof"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "ba-north",
+          "name": {
+            "zh": "北走廊补给编队",
+            "en": "Northern Corridor Flight"
+          },
+          "archetype": "airlift-transport",
+          "faction": "allies",
+          "color": "#3f7368",
+          "commander": {
+            "zh": "联合空运司令部",
+            "en": "Combined Airlift Task Force"
+          },
+          "count": {
+            "zh": "C-54 / C-47 高密度机群",
+            "en": "Continuous cargo stream"
+          },
+          "countBasis": {
+            "zh": "官方统计（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "汉堡",
+            "en": "Hamburg"
+          },
+          "dest": {
+            "zh": "西柏林",
+            "en": "West Berlin"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              53.55,
+              9.99
+            ],
+            [
+              0.5,
+              53.05,
+              11.7
+            ],
+            [
+              1,
+              52.47,
+              13.4
+            ]
+          ],
+          "note": {
+            "zh": "北线承担英国与联盟主要补给。",
+            "en": "Key northern supply lane."
+          }
+        },
+        {
+          "id": "ba-mid",
+          "name": {
+            "zh": "中走廊补给编队",
+            "en": "Central Corridor Flight"
+          },
+          "archetype": "airlift-transport",
+          "faction": "allies",
+          "color": "#42627a",
+          "commander": {
+            "zh": "威廉·滕纳",
+            "en": "William Tunner"
+          },
+          "count": {
+            "zh": "全天候雷达调度",
+            "en": "24/7 radar spacing"
+          },
+          "countBasis": {
+            "zh": "官方统计（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "汉诺威",
+            "en": "Hanover"
+          },
+          "dest": {
+            "zh": "西柏林",
+            "en": "West Berlin"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.12,
+          "pts": [
+            [
+              0.12,
+              52.37,
+              9.73
+            ],
+            [
+              0.55,
+              52.42,
+              11.55
+            ],
+            [
+              1,
+              52.47,
+              13.4
+            ]
+          ],
+          "note": {
+            "zh": "单向分层航路保障高安全密度。",
+            "en": "One-way tiered lanes prevented collisions."
+          }
+        },
+        {
+          "id": "ba-south",
+          "name": {
+            "zh": "南走廊补给编队",
+            "en": "Southern Corridor Flight"
+          },
+          "archetype": "airlift-transport",
+          "faction": "allies",
+          "color": "#5b7191",
+          "commander": {
+            "zh": "美军空运部",
+            "en": "USAF Airlift"
+          },
+          "count": {
+            "zh": "重型煤炭与粮油运输",
+            "en": "Coal & food lift"
+          },
+          "countBasis": {
+            "zh": "官方统计（确证）",
+            "en": "Confirmed records"
+          },
+          "origin": {
+            "zh": "法兰克福",
+            "en": "Frankfurt"
+          },
+          "dest": {
+            "zh": "西柏林",
+            "en": "West Berlin"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0.05,
+          "pts": [
+            [
+              0.05,
+              50.11,
+              8.68
+            ],
+            [
+              0.52,
+              51.3,
+              11
+            ],
+            [
+              1,
+              52.47,
+              13.4
+            ]
+          ],
+          "note": {
+            "zh": "维持两百万市民越冬。",
+            "en": "Sustained two million civilians through winter."
+          }
+        }
+      ]
+    },
+    "apollo-11": {
+      "title": {
+        "zh": "阿波罗 11 号 · 载人登月",
+        "en": "Apollo 11 Moon Landing"
+      },
+      "spanLabel": {
+        "zh": "1969年7月16日 — 7月24日",
+        "en": "Jul 16 — Jul 24, 1969"
+      },
+      "durationSec": 34,
+      "camera": [
+        22,
+        -125,
+        1.3
+      ],
+      "weaponry": {
+        "sublayer": "civic",
+        "sublayerName": {
+          "zh": "当代·航天探索",
+          "en": "Space Exploration"
+        },
+        "doctrine": {
+          "zh": "土星五号重型运载 + 地月转移轨",
+          "en": "Saturn V & translunar trajectory"
+        },
+        "sequence": {
+          "zh": "卡纳维拉尔角发射 → 静海着陆 → 太平洋溅落回收",
+          "en": "Launch → Sea of Tranquility → Splashdown"
+        },
+        "fixtureNote": {
+          "zh": "右上角附地月转移与静海着陆示意徽章",
+          "en": "Inset depicts translunar orbit & landing"
+        },
+        "memorial": false
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1969年7月16日",
+            "en": "Jul 16, 1969"
+          },
+          "title": {
+            "zh": "土星五号升空",
+            "en": "Launch"
+          },
+          "caption": {
+            "zh": "阿姆斯特朗、奥尔德林、柯林斯自肯尼迪航天中心启程。",
+            "en": "Saturn V lifts off from Kennedy Space Center."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "1969年7月20日",
+            "en": "Jul 20, 1969"
+          },
+          "title": {
+            "zh": "人类首次踏上月球",
+            "en": "Lunar Landing"
+          },
+          "caption": {
+            "zh": "登月舱「鹰号」降落静海，迈出人类历史性一步。",
+            "en": "Eagle touches down at the Sea of Tranquility."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "1969年7月24日",
+            "en": "Jul 24, 1969"
+          },
+          "title": {
+            "zh": "太平洋安全回收",
+            "en": "Splashdown"
+          },
+          "caption": {
+            "zh": "指令舱溅落夏威夷西南海域，由大黄蜂号航母回收。",
+            "en": "USS Hornet recovers the capsule in the Pacific."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 28.57,
+          "lon": -80.65,
+          "name": {
+            "zh": "肯尼迪航天中心",
+            "en": "Cape Kennedy"
+          }
+        },
+        {
+          "at": 0.85,
+          "lat": 13.3,
+          "lon": -169.15,
+          "name": {
+            "zh": "太平洋回收点",
+            "en": "Splashdown"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "ap-sat5",
+          "name": {
+            "zh": "阿波罗 11 号 / 土星五号",
+            "en": "Apollo 11 / Saturn V"
+          },
+          "archetype": "saturn-v",
+          "faction": "nasa",
+          "color": "#4a6d9c",
+          "commander": {
+            "zh": "阿姆斯特朗 · 奥尔德林 · 柯林斯",
+            "en": "Armstrong, Aldrin & Collins"
+          },
+          "count": {
+            "zh": "3 名宇航员 · 三级重型火箭",
+            "en": "3 astronauts · Saturn V"
+          },
+          "countBasis": {
+            "zh": "NASA 官方档案（确证）",
+            "en": "NASA records"
+          },
+          "origin": {
+            "zh": "卡纳维拉尔角",
+            "en": "Florida"
+          },
+          "dest": {
+            "zh": "月球静海 → 太平洋",
+            "en": "Moon → Pacific"
+          },
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              28.57,
+              -80.65
+            ],
+            [
+              0.22,
+              26,
+              -52
+            ],
+            [
+              0.55,
+              19,
+              -110
+            ],
+            [
+              0.85,
+              13.3,
+              -169.15
+            ],
+            [
+              1,
+              13.3,
+              -169.15
+            ]
+          ],
+          "note": {
+            "zh": "地面投影示意发射与返回弧段，地月转移见右上徽章。",
+            "en": "Ground track shows launch/return; lunar leg in inset."
           }
         }
       ]
