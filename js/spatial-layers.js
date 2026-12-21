@@ -303,7 +303,40 @@
       ctx.save();
       ctx.setTransform(map.dpr, 0, 0, map.dpr, 0, 0);
 
-      if (ds.form === "diffusion") {
+      if (ds.form === "flow") {
+        const byId = Object.fromEntries(ds.nodes.map((n) => [n.id, n]));
+        for (const e of ds.edges) {
+          const a = byId[e.from], b = byId[e.to];
+          if (!a || !b) continue;
+          const active = curY >= e.year || curY >= ds.to;
+          const w = 2.6 + (e.weight || 2) * 2.4;
+          drawCurvedEdge(ctx, map, a, b, active ? hexA(ds.color, 0.34) : hexA(ds.color, 0.10), active ? w : 1.5, null, 1);
+          drawCurvedEdge(ctx, map, a, b, active ? hexA(ds.color, 0.88) : hexA(ds.color, 0.22), active ? 1.8 : 0.9, active ? null : [4, 4], 1);
+          if (active && !reduce) {
+            for (let k = 0; k < 2; k++) {
+              const u = (p * 0.30 + k * 0.5 + (Math.abs(e.year) % 5) * 0.11) % 1;
+              const p0 = arcPoint(map, a.lat, a.lon, b.lat, b.lon, Math.max(0, u - 0.04));
+              const p1 = arcPoint(map, a.lat, a.lon, b.lat, b.lon, u);
+              if (Math.abs(p1.x - p0.x) > map.W * 0.4) continue;
+              const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+              ctx.fillStyle = "#fbf4e6"; ctx.strokeStyle = ds.color; ctx.lineWidth = 1.1;
+              ctx.beginPath(); ctx.moveTo(p1.x + Math.cos(ang) * 5, p1.y + Math.sin(ang) * 5);
+              ctx.lineTo(p1.x - Math.cos(ang - 0.55) * 5, p1.y - Math.sin(ang - 0.55) * 5);
+              ctx.lineTo(p1.x - Math.cos(ang + 0.55) * 5, p1.y - Math.sin(ang + 0.55) * 5);
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+          }
+        }
+        for (const n of ds.nodes) {
+          const sp = map.project(n.lon, n.lat);
+          if (sp.x < -20 || sp.x > map.W + 20 || sp.y < -20 || sp.y > map.H + 20) continue;
+          const lit = curY >= n.year || curY >= ds.to;
+          ctx.fillStyle = lit ? ds.color : "rgba(120,104,84,0.38)";
+          ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, lit ? 5.2 : 3.2, 0, TAU); ctx.fill(); ctx.stroke();
+          if (lit) drawLabelPill(ctx, `${this._tr(n.name)}`, sp.x, sp.y, placed);
+        }
+      } else if (ds.form === "diffusion") {
         const byId = Object.fromEntries(ds.nodes.map((n) => [n.id, n]));
         for (const e of ds.edges) {
           const a = byId[e.from], b = byId[e.to];

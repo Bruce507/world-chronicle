@@ -2,9 +2,9 @@
 
 Standard A: every event has a correct visual family; the 32 hero entries have bespoke illustration scenes (pilot batches: 12 + 6 + 6 + 6 themes).
 
-- 事件总数：530
+- 事件总数：531
 - 当前分派：56 个家族
-- 需要修正：1
+- 需要修正：0
 - 英雄条目：32
 
 ## 家族分布（目标）
@@ -28,11 +28,11 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `industry` | 9 |
 | `city-classical` | 8 |
 | `camel` | 8 |
+| `march` | 6 |
 | `ziggurat` | 6 |
 | `pyramid` | 6 |
 | `plague` | 6 |
 | `musket` | 6 |
-| `march` | 5 |
 | `megalith` | 5 |
 | `script` | 5 |
 | `islamic-founding` | 5 |
@@ -68,11 +68,10 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | `mughal-tomb` | 1 |
 | `pilgrim` | 1 |
 
-## 需要修正的分派（1）
+## 需要修正的分派（0）
 
 | 年份 | ID | 事件 | 当前 | 目标 |
 |---:|---|---|---|---|
-| 1918 | `collapse-of-four-empires` | 四大帝国同时崩溃 | `ziggurat` | `revolution` |
 
 ## 全量清单
 
@@ -320,6 +319,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1810 | `latin-american-independence` | 拉美独立运动 | la | `modern-founding` | `modern-founding` |  |
 | 1811 | `venezuelan-independence` | 委内瑞拉独立 | la | `modern-founding` | `modern-founding` |  |
 | 1811 | `paraguay-independent` | 巴拉圭独立 | la | `modern-founding` | `modern-founding` |  |
+| 1812 | `napoleon-invades-russia` | 拿破仑远征俄罗斯 | eu | `march` | `march` |  |
 | 1815 | `battle-of-waterloo` | 滑铁卢战役 | eu | `cannon` | `cannon` |  |
 | 1819 | `battle-of-boyaca` | 博亚卡战役 | la | `cavalry` | `cavalry` |  |
 | 1821 | `costa-rica-independence` | 哥斯达黎加 · 独立建国 | na | `modern-founding` | `modern-founding` |  |
@@ -392,7 +392,7 @@ Standard A: every event has a correct visual family; the 32 hero entries have be
 | 1917 | `finnish-independence` | 芬兰独立 | eu | `modern-founding` | `modern-founding` |  |
 | 1918 | `the-1918-influenza` | 1918 年流感大流行 | na | `plague` | `plague` |  |
 | 1918 | `armistice-of-1918` | 一战停战 | eu | `treaty` | `treaty` |  |
-| 1918 | `collapse-of-four-empires` | 四大帝国同时崩溃 | eu | `ziggurat` | `revolution` |  |
+| 1918 | `collapse-of-four-empires` | 四大帝国同时崩溃 | eu | `revolution` | `revolution` |  |
 | 1919 | `treaty-of-versailles` | 《凡尔赛和约》 | eu | `treaty` | `treaty` |  |
 | 1919 | `may-fourth-movement` | 五四运动 | ea | `revolution` | `revolution` |  |
 | 1919 | `amritsar-massacre` | 阿姆利则惨案 | sa | `revolution` | `revolution` |  |

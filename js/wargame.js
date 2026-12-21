@@ -543,17 +543,13 @@
       for (const ev of wars) {
         const sp = map.project(ev.lon, ev.lat);
         if (sp.x < 16 || sp.x > map.W - 24 || sp.y < 52 || sp.y > map.H - 48) continue;
-        const isMemorial = ev.id === "hiroshima" || ev.id === "nagasaki";
-        const isOngoing = ev.y >= 2020;
         const doc = this.classifyDoctrine(ev, null);
-        const col = isMemorial || isOngoing ? "#5a5e63"
-          : (doc === "ancient_phalanx" || doc === "steppe_envelopment" || doc === "siege_fortress") ? "#7e5a32"
+        const col = (doc === "ancient_phalanx" || doc === "steppe_envelopment" || doc === "siege_fortress") ? "#7e5a32"
           : doc === "naval_broadside" ? "#2e5c6e"
+          : doc === "atomic_endgame" ? "#a84432"
           : (doc === "musket_line" || doc === "trench_attrition" || doc === "mechanized_combined") ? "#4a545e"
-          : "#5a5e63";
-        const lbl = isMemorial ? (zh ? "和平纪念" : "Memorial")
-          : isOngoing ? (zh ? "静态标注" : "Static")
-          : ((DOCTRINES[doc] && (DOCTRINES[doc][lang] || DOCTRINES[doc].zh)) || (zh ? "作战态势" : "Doctrine"));
+          : "#3f7368";
+        const lbl = (DOCTRINES[doc] && (DOCTRINES[doc][lang] || DOCTRINES[doc].zh)) || (zh ? "作战态势" : "Doctrine");
         const tw = ctx.measureText(lbl).width + 18;
         const thPx = 16;
         const bx = sp.x - tw / 2, by = sp.y + 11;

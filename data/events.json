@@ -6020,6 +6020,33 @@
     }
   },
   {
+    "y": 1812,
+    "lat": 55.75,
+    "lon": 37.62,
+    "c": "RU",
+    "rg": "eu",
+    "k": "war",
+    "s": "march",
+    "t": [
+      "拿破仑远征俄罗斯",
+      "Napoleon Invades Russia"
+    ],
+    "d": [
+      "拿破仑率大军团东征抵达莫斯科，却在俄军焦土防御与严冬撤退中折损殆尽，彻底扭转欧战格局。",
+      "Napoleon's Grande Armée reaches Moscow but is destroyed by scorched-earth resistance and the winter retreat, turning the tide of the Napoleonic Wars."
+    ],
+    "tx": {
+      "es": "Invasión napoleónica de Rusia",
+      "fr": "Campagne de Russie",
+      "ar": "غزو نابليون لروسيا"
+    },
+    "dx": {
+      "es": "La Grande Armée llega a Moscú pero queda destruida por la tierra quemada y la retirada invernal.",
+      "fr": "La Grande Armée atteint Moscou mais est anéantie par la terre brûlée et la retraite hivernale.",
+      "ar": "وصل الجيش الكبير إلى موسكو لكنه دُمّر بسياسة الأرض المحروقة والانسحاب الشتوي."
+    }
+  },
+  {
     "y": 1815,
     "lat": 50.68,
     "lon": 4.41,

@@ -186,9 +186,6 @@ if (fs.existsSync(sandboxPath)) {
     if (demo.weaponry && !["cold", "transitional", "gunpowder", "civic"].includes(demo.weaponry.sublayer)) {
       add(`sandbox ${did}: invalid weaponry sublayer "${demo.weaponry.sublayer}"`);
     }
-    if (did === "hiroshima" && !(demo.weaponry && demo.weaponry.memorial === true)) {
-      add(`sandbox hiroshima: memorial mode must remain enabled`);
-    }
     const ev = evById.get(did);
     for (const ent of demo.entities || []) {
       const arch = archs[ent.archetype];
@@ -226,7 +223,7 @@ if (fs.existsSync(spatialPath)) {
   const sp = JSON.parse(fs.readFileSync(spatialPath, "utf8"));
   for (const ds of sp.datasets || []) {
     spatialCount++;
-    if (!["diffusion", "network", "center"].includes(ds.form)) add(`spatial ${ds.id}: bad form "${ds.form}"`);
+    if (!["diffusion", "flow", "network", "center"].includes(ds.form)) add(`spatial ${ds.id}: bad form "${ds.form}"`);
     if (typeof ds.from !== "number" || typeof ds.to !== "number" || !(ds.from < ds.to)) add(`spatial ${ds.id}: bad year range`);
     if (!ds.title || !ds.title.zh || !ds.title.en) add(`spatial ${ds.id}: bilingual title required`);
     if (ds.form === "center") {

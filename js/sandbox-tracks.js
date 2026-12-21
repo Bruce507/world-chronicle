@@ -532,6 +532,80 @@
       // Stone projectile highlight
       ctx.fillStyle = "#e8c36a";
       ctx.beginPath(); ctx.arc(13 * Math.cos(swing), -5 + 13 * Math.sin(swing), 2.3, 0, TAU); ctx.fill();
+    } else if (kind === "landing-craft") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#525e66"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-14, 1); ctx.lineTo(-12, 6); ctx.lineTo(13, 6); ctx.lineTo(15, 0); ctx.lineTo(11, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = color; ctx.fillRect(-10, -3, 12, 4);
+      ctx.strokeStyle = "#f2e5c9"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(14, 1); ctx.lineTo(18, -3); ctx.stroke();
+    } else if (kind === "paratrooper-wing") {
+      ctx.scale(s, s);
+      ctx.fillStyle = "#f3ead6"; ctx.strokeStyle = "#4d3d2e"; ctx.lineWidth = 0.85;
+      for (const [ox, oy] of [[-7, -5], [6, -2]]) {
+        ctx.beginPath(); ctx.arc(ox, oy, 6, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox - 5, oy); ctx.lineTo(ox, oy + 7); ctx.moveTo(ox + 5, oy); ctx.lineTo(ox, oy + 7); ctx.stroke();
+        ctx.fillStyle = color; ctx.fillRect(ox - 1.5, oy + 7, 3, 4); ctx.fillStyle = "#f3ead6";
+      }
+    } else if (kind === "viking-longship") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#52321e"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(-15, -4); ctx.quadraticCurveTo(-8, 6, 8, 6); ctx.quadraticCurveTo(14, 5, 16, -6); ctx.quadraticCurveTo(12, 1, -9, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#a83e2c"; ctx.fillRect(-5, -13, 10, 11);
+      ctx.fillStyle = "#f3ead6"; ctx.fillRect(-1.5, -13, 3, 11); ctx.strokeRect(-5, -13, 10, 11);
+      ctx.fillStyle = "#c49448"; for (const sx of [-6, -2, 2, 6]) { ctx.beginPath(); ctx.arc(sx, 2.5, 2, 0, TAU); ctx.fill(); }
+    } else if (kind === "hongyi-cannon" || kind === "mughal-artillery") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#4d321c"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.fillRect(-12, 1, 14, 6); ctx.strokeRect(-12, 1, 14, 6);
+      ctx.fillStyle = "#3a3e42"; ctx.fillRect(-8, -4, 19, 5); ctx.strokeRect(-8, -4, 19, 5);
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(-4, 6, 4.5, 0, TAU); ctx.fill(); ctx.stroke();
+    } else if (kind === "stealth-strike") {
+      ctx.rotate(angle); ctx.scale(s, s);
+      ctx.fillStyle = "#2c343d"; ctx.strokeStyle = "#e8c36a"; ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-10, -12); ctx.lineTo(-6, 0); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "samurai-teppo") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.roundRect(-11, -6, 22, 12, 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(-7, -2); ctx.lineTo(12, -2); ctx.moveTo(-7, 2.5); ctx.lineTo(11, 2.5); ctx.stroke();
+      ctx.fillStyle = "#d9a441"; ctx.fillRect(-12, -11, 3, 6);
+    } else if (kind === "turtle-ship") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#4d321c"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-16, 1); ctx.lineTo(-13, 6.5); ctx.lineTo(13, 6.5); ctx.lineTo(18, -1); ctx.lineTo(13, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#4a5e54"; ctx.strokeStyle = "#f7eedb";
+      ctx.beginPath(); ctx.arc(0, 1, 11, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e8c36a";
+      for (const sx of [-7, -2, 3, 8]) ctx.fillRect(sx, -8, 1.5, 3);
+      ctx.fillStyle = "#c84624"; ctx.beginPath(); ctx.arc(17, -1, 2.5, 0, TAU); ctx.fill();
+    } else if (kind === "atakebune") {
+      if (faceLeft) ctx.scale(-1, 1);
+      ctx.scale(s, s);
+      ctx.fillStyle = "#422719"; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(-15, 2); ctx.lineTo(-13, 7); ctx.lineTo(13, 7); ctx.lineTo(15, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = color; ctx.fillRect(-11, -9, 22, 11); ctx.strokeRect(-11, -9, 22, 11);
+      ctx.fillStyle = "#f2e5c9"; ctx.fillRect(-7, -6, 4, 4); ctx.fillRect(3, -6, 4, 4);
+    } else if (kind === "jaguar-warrior") {
+      ctx.scale(s, s);
+      ctx.fillStyle = "#d9a441"; ctx.strokeStyle = "#4d2f1c"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#4d2f1c";
+      for (const [dx, dy] of [[-3,-2],[3,-2],[0,3]]) { ctx.beginPath(); ctx.arc(dx, dy, 1.8, 0, TAU); ctx.fill(); }
+      ctx.strokeStyle = "#2b2016"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(6, 5); ctx.lineTo(14, -7); ctx.stroke();
+    } else if (kind === "zulu-impi") {
+      ctx.scale(s, s);
+      ctx.fillStyle = color; ctx.strokeStyle = "#f7eedb"; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.ellipse(0, 0, 7, 10, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fbf4e6"; ctx.fillRect(-1.5, -6, 3, 12);
+      ctx.strokeStyle = "#fbf4e6"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(5, 6); ctx.lineTo(11, -6); ctx.stroke();
     } else {
       // Corps banner counter (zero stick figures)
       ctx.scale(s, s);
@@ -1129,27 +1203,44 @@
         traceSafeLine(ctx, map, ent.pts, this.t, ent.certainty || "probable", ent.color || "#a83e2c", tier === "node" ? 2.6 : 2.1, p, reduce);
       }
 
-      // 2b. Solemn Memorial Contours for Hiroshima (NO blast flash, NO fire, NO audio)
-      if (wOn && this.demo.weaponry && this.demo.weaponry.memorial && this.t >= 0.72) {
+      // 2b. Hiroshima atomic blast rings + thermal pulse (full dynamic per user directive)
+      if (wOn && this.demoId === "hiroshima" && this.t >= 0.68) {
         const hp = map.project(132.45, 34.39);
-        const rings = [[20, "1 km", -0.6], [42, "3 km", 0.0], [72, "10 km", 0.55]];
+        const bt = clamp((this.t - 0.68) / 0.32, 0, 1);
+        const flashR = 14 + bt * 68;
         ctx.save();
+        const g = ctx.createRadialGradient(hp.x, hp.y, 2, hp.x, hp.y, flashR);
+        g.addColorStop(0, "rgba(255,244,210," + (0.92 - bt * 0.35) + ")");
+        g.addColorStop(0.35, "rgba(232,126,38,0.68)");
+        g.addColorStop(0.75, "rgba(186,48,28,0.28)");
+        g.addColorStop(1, "rgba(186,48,28,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(hp.x, hp.y, flashR, 0, TAU); ctx.fill();
+        if (!reduce) {
+          const sw = 12 + ((p * 42) % 72);
+          ctx.strokeStyle = "rgba(255,214,140," + Math.max(0, 0.78 - sw / 90) + ")";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(hp.x, hp.y, sw, 0, TAU); ctx.stroke();
+        }
+        const rings = [[20, "1 km", -0.6], [42, "3 km", 0.0], [72, "10 km", 0.55]];
         for (const [rad, lbl, ang] of rings) {
           ctx.beginPath(); ctx.arc(hp.x, hp.y, rad, 0, TAU);
-          ctx.fillStyle = "rgba(92,98,104,0.06)"; ctx.fill();
-          ctx.strokeStyle = "rgba(92,98,104,0.58)"; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = "rgba(148,44,28,0.72)"; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
           const lx = hp.x + Math.cos(ang) * (rad + 4);
           const ly = hp.y + Math.sin(ang) * (rad + 4);
-          ctx.fillStyle = "rgba(250,248,244,0.88)";
+          ctx.fillStyle = "rgba(252,246,236,0.92)";
           ctx.fillRect(lx - 2, ly - 6, 30, 12);
-          ctx.fillStyle = "#3c4045"; ctx.font = "600 9px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#5c2218"; ctx.font = "600 9px 'PingFang SC',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
           ctx.fillText(lbl, lx, ly);
         }
-        ctx.fillStyle = "rgba(250,248,244,0.94)";
-        ctx.beginPath(); ctx.roundRect(hp.x - 86, hp.y + 82, 172, 20, 3); ctx.fill();
-        ctx.strokeStyle = "rgba(92,98,104,0.45)"; ctx.lineWidth = 0.8; ctx.stroke();
-        ctx.fillStyle = "#3c4045"; ctx.font = "600 9.5px 'PingFang SC',sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("1945年8月6日 08:15 · 和平纪念", hp.x, hp.y + 92);
+        ctx.restore();
+      }
+      // 2b-2. Hansan Island crane-wing arc for Imjin War
+      if (wOn && this.demoId === "imjin-war" && this.t >= 0.32) {
+        const cp = map.project(128.48, 34.78);
+        ctx.save();
+        ctx.strokeStyle = "rgba(47,107,100,0.68)"; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(cp.x, cp.y, 46, Math.PI * 0.45, Math.PI * 1.55); ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
       }
 

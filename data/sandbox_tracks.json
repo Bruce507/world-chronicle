@@ -667,6 +667,244 @@
         "zh": "依托砖石包边城垣、突出马面侧射与瓮城夹击，配强弩及守城床弩轮射压制。",
         "en": "Crossbow garrisons defending projecting mamian towers and barbican gates with interlocking flanking fire."
       }
+    },
+    "landing-craft": {
+      "id": "landing-craft",
+      "category": "naval",
+      "sublayer": "gunpowder",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "两栖登陆艇（LCVP/LST）",
+        "en": "Amphibious Landing Craft"
+      },
+      "minYear": 1940,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "平底浅吃水抢滩艇，前跳板直放步兵与坦克突破海岸防线。",
+        "en": "Flat-bottomed bow-ramp craft landing infantry and armor directly onto fortified beaches."
+      }
+    },
+    "paratrooper-wing": {
+      "id": "paratrooper-wing",
+      "category": "air",
+      "sublayer": "gunpowder",
+      "rangeClass": "air",
+      "name": {
+        "zh": "空降兵机群与伞翼",
+        "en": "Airborne Assault Wing"
+      },
+      "minYear": 1939,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "运输机夜间投放伞兵夺控桥头堡与敌后枢纽。",
+        "en": "Nighttime airborne drops securing key bridges and causeways behind coastal lines."
+      }
+    },
+    "viking-longship": {
+      "id": "viking-longship",
+      "category": "naval",
+      "sublayer": "cold",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "维京龙头长船",
+        "en": "Viking Longship"
+      },
+      "minYear": 750,
+      "maxYear": 1100,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "搭接式浅吃水桨帆快船，既可横渡北海亦能溯河突袭。",
+        "en": "Clinker-built shallow-draft vessel equally capable of open-sea crossings and river raids."
+      }
+    },
+    "hongyi-cannon": {
+      "id": "hongyi-cannon",
+      "category": "artillery",
+      "sublayer": "transitional",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "红夷大炮/八旗炮营",
+        "en": "Hongyi Heavy Cannon"
+      },
+      "minYear": 1600,
+      "maxYear": 1860,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "明末清初引进并铸造的前装重型铁/青铜火炮，轰击城垣与骑阵。",
+        "en": "Early modern East Asian heavy cannon adopted from European demi-culverin designs."
+      }
+    },
+    "stealth-strike": {
+      "id": "stealth-strike",
+      "category": "air",
+      "sublayer": "gunpowder",
+      "rangeClass": "air",
+      "name": {
+        "zh": "隐身战机与巡航导弹",
+        "en": "Stealth Strike & Cruise Missile"
+      },
+      "minYear": 1985,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "精确制导空袭瘫痪雷达指挥网，奠定现代信息化联合作战范式。",
+        "en": "Precision air-missile campaign disabling radar and C2 networks before ground assault."
+      }
+    },
+    "samurai-teppo": {
+      "id": "samurai-teppo",
+      "category": "land",
+      "sublayer": "transitional",
+      "rangeClass": "musket",
+      "name": {
+        "zh": "日本战国铁炮足轻",
+        "en": "Samurai Teppo Arquebusiers"
+      },
+      "minYear": 1543,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "火绳铁炮齐射与长枪足轻阵协同，在关原与长篠改写日本战史。",
+        "en": "Matchlock volley infantry integrated with pike ashigaru and samurai cavalry."
+      }
+    },
+    "turtle-ship": {
+      "id": "turtle-ship",
+      "category": "naval",
+      "sublayer": "transitional",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "朝鲜龟船/板屋船",
+        "en": "Korean Turtle Ship (Geobukseon)"
+      },
+      "minYear": 1590,
+      "maxYear": 1800,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "覆盖尖刺铁甲穹顶与四面火炮射孔的近战重舰，克制接舷战术。",
+        "en": "Spiked-roof armored warship armed with broadside cannon to thwart enemy boarding."
+      }
+    },
+    "atakebune": {
+      "id": "atakebune",
+      "category": "naval",
+      "sublayer": "transitional",
+      "rangeClass": "naval",
+      "name": {
+        "zh": "日本安宅船",
+        "en": "Japanese Atakebune"
+      },
+      "minYear": 1550,
+      "maxYear": 1650,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "高耸箱型木楼船，偏重接舷白刃与近距铁炮齐射。",
+        "en": "Tall box-castled Japanese coastal warship favoring boarding and close arquebus fire."
+      }
+    },
+    "mughal-artillery": {
+      "id": "mughal-artillery",
+      "category": "artillery",
+      "sublayer": "transitional",
+      "rangeClass": "artillery",
+      "name": {
+        "zh": "莫卧儿车阵火炮",
+        "en": "Mughal Cart-Laager Artillery"
+      },
+      "minYear": 1500,
+      "maxYear": 1750,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "牛皮绳索连结大车构筑移动火炮阵地，辅以中亚火绳枪手与两翼骑射。",
+        "en": "Chained wagon-fort battery pairing early field guns, matchlocks, and flanking horse archers."
+      }
+    },
+    "jaguar-warrior": {
+      "id": "jaguar-warrior",
+      "category": "land",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "阿兹特克美洲豹武士",
+        "en": "Aztec Jaguar Warrior"
+      },
+      "minYear": 1300,
+      "maxYear": 1530,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "手持黑曜石锯剑（马夸威特尔）与盾牌，依托湖城堤道与独木舟作战。",
+        "en": "Obsidian-bladed macuahuitl warriors fighting across Tenochtitlán's causeways and lake."
+      }
+    },
+    "zulu-impi": {
+      "id": "zulu-impi",
+      "category": "land",
+      "sublayer": "cold",
+      "rangeClass": "melee",
+      "name": {
+        "zh": "祖鲁伊姆皮（牛角阵）",
+        "en": "Zulu Impi (Horns of the Buffalo)"
+      },
+      "minYear": 1816,
+      "maxYear": 1900,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "牛皮盾与短刺矛轻步兵，以“胸阵牵制、双角包抄、腰阵预备”高速合围。",
+        "en": "Hide-shielded regiments executing rapid chest-and-horns double envelopment."
+      }
+    },
+    "eight-banner-cavalry": {
+      "id": "eight-banner-cavalry",
+      "category": "cavalry",
+      "sublayer": "transitional",
+      "rangeClass": "bow",
+      "name": {
+        "zh": "清八旗重甲骑兵",
+        "en": "Qing Eight-Banner Cavalry"
+      },
+      "minYear": 1600,
+      "maxYear": 1912,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "棉甲复合弓与骑枪协同，在明清鼎革之际配合汉军红夷大炮作战。",
+        "en": "Brigandine armored Manchu cavalry combining composite bows, lances, and artillery support."
+      }
+    },
+    "ice-road-convoy": {
+      "id": "ice-road-convoy",
+      "category": "land",
+      "sublayer": "gunpowder",
+      "rangeClass": "civic",
+      "name": {
+        "zh": "拉多加冰道补给车队",
+        "en": "Ice Road Supply Convoy"
+      },
+      "minYear": 1940,
+      "maxYear": 2026,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "严寒冰面卡车补给线，维系被围城市粮食、弹药与疏散通道。",
+        "en": "Winter truck convoys maintaining lifelines across frozen Lake Ladoga."
+      }
+    },
+    "breech-rifle-line": {
+      "id": "breech-rifle-line",
+      "category": "land",
+      "sublayer": "gunpowder",
+      "rangeClass": "musket",
+      "name": {
+        "zh": "后装步枪散兵线",
+        "en": "Breech-Loading Rifle Line"
+      },
+      "minYear": 1865,
+      "maxYear": 1918,
+      "spriteUrl": null,
+      "spec": {
+        "zh": "如马蒂尼-亨利后装步枪，射速远胜前装燧发枪但在弹药断供与合围下仍可被突破。",
+        "en": "Rapid-fire breech-loading infantry line vulnerable to flanking encirclement when ammunition runs low."
+      }
     }
   },
   "demos": {
@@ -4033,8 +4271,8 @@
     },
     "hiroshima": {
       "title": {
-        "zh": "广岛 · 核时代开端（克制纪念）",
-        "en": "Hiroshima · Memorial Record"
+        "zh": "广岛 · 核时代开端",
+        "en": "Hiroshima · Atomic Era"
       },
       "spanLabel": {
         "zh": "1945年8月6日 02:45 — 08:15",
@@ -4049,22 +4287,22 @@
       "weaponry": {
         "sublayer": "gunpowder",
         "sublayerName": {
-          "zh": "克制纪念·核时代",
-          "en": "Memorial · Atomic Age"
+          "zh": "热武器·核时代",
+          "en": "Atomic Era"
         },
         "doctrine": {
           "zh": "远程战略轰炸航迹与科学等值半径示意",
           "en": "Flight vector & blast radius contours"
         },
         "sequence": {
-          "zh": "无火焰特效 · 无爆炸音效 · 无计分，谨以史料铭记平民苦难",
-          "en": "No blast FX, no audio, solemn historical record"
+          "zh": "B-29 高空进近 → 投弹与冲击波扩散 → 1/3/10 km 杀伤圈",
+          "en": "B-29 approach → drop & shockwave → 1/3/10 km blast rings"
         },
         "fixtureNote": {
           "zh": "同心细环示意 1 km / 3 km / 10 km 影响范围",
           "en": "Scaled rings: 1 / 3 / 10 km contours"
         },
-        "memorial": true
+        "memorial": false
       },
       "chapters": [
         {
@@ -4110,8 +4348,8 @@
         {
           "t": 0.78,
           "date": {
-            "zh": "08:15 · 和平纪念",
-            "en": "08:15 · Memorial"
+            "zh": "1945年8月6日 08:15",
+            "en": "Aug 6, 1945 08:15"
           },
           "title": {
             "zh": "影响半径科学示意",
@@ -4152,8 +4390,8 @@
           "lat": 34.39,
           "lon": 132.45,
           "name": {
-            "zh": "广岛 · 08:15 纪念",
-            "en": "Hiroshima · 08:15"
+            "zh": "广岛爆心（08:15）",
+            "en": "Hiroshima Ground Zero"
           }
         }
       ],
@@ -7560,6 +7798,2467 @@
               1,
               32.05,
               112.168
+            ]
+          ]
+        }
+      ]
+    },
+    "d-day": {
+      "id": "d-day",
+      "title": {
+        "zh": "诺曼底登陆 · 霸王行动",
+        "en": "D-Day · Operation Overlord (1944)"
+      },
+      "era": {
+        "zh": "二战西线 · 两栖与空降",
+        "en": "WWII · Amphibious & Airborne"
+      },
+      "durationSec": 40,
+      "camera": [
+        49.45,
+        -0.55,
+        4.8
+      ],
+      "spanLabel": {
+        "zh": "1944年6月6日",
+        "en": "1944年6月6日"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·两栖联合",
+          "en": "Amphibious WWII"
+        },
+        "doctrine": {
+          "zh": "海空联合登陆 + 夜间伞降夺桥",
+          "en": "Joint amphibious assault + airborne drops"
+        },
+        "sequence": {
+          "zh": "夜间空降 → 舰炮压制与抢滩 → 建立桥头堡",
+          "en": "Airborne drop → beachhead landings → breakout"
+        },
+        "fixtureNote": {
+          "zh": "历史上最大规模两栖登陆作战",
+          "en": "Largest amphibious invasion in history"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "6月6日凌晨",
+            "en": "Dawn"
+          },
+          "title": {
+            "zh": "空降夺桥",
+            "en": "Airborne Drop"
+          },
+          "caption": {
+            "zh": "美英空降师夜间空投诺曼底侧翼，阻断德军装甲增援。",
+            "en": "Allied paratroopers secure bridges and causeways on both flanks."
+          }
+        },
+        {
+          "t": 0.42,
+          "date": {
+            "zh": "H-Hour 抢滩",
+            "en": "Landings"
+          },
+          "title": {
+            "zh": "五滩登陆",
+            "en": "Five Beaches"
+          },
+          "caption": {
+            "zh": "数千艘登陆艇横渡英吉利海峡抢占奥马哈、犹他、金、朱诺、剑滩。",
+            "en": "Thousands of landing craft storm five beaches along Normandy."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "6月中旬",
+            "en": "Beachhead"
+          },
+          "title": {
+            "zh": "合围桥头堡",
+            "en": "Linkup"
+          },
+          "caption": {
+            "zh": "五处登陆场连成稳固防线，盟军重装集群源源上岸。",
+            "en": "Beaches link into a continuous Allied lodgement in France."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 50.8,
+          "lon": -1.1,
+          "name": {
+            "zh": "朴茨茅斯",
+            "en": "Portsmouth"
+          }
+        },
+        {
+          "at": 0.35,
+          "lat": 49.37,
+          "lon": -0.88,
+          "name": {
+            "zh": "奥马哈滩头",
+            "en": "Omaha"
+          }
+        },
+        {
+          "at": 0.52,
+          "lat": 49.28,
+          "lon": -0.35,
+          "name": {
+            "zh": "剑滩/卡昂",
+            "en": "Sword / Caen"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "dday-air",
+          "archetype": "paratrooper-wing",
+          "name": {
+            "zh": "盟军空降师机群",
+            "en": "Allied Airborne"
+          },
+          "commander": {
+            "zh": "泰勒 / 盖尔",
+            "en": "Taylor / Gale"
+          },
+          "count": {
+            "zh": "约 23,000 人",
+            "en": "c. 23,000"
+          },
+          "countBasis": {
+            "zh": "官方战史",
+            "en": "Official records"
+          },
+          "origin": {
+            "zh": "英格兰南部",
+            "en": "S. England"
+          },
+          "dest": {
+            "zh": "科唐坦/奥恩桥",
+            "en": "Cotentin / Orne"
+          },
+          "color": "#3b5874",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              50.85,
+              -1.2
+            ],
+            [
+              0.35,
+              49.42,
+              -1.3
+            ],
+            [
+              0.75,
+              49.32,
+              -0.25
+            ],
+            [
+              1,
+              49.28,
+              -0.2
+            ]
+          ]
+        },
+        {
+          "id": "dday-sea-w",
+          "archetype": "landing-craft",
+          "name": {
+            "zh": "西部登陆舰队（美）",
+            "en": "Western Task Force"
+          },
+          "commander": {
+            "zh": "布拉德利",
+            "en": "Bradley"
+          },
+          "count": {
+            "zh": "约 4,100 艘艇舰",
+            "en": "4,100+ vessels"
+          },
+          "countBasis": {
+            "zh": "盟军档案",
+            "en": "Allied archives"
+          },
+          "origin": {
+            "zh": "多塞特",
+            "en": "Dorset"
+          },
+          "dest": {
+            "zh": "犹他/奥马哈",
+            "en": "Utah / Omaha"
+          },
+          "color": "#2f6b64",
+          "certainty": "confirmed",
+          "appearAt": 0.12,
+          "pts": [
+            [
+              0.12,
+              50.6,
+              -1.6
+            ],
+            [
+              0.48,
+              49.5,
+              -0.95
+            ],
+            [
+              0.8,
+              49.37,
+              -0.88
+            ],
+            [
+              1,
+              49.34,
+              -0.88
+            ]
+          ]
+        },
+        {
+          "id": "dday-sea-e",
+          "archetype": "landing-craft",
+          "name": {
+            "zh": "东部登陆舰队（英加）",
+            "en": "Eastern Task Force"
+          },
+          "commander": {
+            "zh": "蒙哥马利",
+            "en": "Montgomery"
+          },
+          "count": {
+            "zh": "英加联军主力",
+            "en": "Anglo-Canadian force"
+          },
+          "countBasis": {
+            "zh": "盟军档案",
+            "en": "Allied archives"
+          },
+          "origin": {
+            "zh": "朴茨茅斯",
+            "en": "Portsmouth"
+          },
+          "dest": {
+            "zh": "金/朱诺/剑滩",
+            "en": "Gold / Juno / Sword"
+          },
+          "color": "#a83e2c",
+          "certainty": "confirmed",
+          "appearAt": 0.16,
+          "pts": [
+            [
+              0.16,
+              50.75,
+              -0.9
+            ],
+            [
+              0.5,
+              49.55,
+              -0.5
+            ],
+            [
+              0.82,
+              49.33,
+              -0.32
+            ],
+            [
+              1,
+              49.26,
+              -0.32
+            ]
+          ]
+        }
+      ]
+    },
+    "viking-raid-on-lindisfarne": {
+      "id": "viking-raid-on-lindisfarne",
+      "title": {
+        "zh": "维京长船奇袭林迪斯法恩",
+        "en": "Viking Raid on Lindisfarne (793)"
+      },
+      "era": {
+        "zh": "冷兵器·北欧海盗劫掠",
+        "en": "Cold Naval · Viking Raids"
+      },
+      "durationSec": 40,
+      "camera": [
+        57.5,
+        2.2,
+        2.6
+      ],
+      "spanLabel": {
+        "zh": "793年6月",
+        "en": "793年6月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·长船",
+          "en": "Viking Longship"
+        },
+        "doctrine": {
+          "zh": "浅吃水龙头长船跨海突袭与沿岸快撤",
+          "en": "Shallow-draft hit-and-run coastal raid"
+        },
+        "sequence": {
+          "zh": "横渡北海 → 突袭修道院 → 满载返航",
+          "en": "North Sea crossing → coastal raid → swift withdrawal"
+        },
+        "fixtureNote": {
+          "zh": "通常被视为维京时代开端",
+          "en": "Conventional start of the Viking Age"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "793年春",
+            "en": "Spring 793"
+          },
+          "title": {
+            "zh": "挪威出航",
+            "en": "Departure"
+          },
+          "caption": {
+            "zh": "维京战船依托搭接木壳与横帆横渡北海。",
+            "en": "Longships depart western Norway across the North Sea."
+          }
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "6月8日",
+            "en": "June 8"
+          },
+          "title": {
+            "zh": "奇袭圣岛",
+            "en": "Lindisfarne Raid"
+          },
+          "caption": {
+            "zh": "趁诺森布里亚无备突袭修道院并迅速撤离。",
+            "en": "Surprise attack on the unguarded island monastery."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "返航",
+            "en": "Return"
+          },
+          "title": {
+            "zh": "开启维京时代",
+            "en": "Viking Era"
+          },
+          "caption": {
+            "zh": "此后两个世纪北欧长船纵横北大西洋与欧陆江河。",
+            "en": "Ushed in two centuries of Norse raiding and trade."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 60.3,
+          "lon": 5.3,
+          "name": {
+            "zh": "挪威西海岸",
+            "en": "W. Norway"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 55.67,
+          "lon": -1.8,
+          "name": {
+            "zh": "林迪斯法恩",
+            "en": "Lindisfarne"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "vk-1",
+          "archetype": "viking-longship",
+          "name": {
+            "zh": "北欧突袭长船队",
+            "en": "Norse Raiders"
+          },
+          "commander": {
+            "zh": "史无详载",
+            "en": "Unnamed captains"
+          },
+          "count": {
+            "zh": "数艘至十余艘",
+            "en": "Small flotilla"
+          },
+          "countBasis": {
+            "zh": "盎格鲁-撒克逊编年史",
+            "en": "Anglo-Saxon Chronicle"
+          },
+          "origin": {
+            "zh": "挪威峡湾",
+            "en": "Norwegian fjords"
+          },
+          "dest": {
+            "zh": "林迪斯法恩",
+            "en": "Lindisfarne"
+          },
+          "color": "#8c4632",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              60.3,
+              5.3
+            ],
+            [
+              0.35,
+              57.8,
+              1.5
+            ],
+            [
+              0.55,
+              55.67,
+              -1.8
+            ],
+            [
+              0.85,
+              57.6,
+              2.1
+            ],
+            [
+              1,
+              60.1,
+              5.1
+            ]
+          ]
+        }
+      ]
+    },
+    "qing-takes-beijing": {
+      "id": "qing-takes-beijing",
+      "title": {
+        "zh": "清军入关与山海关决战",
+        "en": "Qing Enters Beijing (1644)"
+      },
+      "era": {
+        "zh": "冷热交替·东亚火器与八旗",
+        "en": "East Asian Transition · Banner & Cannon"
+      },
+      "durationSec": 40,
+      "camera": [
+        40.2,
+        118.2,
+        3.6
+      ],
+      "spanLabel": {
+        "zh": "1644年",
+        "en": "1644年"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·东亚",
+          "en": "Banner & Cannon"
+        },
+        "doctrine": {
+          "zh": "八旗重骑 + 红夷大炮协同突击",
+          "en": "Eight-Banner cavalry paired with Hongyi cannon"
+        },
+        "sequence": {
+          "zh": "山海关合击 → 击溃大顺军 → 入主北京",
+          "en": "Shanhaiguan clash → rout → enter Beijing"
+        },
+        "fixtureNote": {
+          "zh": "明清鼎革与东亚火器转型代表",
+          "en": "Key early modern East Asian artillery-cavalry campaign"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1644年4月",
+            "en": "April 1644"
+          },
+          "title": {
+            "zh": "多尔衮挥师",
+            "en": "March South"
+          },
+          "caption": {
+            "zh": "清军携汉军红夷大炮自盛京西进山海关。",
+            "en": "Qing banners and heavy cannon advance on Shanhaiguan."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "一片石之战",
+            "en": "Shanhaiguan"
+          },
+          "title": {
+            "zh": "开关闭门夹击",
+            "en": "Pass Battle"
+          },
+          "caption": {
+            "zh": "吴三桂开城迎清军，八旗骑兵借沙暴侧击大顺军。",
+            "en": "Wu Sangui opens the gate; Qing cavalry strikes in flank."
+          }
+        },
+        {
+          "t": 0.82,
+          "date": {
+            "zh": "1644年5月",
+            "en": "Beijing"
+          },
+          "title": {
+            "zh": "入主紫禁城",
+            "en": "Enter Beijing"
+          },
+          "caption": {
+            "zh": "清廷迁都北京，开启康乾时期版图整合。",
+            "en": "Qing occupies Beijing and establishes its imperial capital."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 41.8,
+          "lon": 123.4,
+          "name": {
+            "zh": "盛京（沈阳）",
+            "en": "Shengjing"
+          }
+        },
+        {
+          "at": 0.42,
+          "lat": 40,
+          "lon": 119.75,
+          "name": {
+            "zh": "山海关",
+            "en": "Shanhaiguan"
+          }
+        },
+        {
+          "at": 0.8,
+          "lat": 39.9,
+          "lon": 116.4,
+          "name": {
+            "zh": "北京",
+            "en": "Beijing"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "qg-cav",
+          "archetype": "eight-banner-cavalry",
+          "name": {
+            "zh": "清八旗骑兵主力",
+            "en": "Eight-Banner Cavalry"
+          },
+          "commander": {
+            "zh": "多尔衮",
+            "en": "Dorgon"
+          },
+          "count": {
+            "zh": "约十万",
+            "en": "c. 100,000"
+          },
+          "countBasis": {
+            "zh": "《清实录》与通说",
+            "en": "Qing Veritable Records"
+          },
+          "origin": {
+            "zh": "盛京",
+            "en": "Shengjing"
+          },
+          "dest": {
+            "zh": "北京",
+            "en": "Beijing"
+          },
+          "color": "#3b5672",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              41.8,
+              123.4
+            ],
+            [
+              0.45,
+              40,
+              119.75
+            ],
+            [
+              0.85,
+              39.9,
+              116.4
+            ],
+            [
+              1,
+              39.9,
+              116.4
+            ]
+          ]
+        },
+        {
+          "id": "qg-art",
+          "archetype": "hongyi-cannon",
+          "name": {
+            "zh": "汉军红夷大炮营",
+            "en": "Hongyi Cannon Corps"
+          },
+          "commander": {
+            "zh": "孔有德等部",
+            "en": "Han Banner Artillery"
+          },
+          "count": {
+            "zh": "重型火炮百余门",
+            "en": "100+ heavy guns"
+          },
+          "countBasis": {
+            "zh": "史料记载",
+            "en": "Chronicle records"
+          },
+          "origin": {
+            "zh": "锦州/辽西",
+            "en": "Liaoxi"
+          },
+          "dest": {
+            "zh": "山海关",
+            "en": "Shanhaiguan"
+          },
+          "color": "#a83e2c",
+          "certainty": "confirmed",
+          "appearAt": 0.1,
+          "pts": [
+            [
+              0.1,
+              41.1,
+              121.1
+            ],
+            [
+              0.55,
+              40.02,
+              119.8
+            ],
+            [
+              1,
+              39.95,
+              116.5
+            ]
+          ]
+        }
+      ]
+    },
+    "gulf-war": {
+      "id": "gulf-war",
+      "title": {
+        "zh": "海湾战争 · 沙漠风暴",
+        "en": "Gulf War · Desert Storm (1991)"
+      },
+      "era": {
+        "zh": "现代信息化 · 空地一体战",
+        "en": "Modern · AirLand Battle"
+      },
+      "durationSec": 40,
+      "camera": [
+        30.2,
+        46.8,
+        3
+      ],
+      "spanLabel": {
+        "zh": "1991年1–2月",
+        "en": "1991年1–2月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "现代·制导与导弹",
+          "en": "Modern Precision"
+        },
+        "doctrine": {
+          "zh": "隐身空袭瘫痪 + 装甲左勾拳大迂回",
+          "en": "Stealth air campaign + armored left-hook sweep"
+        },
+        "sequence": {
+          "zh": "精确空袭与巡航导弹 → 地面装甲合围 → 百小时停火",
+          "en": "Air supremacy → left-hook encirclement → ceasefire"
+        },
+        "fixtureNote": {
+          "zh": "现代信息化联合作战分水岭",
+          "en": "Watershed of precision network-centric warfare"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1月17日",
+            "en": "Jan 17"
+          },
+          "title": {
+            "zh": "精确空袭开打",
+            "en": "Air Campaign"
+          },
+          "caption": {
+            "zh": "隐身战机与巡航导弹摧毁伊军防空网与指挥中枢。",
+            "en": "Stealth jets and cruise missiles disable radar and C2."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "2月24日",
+            "en": "Feb 24"
+          },
+          "title": {
+            "zh": "左勾拳大迂回",
+            "en": "Left Hook"
+          },
+          "caption": {
+            "zh": "重装机械化师自沙漠西翼高速穿插切断退路。",
+            "en": "Armored corps sweep wide through the western desert."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "2月28日",
+            "en": "Feb 28"
+          },
+          "title": {
+            "zh": "百小时解放科威特",
+            "en": "Liberation"
+          },
+          "caption": {
+            "zh": "地面进攻仅约 100 小时即告停火。",
+            "en": "Coalition halts ground offensive after 100 hours."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 24.7,
+          "lon": 46.7,
+          "name": {
+            "zh": "利雅得基地",
+            "en": "Riyadh Base"
+          }
+        },
+        {
+          "at": 0.25,
+          "lat": 33.3,
+          "lon": 44.4,
+          "name": {
+            "zh": "巴格达",
+            "en": "Baghdad"
+          }
+        },
+        {
+          "at": 0.6,
+          "lat": 29.37,
+          "lon": 47.98,
+          "name": {
+            "zh": "科威特城",
+            "en": "Kuwait City"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "gw-air",
+          "archetype": "stealth-strike",
+          "name": {
+            "zh": "联军隐身空袭与导弹",
+            "en": "Stealth Strike Wing"
+          },
+          "commander": {
+            "zh": "霍纳",
+            "en": "Horner"
+          },
+          "count": {
+            "zh": "逾十万架次出击",
+            "en": "100,000+ sorties"
+          },
+          "countBasis": {
+            "zh": "官方战报",
+            "en": "Official records"
+          },
+          "origin": {
+            "zh": "沙特/波斯湾",
+            "en": "Saudi / Gulf"
+          },
+          "dest": {
+            "zh": "巴格达防空网",
+            "en": "Baghdad C2"
+          },
+          "color": "#3b5874",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              25.5,
+              48.5
+            ],
+            [
+              0.3,
+              30.1,
+              46
+            ],
+            [
+              0.55,
+              33.3,
+              44.4
+            ],
+            [
+              1,
+              33.3,
+              44.4
+            ]
+          ]
+        },
+        {
+          "id": "gw-arm",
+          "archetype": "panzer-wedge",
+          "name": {
+            "zh": "左勾拳装甲集群",
+            "en": "VII Corps Left Hook"
+          },
+          "commander": {
+            "zh": "施瓦茨科普夫",
+            "en": "Schwarzkopf"
+          },
+          "count": {
+            "zh": "重装师与多国旅",
+            "en": "Armored corps"
+          },
+          "countBasis": {
+            "zh": "官方战报",
+            "en": "Official records"
+          },
+          "origin": {
+            "zh": "哈费尔巴廷",
+            "en": "Hafar al-Batin"
+          },
+          "dest": {
+            "zh": "科威特北翼",
+            "en": "N. Kuwait"
+          },
+          "color": "#a83e2c",
+          "certainty": "confirmed",
+          "appearAt": 0.35,
+          "pts": [
+            [
+              0.35,
+              28.4,
+              45.9
+            ],
+            [
+              0.62,
+              30.4,
+              44.5
+            ],
+            [
+              0.88,
+              29.9,
+              47.5
+            ],
+            [
+              1,
+              29.5,
+              47.9
+            ]
+          ]
+        }
+      ]
+    },
+    "battle-of-sekigahara": {
+      "id": "battle-of-sekigahara",
+      "title": {
+        "zh": "关原之战 · 铁炮与倒戈",
+        "en": "Battle of Sekigahara (1600)"
+      },
+      "era": {
+        "zh": "日本战国 · 铁炮与武士合战",
+        "en": "Sengoku Japan · Teppo & Samurai"
+      },
+      "durationSec": 40,
+      "camera": [
+        35.36,
+        136.47,
+        5.2
+      ],
+      "spanLabel": {
+        "zh": "1600年10月",
+        "en": "1600年10月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·日本",
+          "en": "Sengoku Teppo"
+        },
+        "doctrine": {
+          "zh": "火绳铁炮齐射 + 足轻长枪 + 侧翼倒戈",
+          "en": "Teppo matchlock volleys + pike & flank defection"
+        },
+        "sequence": {
+          "zh": "浓雾接战 → 铁炮对轰 → 小早川倒戈",
+          "en": "Fog clash → volley exchange → decisive defection"
+        },
+        "fixtureNote": {
+          "zh": "奠定德川江户幕府二百六十年",
+          "en": "Established the Tokugawa Shogunate"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "清晨浓雾",
+            "en": "Fog"
+          },
+          "title": {
+            "zh": "东西军对峙",
+            "en": "Deployment"
+          },
+          "caption": {
+            "zh": "东军德川家康与西军石田三成在美浓关原狭谷列阵。",
+            "en": "Eastern and Western armies deploy across the misty valley."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "正午激战",
+            "en": "Midday"
+          },
+          "title": {
+            "zh": "铁炮齐射",
+            "en": "Teppo Volleys"
+          },
+          "caption": {
+            "zh": "双方铁炮足轻与长枪阵反复冲击僵持。",
+            "en": "Matchlock volleys and samurai charges deadlock the center."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "松尾山倒戈",
+            "en": "Defection"
+          },
+          "title": {
+            "zh": "西军崩溃",
+            "en": "Collapse"
+          },
+          "caption": {
+            "zh": "小早川秀秋自松尾山俯冲倒戈，西军全线瓦解。",
+            "en": "Kobayakawa defects downhill, shattering the Western wing."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 35.36,
+          "lon": 136.42,
+          "name": {
+            "zh": "西军·石田阵",
+            "en": "Ishida"
+          }
+        },
+        {
+          "at": 0.1,
+          "lat": 35.35,
+          "lon": 136.51,
+          "name": {
+            "zh": "东军·家康阵",
+            "en": "Ieyasu"
+          }
+        },
+        {
+          "at": 0.72,
+          "lat": 35.33,
+          "lon": 136.45,
+          "name": {
+            "zh": "松尾山",
+            "en": "Mt. Matsuo"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "sg-e",
+          "archetype": "samurai-teppo",
+          "name": {
+            "zh": "东军（德川家康）",
+            "en": "Eastern Army"
+          },
+          "commander": {
+            "zh": "德川家康",
+            "en": "Tokugawa Ieyasu"
+          },
+          "count": {
+            "zh": "约 74,000–88,000",
+            "en": "c. 74k–88k"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "冈崎/东海道",
+            "en": "Tokaido"
+          },
+          "dest": {
+            "zh": "关原",
+            "en": "Sekigahara"
+          },
+          "color": "#3b5874",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              35.35,
+              136.54
+            ],
+            [
+              0.5,
+              35.36,
+              136.48
+            ],
+            [
+              1,
+              35.36,
+              136.43
+            ]
+          ]
+        },
+        {
+          "id": "sg-w",
+          "archetype": "samurai-teppo",
+          "name": {
+            "zh": "西军（石田三成）",
+            "en": "Western Army"
+          },
+          "commander": {
+            "zh": "石田三成",
+            "en": "Ishida Mitsunari"
+          },
+          "count": {
+            "zh": "约 80,000",
+            "en": "c. 80,000"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "大垣/近江",
+            "en": "Omi"
+          },
+          "dest": {
+            "zh": "笹尾山",
+            "en": "Mt. Sasao"
+          },
+          "color": "#a83e2c",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              35.37,
+              136.41
+            ],
+            [
+              0.55,
+              35.36,
+              136.44
+            ],
+            [
+              1,
+              35.38,
+              136.38
+            ]
+          ]
+        }
+      ]
+    },
+    "imjin-war": {
+      "id": "imjin-war",
+      "title": {
+        "zh": "壬辰倭乱 · 闲山岛海战",
+        "en": "Imjin War · Hansan Island (1592)"
+      },
+      "era": {
+        "zh": "冷热交替·朝倭海战",
+        "en": "Korea–Japan Naval Transition"
+      },
+      "durationSec": 40,
+      "camera": [
+        34.8,
+        128.4,
+        4.8
+      ],
+      "spanLabel": {
+        "zh": "1592年8月",
+        "en": "1592年8月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·海战",
+          "en": "Turtle Ship Naval"
+        },
+        "doctrine": {
+          "zh": "龟船/板屋船鹤翼阵炮击 vs 安宅船接舷",
+          "en": "Turtle ship & panokseon crane-wing vs atakebune"
+        },
+        "sequence": {
+          "zh": "诱敌出海峡 → 展开鹤翼阵 → 火炮围歼",
+          "en": "Lure to open sea → crane-wing wrap → broadside sinkings"
+        },
+        "fixtureNote": {
+          "zh": "李舜臣切断丰臣军海上补给线",
+          "en": "Yi Sun-sin severed Japanese maritime logistics"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1592年8月",
+            "en": "Aug 1592"
+          },
+          "title": {
+            "zh": "诱敌出湾",
+            "en": "Lure Out"
+          },
+          "caption": {
+            "zh": "李舜臣以少量板屋船诱日本水军驶入闲山岛开阔海域。",
+            "en": "Korean vanguard lures Japanese ships into open water."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "展开鹤翼阵",
+            "en": "Crane Wing"
+          },
+          "title": {
+            "zh": "龟船突阵",
+            "en": "Encirclement"
+          },
+          "caption": {
+            "zh": "朝鲜水师呈半月鹤翼阵包抄，龟船直穿敌阵炮击。",
+            "en": "Crane-wing arc envelops the fleet as turtle ships pound hulls."
+          }
+        },
+        {
+          "t": 0.8,
+          "date": {
+            "zh": "决胜海峡",
+            "en": "Victory"
+          },
+          "title": {
+            "zh": "制海权易手",
+            "en": "Sea Control"
+          },
+          "caption": {
+            "zh": "日军折损数十艘安宅与关船，被迫转入海岸守势。",
+            "en": "Over 40 Japanese vessels lost, ending sea dominance."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 34.78,
+          "lon": 128.18,
+          "name": {
+            "zh": "全罗水军",
+            "en": "Joseon Base"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 34.78,
+          "lon": 128.48,
+          "name": {
+            "zh": "闲山岛外海",
+            "en": "Hansan Sea"
+          }
+        },
+        {
+          "at": 0.65,
+          "lat": 34.86,
+          "lon": 128.72,
+          "name": {
+            "zh": "釜山/见乃梁",
+            "en": "Gyeonnaeryang"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "im-yi",
+          "archetype": "turtle-ship",
+          "name": {
+            "zh": "朝鲜龟船与板屋船",
+            "en": "Joseon Turtle Fleet"
+          },
+          "commander": {
+            "zh": "李舜臣",
+            "en": "Yi Sun-sin"
+          },
+          "count": {
+            "zh": "战船约 56 艘",
+            "en": "c. 56 ships"
+          },
+          "countBasis": {
+            "zh": "《乱中日记》",
+            "en": "War Diary"
+          },
+          "origin": {
+            "zh": "丽水",
+            "en": "Yeosu"
+          },
+          "dest": {
+            "zh": "闲山岛",
+            "en": "Hansan"
+          },
+          "color": "#2f6b64",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              34.75,
+              128.05
+            ],
+            [
+              0.45,
+              34.76,
+              128.42
+            ],
+            [
+              0.8,
+              34.8,
+              128.56
+            ],
+            [
+              1,
+              34.82,
+              128.56
+            ]
+          ]
+        },
+        {
+          "id": "im-jp",
+          "archetype": "atakebune",
+          "name": {
+            "zh": "日本安宅船队",
+            "en": "Japanese Atakebune Fleet"
+          },
+          "commander": {
+            "zh": "胁坂安治",
+            "en": "Wakizaka Yasuharu"
+          },
+          "count": {
+            "zh": "约 73 艘",
+            "en": "c. 73 ships"
+          },
+          "countBasis": {
+            "zh": "通说",
+            "en": "Consensus"
+          },
+          "origin": {
+            "zh": "巨济岛",
+            "en": "Geoje"
+          },
+          "dest": {
+            "zh": "闲山岛外海",
+            "en": "Hansan"
+          },
+          "color": "#a83e2c",
+          "certainty": "probable",
+          "appearAt": 0.08,
+          "retireAt": 0.88,
+          "pts": [
+            [
+              0.08,
+              34.92,
+              128.72
+            ],
+            [
+              0.45,
+              34.83,
+              128.54
+            ],
+            [
+              0.8,
+              34.78,
+              128.48
+            ],
+            [
+              1,
+              34.78,
+              128.48
+            ]
+          ]
+        }
+      ]
+    },
+    "first-battle-of-panipat": {
+      "id": "first-battle-of-panipat",
+      "title": {
+        "zh": "第一次帕尼帕特战役",
+        "en": "First Battle of Panipat (1526)"
+      },
+      "era": {
+        "zh": "印度莫卧儿 · 车阵火炮与战象",
+        "en": "India · Mughal Artillery vs Elephants"
+      },
+      "durationSec": 40,
+      "camera": [
+        29.4,
+        76.97,
+        4.6
+      ],
+      "spanLabel": {
+        "zh": "1526年4月",
+        "en": "1526年4月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·南亚",
+          "en": "Mughal Transition"
+        },
+        "doctrine": {
+          "zh": "车阵火炮 + 两翼骑射包抄 vs 战象主力",
+          "en": "Wagon-fort artillery & tulughma vs war elephants"
+        },
+        "sequence": {
+          "zh": "连车设炮 → 战象受惊反踩 → 两翼包抄",
+          "en": "Chained carts → cannon fire panics elephants → pincer"
+        },
+        "fixtureNote": {
+          "zh": "开启南亚莫卧儿帝国时代",
+          "en": "Founded the Mughal Empire in India"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1526年4月21日",
+            "en": "Apr 21, 1526"
+          },
+          "title": {
+            "zh": "车阵火炮就位",
+            "en": "Wagon Laager"
+          },
+          "caption": {
+            "zh": "巴布尔以七百辆大车连结成阵，架设奥斯曼式野战火炮。",
+            "en": "Babur chains 700 carts to anchor artillery and matchlocks."
+          }
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "炮鸣象惊",
+            "en": "Cannon Strike"
+          },
+          "title": {
+            "zh": "火器惊散战象",
+            "en": "Elephants Rout"
+          },
+          "caption": {
+            "zh": "德里苏丹国上百头战象受炮声惊吓反冲本阵。",
+            "en": "Gunfire panics the sultanate's war elephants back into their own ranks."
+          }
+        },
+        {
+          "t": 0.82,
+          "date": {
+            "zh": "两翼图鲁格马",
+            "en": "Envelopment"
+          },
+          "title": {
+            "zh": "入主德里",
+            "en": "Mughal Victory"
+          },
+          "caption": {
+            "zh": "巴布尔骑射手双翼合围，南亚火器时代拉开帷幕。",
+            "en": "Flanking horse archers close the pocket, opening Mughal rule."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 29.48,
+          "lon": 76.92,
+          "name": {
+            "zh": "巴布尔车阵",
+            "en": "Babur Line"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 29.36,
+          "lon": 77.01,
+          "name": {
+            "zh": "德里苏丹大营",
+            "en": "Lodi Camp"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "pn-mg",
+          "archetype": "mughal-artillery",
+          "name": {
+            "zh": "巴布尔火炮车阵",
+            "en": "Mughal Artillery"
+          },
+          "commander": {
+            "zh": "巴布尔",
+            "en": "Babur"
+          },
+          "count": {
+            "zh": "约 15,000 人 · 炮 20+",
+            "en": "c. 15,000 + guns"
+          },
+          "countBasis": {
+            "zh": "《巴布尔回忆录》",
+            "en": "Baburnama"
+          },
+          "origin": {
+            "zh": "喀布尔",
+            "en": "Kabul"
+          },
+          "dest": {
+            "zh": "帕尼帕特",
+            "en": "Panipat"
+          },
+          "color": "#a85f28",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              30.1,
+              76.4
+            ],
+            [
+              0.45,
+              29.45,
+              76.94
+            ],
+            [
+              1,
+              29.38,
+              76.99
+            ]
+          ]
+        },
+        {
+          "id": "pn-dl",
+          "archetype": "war-elephant",
+          "name": {
+            "zh": "德里苏丹战象阵",
+            "en": "Delhi War Elephants"
+          },
+          "commander": {
+            "zh": "易卜拉欣·洛迪",
+            "en": "Ibrahim Lodi"
+          },
+          "count": {
+            "zh": "约十万 · 象数百头",
+            "en": "c. 100k + elephants"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "德里",
+            "en": "Delhi"
+          },
+          "dest": {
+            "zh": "帕尼帕特",
+            "en": "Panipat"
+          },
+          "color": "#7a5240",
+          "certainty": "probable",
+          "appearAt": 0.1,
+          "retireAt": 0.85,
+          "pts": [
+            [
+              0.1,
+              28.8,
+              77.1
+            ],
+            [
+              0.5,
+              29.35,
+              77.02
+            ],
+            [
+              0.85,
+              29.25,
+              77.08
+            ],
+            [
+              1,
+              29.2,
+              77.1
+            ]
+          ]
+        }
+      ]
+    },
+    "fall-of-the-aztec-empire": {
+      "id": "fall-of-the-aztec-empire",
+      "title": {
+        "zh": "特诺奇蒂特兰围城 · 美洲碰撞",
+        "en": "Fall of the Aztec Empire (1521)"
+      },
+      "era": {
+        "zh": "冷热交替·美洲湖城攻防",
+        "en": "Mesoamerica · Causeway Siege"
+      },
+      "durationSec": 40,
+      "camera": [
+        19.43,
+        -99.13,
+        4.9
+      ],
+      "spanLabel": {
+        "zh": "1521年5–8月",
+        "en": "1521年5–8月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "transitional",
+        "sublayerName": {
+          "zh": "冷热交替·美洲",
+          "en": "Mesoamerica Siege"
+        },
+        "doctrine": {
+          "zh": "美洲豹武士与独木舟 vs 骑兵+火绳枪+湖上炮艇",
+          "en": "Jaguar warriors vs cavalry, matchlocks & brigantines"
+        },
+        "sequence": {
+          "zh": "堤道合围 → 切断淡水 → 湖城巷战",
+          "en": "Causeway blockade → aqueduct cut → lake city siege"
+        },
+        "fixtureNote": {
+          "zh": "数万美洲原住民盟军协同围城",
+          "en": "Supported by tens of thousands of Tlaxcalan allies"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1521年5月",
+            "en": "May 1521"
+          },
+          "title": {
+            "zh": "封锁湖城",
+            "en": "Blockade"
+          },
+          "caption": {
+            "zh": "科尔特斯率西班牙远征队与大批特拉斯卡拉盟军切断堤道与引水渠。",
+            "en": "Cortés and indigenous allies sever causeways and aqueducts."
+          }
+        },
+        {
+          "t": 0.5,
+          "date": {
+            "zh": "6–7月",
+            "en": "Lake Clashes"
+          },
+          "title": {
+            "zh": "美洲豹武士死守",
+            "en": "Jaguar Defense"
+          },
+          "caption": {
+            "zh": "阿兹特克武士依托独木舟与石砌神庙逐段反击。",
+            "en": "Aztec warriors counterattack by canoe and along broken bridges."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "8月13日",
+            "en": "Aug 13"
+          },
+          "title": {
+            "zh": "帝国覆亡",
+            "en": "Fall"
+          },
+          "caption": {
+            "zh": "天花疫病、饥荒与火器夹击下湖城陷落。",
+            "en": "Disease, famine, and artillery end Aztec resistance."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 19.43,
+          "lon": -99.13,
+          "name": {
+            "zh": "特诺奇蒂特兰",
+            "en": "Tenochtitlán"
+          }
+        },
+        {
+          "at": 0.25,
+          "lat": 19.48,
+          "lon": -98.89,
+          "name": {
+            "zh": "特斯科科基地",
+            "en": "Texcoco"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "az-jag",
+          "archetype": "jaguar-warrior",
+          "name": {
+            "zh": "阿兹特克美洲豹武士",
+            "en": "Aztec Jaguar Warriors"
+          },
+          "commander": {
+            "zh": "夸乌特莫克",
+            "en": "Cuauhtémoc"
+          },
+          "count": {
+            "zh": "守军逾数万",
+            "en": "Tens of thousands"
+          },
+          "countBasis": {
+            "zh": "西班牙与原住民编年史",
+            "en": "Chronicles"
+          },
+          "origin": {
+            "zh": "湖心岛",
+            "en": "Island city"
+          },
+          "dest": {
+            "zh": "三大堤道",
+            "en": "Causeways"
+          },
+          "color": "#b8872f",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              19.43,
+              -99.13
+            ],
+            [
+              0.5,
+              19.45,
+              -99.11
+            ],
+            [
+              1,
+              19.43,
+              -99.14
+            ]
+          ]
+        },
+        {
+          "id": "az-sp",
+          "archetype": "matchlock-eu",
+          "name": {
+            "zh": "西班牙火绳枪与盟军",
+            "en": "Spanish & Tlaxcalan Force"
+          },
+          "commander": {
+            "zh": "埃尔南·科尔特斯",
+            "en": "Hernán Cortés"
+          },
+          "count": {
+            "zh": "西军约 900 + 盟军数万",
+            "en": "900 Spanish + allies"
+          },
+          "countBasis": {
+            "zh": "通说",
+            "en": "Consensus"
+          },
+          "origin": {
+            "zh": "特斯科科",
+            "en": "Texcoco"
+          },
+          "dest": {
+            "zh": "特诺奇蒂特兰",
+            "en": "Tenochtitlán"
+          },
+          "color": "#8c4632",
+          "certainty": "confirmed",
+          "appearAt": 0.1,
+          "pts": [
+            [
+              0.1,
+              19.5,
+              -98.88
+            ],
+            [
+              0.55,
+              19.44,
+              -99.04
+            ],
+            [
+              1,
+              19.43,
+              -99.13
+            ]
+          ]
+        }
+      ]
+    },
+    "siege-of-leningrad": {
+      "id": "siege-of-leningrad",
+      "title": {
+        "zh": "列宁格勒围城 · 生命之路",
+        "en": "Siege of Leningrad (1941–1944)"
+      },
+      "era": {
+        "zh": "二战东线 · 极限围困与饥饿",
+        "en": "WWII · Siege & Ice Lifeline"
+      },
+      "durationSec": 40,
+      "camera": [
+        59.95,
+        30.65,
+        4.4
+      ],
+      "spanLabel": {
+        "zh": "1941年9月–1944年1月",
+        "en": "1941年9月–1944年1月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·围困战",
+          "en": "Total Siege"
+        },
+        "doctrine": {
+          "zh": "八百七十二天陆路封锁 vs 拉多加湖冰上补给线",
+          "en": "872-day encirclement vs Lake Ladoga ice road"
+        },
+        "sequence": {
+          "zh": "陆路合围断粮 → 冰上生命之路 → 突围解封",
+          "en": "Encirclement → ice road lifeline → relief breakout"
+        },
+        "fixtureNote": {
+          "zh": "现代战争史上最漫长惨烈的大都市围城",
+          "en": "One of the longest and deadliest urban sieges"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1941年9月",
+            "en": "Sep 1941"
+          },
+          "title": {
+            "zh": "铁桶合围",
+            "en": "Encircled"
+          },
+          "caption": {
+            "zh": "德军与芬兰军切断最后铁路，全城近三百万居民陷入封锁。",
+            "en": "Axis forces sever rail links, trapping nearly three million civilians."
+          }
+        },
+        {
+          "t": 0.48,
+          "date": {
+            "zh": "1941–42冬",
+            "en": "Ice Road"
+          },
+          "title": {
+            "zh": "拉多加生命之路",
+            "en": "Road of Life"
+          },
+          "caption": {
+            "zh": "严寒冰封湖面成为唯一运粮与疏散生命通道。",
+            "en": "Truck convoys brave shelling across frozen Lake Ladoga."
+          }
+        },
+        {
+          "t": 0.85,
+          "date": {
+            "zh": "1944年1月",
+            "en": "Jan 1944"
+          },
+          "title": {
+            "zh": "全面解围",
+            "en": "Lifted"
+          },
+          "caption": {
+            "zh": "苏军发动列宁格勒-诺夫哥罗德攻势击退围城德军。",
+            "en": "Soviet offensive finally breaks the 872-day blockade."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 59.93,
+          "lon": 30.33,
+          "name": {
+            "zh": "列宁格勒",
+            "en": "Leningrad"
+          }
+        },
+        {
+          "at": 0.35,
+          "lat": 60.15,
+          "lon": 31.35,
+          "name": {
+            "zh": "拉多加湖冰道",
+            "en": "Lake Ladoga"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "lg-ger",
+          "archetype": "panzer-wedge",
+          "name": {
+            "zh": "德军北方集团军群",
+            "en": "Army Group North"
+          },
+          "commander": {
+            "zh": "勒布/屈希勒尔",
+            "en": "Leeb / Küchler"
+          },
+          "count": {
+            "zh": "重兵合围",
+            "en": "Siege ring"
+          },
+          "countBasis": {
+            "zh": "战史档案",
+            "en": "Archives"
+          },
+          "origin": {
+            "zh": "波罗的海方向",
+            "en": "Baltic sector"
+          },
+          "dest": {
+            "zh": "什利谢利堡",
+            "en": "Shlisselburg"
+          },
+          "color": "#4f555c",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "retireAt": 0.88,
+          "pts": [
+            [
+              0,
+              59.4,
+              29.5
+            ],
+            [
+              0.4,
+              59.82,
+              30.65
+            ],
+            [
+              0.85,
+              59.75,
+              30.8
+            ],
+            [
+              1,
+              59.2,
+              28.8
+            ]
+          ]
+        },
+        {
+          "id": "lg-ice",
+          "archetype": "ice-road-convoy",
+          "name": {
+            "zh": "生命之路冰上补给",
+            "en": "Ice Road Convoys"
+          },
+          "commander": {
+            "zh": "列宁格勒方面军",
+            "en": "Leningrad Front"
+          },
+          "count": {
+            "zh": "百万吨级粮弹输送",
+            "en": "Millions of rations"
+          },
+          "countBasis": {
+            "zh": "苏联档案",
+            "en": "Archives"
+          },
+          "origin": {
+            "zh": "拉多加东岸",
+            "en": "East Shore"
+          },
+          "dest": {
+            "zh": "列宁格勒",
+            "en": "Leningrad"
+          },
+          "color": "#2f6b7e",
+          "certainty": "confirmed",
+          "appearAt": 0.25,
+          "pts": [
+            [
+              0.25,
+              60.22,
+              31.68
+            ],
+            [
+              0.55,
+              60.08,
+              31.08
+            ],
+            [
+              0.85,
+              59.95,
+              30.38
+            ],
+            [
+              1,
+              59.95,
+              30.38
+            ]
+          ]
+        }
+      ]
+    },
+    "napoleon-invades-russia": {
+      "id": "napoleon-invades-russia",
+      "title": {
+        "zh": "拿破仑远征俄罗斯 · 焦土与寒冬",
+        "en": "Napoleon Invades Russia (1812)"
+      },
+      "era": {
+        "zh": "近世战争 · 焦土战略与撤退",
+        "en": "1812 · Scorched Earth & Winter"
+      },
+      "durationSec": 40,
+      "camera": [
+        55.2,
+        31.8,
+        2.55
+      ],
+      "spanLabel": {
+        "zh": "1812年6–12月",
+        "en": "1812年6–12月"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "gunpowder",
+        "sublayerName": {
+          "zh": "热武器·焦土战",
+          "en": "Scorched Earth"
+        },
+        "doctrine": {
+          "zh": "大军团纵深推进 vs 坚壁清野与寒冬撤退",
+          "en": "Deep column advance vs scorched-earth attrition"
+        },
+        "sequence": {
+          "zh": "强渡涅曼河 → 博罗季诺/空城莫斯科 → 冰雪溃退",
+          "en": "Neman crossing → Moscow ashes → winter retreat"
+        },
+        "fixtureNote": {
+          "zh": "补给拉长与严寒瓦解欧洲最强野战军",
+          "en": "Logistics and winter broke the Grande Armée"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "1812年6月",
+            "en": "June 1812"
+          },
+          "title": {
+            "zh": "大军团东渡",
+            "en": "Advance"
+          },
+          "caption": {
+            "zh": "约五十余万大军跨过涅曼河，俄军节节后撤实施焦土。",
+            "en": "Over 500,000 cross the Neman; Russia retreats and burns supplies."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "9月14日",
+            "en": "Moscow"
+          },
+          "title": {
+            "zh": "莫斯科大火",
+            "en": "Empty Moscow"
+          },
+          "caption": {
+            "zh": "法军进入已被疏散并起火的莫斯科，等不到沙皇议和。",
+            "en": "Napoleon finds Moscow evacuated and burning with no peace offer."
+          }
+        },
+        {
+          "t": 0.78,
+          "date": {
+            "zh": "11–12月",
+            "en": "Retreat"
+          },
+          "title": {
+            "zh": "寒冬大撤退",
+            "en": "Winter Rout"
+          },
+          "caption": {
+            "zh": "零下严寒、饥饿与哥萨克袭扰令大军团仅余数万生还。",
+            "en": "Frost, hunger, and Cossacks reduce the army to a fraction."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": 54.9,
+          "lon": 23.9,
+          "name": {
+            "zh": "涅曼河/考纳斯",
+            "en": "Neman"
+          }
+        },
+        {
+          "at": 0.25,
+          "lat": 54.78,
+          "lon": 32.05,
+          "name": {
+            "zh": "斯摩棱斯克",
+            "en": "Smolensk"
+          }
+        },
+        {
+          "at": 0.45,
+          "lat": 55.75,
+          "lon": 37.62,
+          "name": {
+            "zh": "莫斯科",
+            "en": "Moscow"
+          }
+        },
+        {
+          "at": 0.82,
+          "lat": 54.32,
+          "lon": 28.5,
+          "name": {
+            "zh": "别列津纳河",
+            "en": "Berezina"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "np-adv",
+          "archetype": "musket-line",
+          "name": {
+            "zh": "法军大军团（去程）",
+            "en": "Grande Armée Advance"
+          },
+          "commander": {
+            "zh": "拿破仑一世",
+            "en": "Napoleon I"
+          },
+          "count": {
+            "zh": "约 45–60 万",
+            "en": "c. 450k–600k"
+          },
+          "countBasis": {
+            "zh": "通说估算",
+            "en": "Consensus estimate"
+          },
+          "origin": {
+            "zh": "涅曼河",
+            "en": "Neman"
+          },
+          "dest": {
+            "zh": "莫斯科",
+            "en": "Moscow"
+          },
+          "color": "#3b5672",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "retireAt": 0.55,
+          "pts": [
+            [
+              0,
+              54.9,
+              23.9
+            ],
+            [
+              0.25,
+              54.78,
+              32.05
+            ],
+            [
+              0.48,
+              55.75,
+              37.62
+            ],
+            [
+              1,
+              55.75,
+              37.62
+            ]
+          ]
+        },
+        {
+          "id": "np-ret",
+          "archetype": "heavy-cavalry",
+          "name": {
+            "zh": "严冬撤退与哥萨克追击",
+            "en": "Winter Retreat"
+          },
+          "commander": {
+            "zh": "拿破仑 / 库图佐夫",
+            "en": "Napoleon / Kutuzov"
+          },
+          "count": {
+            "zh": "生还者不足十万",
+            "en": "< 100k survivors"
+          },
+          "countBasis": {
+            "zh": "米纳尔流图基线",
+            "en": "Historical tally"
+          },
+          "origin": {
+            "zh": "莫斯科",
+            "en": "Moscow"
+          },
+          "dest": {
+            "zh": "维尔纽斯",
+            "en": "Vilnius"
+          },
+          "color": "#a83e2c",
+          "certainty": "confirmed",
+          "appearAt": 0.5,
+          "pts": [
+            [
+              0.5,
+              55.75,
+              37.62
+            ],
+            [
+              0.78,
+              54.32,
+              28.5
+            ],
+            [
+              1,
+              54.68,
+              25.28
+            ]
+          ]
+        }
+      ]
+    },
+    "battle-of-isandlwana": {
+      "id": "battle-of-isandlwana",
+      "title": {
+        "zh": "伊散德尔瓦纳 · 祖鲁牛角阵",
+        "en": "Battle of Isandlwana (1879)"
+      },
+      "era": {
+        "zh": "非洲反殖民 · 牛角阵包抄",
+        "en": "Africa · Zulu Horns vs Rifles"
+      },
+      "durationSec": 40,
+      "camera": [
+        -28.36,
+        30.65,
+        5.2
+      ],
+      "spanLabel": {
+        "zh": "1879年1月22日",
+        "en": "1879年1月22日"
+      },
+      "weaponry": {
+        "memorial": false,
+        "sublayer": "cold",
+        "sublayerName": {
+          "zh": "冷兵器·牛角阵",
+          "en": "Zulu Impi"
+        },
+        "doctrine": {
+          "zh": "祖鲁“胸阵+双角”高速包抄 vs 英军后装步枪线",
+          "en": "Zulu Horns of the Buffalo vs British rifle line"
+        },
+        "sequence": {
+          "zh": "山谷隐蔽接敌 → 双角高速合围 → 突破步枪防线",
+          "en": "Hidden approach → horns envelop → close quarters"
+        },
+        "fixtureNote": {
+          "zh": "非洲冷兵器击破现代步枪纵队的著名战役",
+          "en": "Landmark African victory over a modern rifle column"
+        }
+      },
+      "chapters": [
+        {
+          "t": 0,
+          "date": {
+            "zh": "黎明潜行",
+            "en": "Approach"
+          },
+          "title": {
+            "zh": "两翼展开",
+            "en": "Horns Deploy"
+          },
+          "caption": {
+            "zh": "两万祖鲁伊姆皮战士依托丘陵隐蔽展开牛角阵。",
+            "en": "20,000 Zulu warriors quietly form the buffalo horns."
+          }
+        },
+        {
+          "t": 0.45,
+          "date": {
+            "zh": "正午合围",
+            "en": "Encirclement"
+          },
+          "title": {
+            "zh": "牛角收拢",
+            "en": "Double Envelopment"
+          },
+          "caption": {
+            "zh": "“胸阵”承受英军排枪火力，“左右双角”疾速绕后。",
+            "en": "Chest pins the firing line while left and right horns encircle."
+          }
+        },
+        {
+          "t": 0.82,
+          "date": {
+            "zh": "日偏西",
+            "en": "Overrun"
+          },
+          "title": {
+            "zh": "营地失守",
+            "en": "Line Broken"
+          },
+          "caption": {
+            "zh": "近战短矛突入弹药告罄的英军散兵线。",
+            "en": "Short stabbing spears overwhelm the thinning rifle line."
+          }
+        }
+      ],
+      "waypoints": [
+        {
+          "at": 0,
+          "lat": -28.36,
+          "lon": 30.65,
+          "name": {
+            "zh": "伊散德尔瓦纳营",
+            "en": "Isandlwana"
+          }
+        },
+        {
+          "at": 0.3,
+          "lat": -28.33,
+          "lon": 30.71,
+          "name": {
+            "zh": "祖鲁隐蔽谷地",
+            "en": "Ngwebeni Valley"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "zl-n",
+          "archetype": "zulu-impi",
+          "name": {
+            "zh": "祖鲁右角与胸阵",
+            "en": "Zulu Right Horn & Chest"
+          },
+          "commander": {
+            "zh": "恩钦格瓦约",
+            "en": "Ntshingwayo"
+          },
+          "count": {
+            "zh": "约 20,000 战士",
+            "en": "c. 20,000 impis"
+          },
+          "countBasis": {
+            "zh": "英军战史与口述",
+            "en": "Records & oral history"
+          },
+          "origin": {
+            "zh": "恩格韦贝尼",
+            "en": "Ngwebeni"
+          },
+          "dest": {
+            "zh": "英军营地",
+            "en": "British camp"
+          },
+          "color": "#8c3f2b",
+          "certainty": "probable",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              -28.32,
+              30.72
+            ],
+            [
+              0.45,
+              -28.31,
+              30.63
+            ],
+            [
+              0.88,
+              -28.36,
+              30.65
+            ],
+            [
+              1,
+              -28.36,
+              30.65
+            ]
+          ]
+        },
+        {
+          "id": "zl-s",
+          "archetype": "zulu-impi",
+          "name": {
+            "zh": "祖鲁左角包抄",
+            "en": "Zulu Left Horn"
+          },
+          "commander": {
+            "zh": "马武梅恩瓜纳",
+            "en": "Mavumengwana"
+          },
+          "count": {
+            "zh": "高速轻步兵翼",
+            "en": "Fast flanking horn"
+          },
+          "countBasis": {
+            "zh": "战史估算",
+            "en": "Estimate"
+          },
+          "origin": {
+            "zh": "东侧丘陵",
+            "en": "East ridge"
+          },
+          "dest": {
+            "zh": "南翼退路",
+            "en": "South flank"
+          },
+          "color": "#b06a2c",
+          "certainty": "probable",
+          "appearAt": 0.08,
+          "pts": [
+            [
+              0.08,
+              -28.35,
+              30.73
+            ],
+            [
+              0.5,
+              -28.41,
+              30.67
+            ],
+            [
+              0.9,
+              -28.36,
+              30.64
+            ],
+            [
+              1,
+              -28.36,
+              30.64
+            ]
+          ]
+        },
+        {
+          "id": "zl-br",
+          "archetype": "breech-rifle-line",
+          "name": {
+            "zh": "英军第24团营地",
+            "en": "British Column"
+          },
+          "commander": {
+            "zh": "普莱恩/邓福德",
+            "en": "Pulleine / Durnford"
+          },
+          "count": {
+            "zh": "约 1,700 人",
+            "en": "c. 1,700"
+          },
+          "countBasis": {
+            "zh": "英军档案",
+            "en": "British records"
+          },
+          "origin": {
+            "zh": "罗克渡口",
+            "en": "Rorke's Drift"
+          },
+          "dest": {
+            "zh": "伊散德尔瓦纳",
+            "en": "Isandlwana"
+          },
+          "color": "#3b5672",
+          "certainty": "confirmed",
+          "appearAt": 0,
+          "pts": [
+            [
+              0,
+              -28.36,
+              30.64
+            ],
+            [
+              0.5,
+              -28.36,
+              30.65
+            ],
+            [
+              1,
+              -28.36,
+              30.65
             ]
           ]
         }
