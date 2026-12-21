@@ -33,6 +33,7 @@
 .sp-tab.active { background: #a83e2c; border-color: #a83e2c; color: #fbf4e6; font-weight: 600; }
 .sp-chip.active { background: rgba(168,62,44,0.12); border-color: #a83e2c; color: #7e281a; font-weight: 600; }
 .sp-btn:hover, .sp-chip:hover { border-color: #a83e2c; color: #8c301f; }
+.sp-btn.playing { background: #a83e2c; border-color: #a83e2c; color: #fbf4e6; font-weight: 600; }
 .sp-close { margin-left: auto; padding: 1px 7px; font-size: 14px; line-height: 1.2; flex: 0 0 auto; }
 .sp-chips { margin-top: 5px; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
 .sp-chips::-webkit-scrollbar { display: none; }
@@ -123,9 +124,55 @@
     datasetId: "paper-westward",
     data: null,
     host: null,
+    playing: false,
+    _playTimer: null,
+    _lastYear: null,
     _bar: null,
 
     _tr(o) { return o ? (this.lang === "zh" ? o.zh : (o.en || o.zh)) : ""; },
+
+    _statText(ds, curY) {
+      const zh = this.lang === "zh";
+      return `${fmtY(ds.from, zh)}–${fmtY(ds.to, zh)} · ${zh ? "当前" : "Now"} ${fmtY(curY, zh)}`;
+    },
+
+    _stopPlay(refreshBtn) {
+      this.playing = false;
+      if (this._playTimer) { clearInterval(this._playTimer); this._playTimer = null; }
+      if (refreshBtn && this._bar) {
+        const pb = this._bar.querySelector('[data-sp-act="play"]');
+        if (pb) { pb.classList.remove("playing"); pb.textContent = this.lang === "zh" ? "演进" : "Play"; }
+      }
+    },
+
+    togglePlay() {
+      if (!this.data || !this.host || !this.host.setYear) return;
+      if (this.playing) { this._stopPlay(true); return; }
+      const ds = this.data.datasets.find((d) => d.id === this.datasetId);
+      if (!ds) return;
+      if (this.host.map && this.host.map.reduceMotion) {
+        this.host.setYear(ds.to);
+        this._renderUI();
+        return;
+      }
+      const curY = (this.host.state && this.host.state.year) || ds.from;
+      const startY = curY >= ds.from && curY < ds.to ? curY : ds.from;
+      const span = Math.max(1, ds.to - startY);
+      const t0 = performance.now();
+      const dur = Math.max(4000, Math.min(9000, 9000 * (span / Math.max(1, ds.to - ds.from))));
+      this.playing = true;
+      this.host.setYear(startY);
+      const pb = this._bar && this._bar.querySelector('[data-sp-act="play"]');
+      if (pb) { pb.classList.add("playing"); pb.textContent = this.lang === "zh" ? "暂停" : "Pause"; }
+      this._playTimer = setInterval(() => {
+        if (!this.active || !this.playing) { this._stopPlay(true); return; }
+        const u = Math.min(1, (performance.now() - t0) / dur);
+        const y = Math.round(startY + span * u);
+        this.host.setYear(y);
+        if (this.host.map) this.host.map._fxDirty = true;
+        if (u >= 1) this._stopPlay(true);
+      }, 66);
+    },
 
     setLang(lang) {
       this.lang = lang || "zh";
@@ -151,7 +198,9 @@
     },
 
     close() {
+      this._stopPlay(false);
       this.active = false;
+      this._lastYear = null;
       const btn = document.getElementById("tl-spatial-btn");
       if (btn) btn.setAttribute("aria-expanded", "false");
       if (this._bar) this._bar.hidden = true;
@@ -160,6 +209,7 @@
 
     select(id, jumpYear) {
       if (!this.data) return;
+      this._stopPlay(false);
       const ds = this.data.datasets.find((d) => d.id === id) || this.data.datasets[0];
       if (!ds) return;
       this.datasetId = ds.id;
@@ -188,12 +238,18 @@
       const zh = this.lang === "zh";
       const ds = this.data.datasets.find((d) => d.id === this.datasetId) || this.data.datasets[0];
       const curY = (this.host && this.host.state && this.host.state.year) || ds.to;
+      if (this._bar && !this._bar.hidden && curY !== this._lastYear) {
+        const stEl = this._bar.querySelector(".sp-stat");
+        if (stEl) stEl.textContent = this._statText(ds, curY);
+        this._lastYear = curY;
+      }
       const chips = this.data.datasets.filter((d) => d.form === this.form);
       this._bar.innerHTML = `
         <div class="sp-row">
           <div class="sp-tabs">
             ${this.data.forms.map((f) => `<button type="button" class="sp-tab${f.id === this.form ? " active" : ""}" data-sp-form="${f.id}">${zh ? f.zh : f.en}</button>`).join("")}
           </div>
+          <button type="button" class="sp-btn${this.playing ? " playing" : ""}" data-sp-act="play">${this.playing ? (zh ? "暂停" : "Pause") : (zh ? "演进" : "Play")}</button>
           <button type="button" class="sp-btn" data-sp-act="full">${zh ? "全期" : "Full"}</button>
           <button type="button" class="sp-btn" data-sp-act="mid">${zh ? "中段" : "Mid"}</button>
           <button type="button" class="sp-btn sp-close" data-sp-act="close" aria-label="${zh ? "关闭" : "Close"}">×</button>
@@ -203,8 +259,9 @@
         </div>
         <div class="sp-meta">
           <span class="sp-sum">${this._tr(ds.summary)}</span>
-          <span class="sp-stat">${fmtY(ds.from, zh)}–${fmtY(ds.to, zh)} · ${zh ? "当前" : "Now"} ${fmtY(curY, zh)}</span>
+          <span class="sp-stat">${this._statText(ds, curY)}</span>
         </div>`;
+      this._lastYear = curY;
       this._bar.querySelectorAll("[data-sp-form]").forEach((b) => {
         b.onclick = () => {
           const first = this.data.datasets.find((d) => d.form === b.dataset.spForm);
@@ -214,12 +271,15 @@
       this._bar.querySelectorAll("[data-sp-id]").forEach((b) => {
         b.onclick = () => this.select(b.dataset.spId, true);
       });
+      this._bar.querySelector('[data-sp-act="play"]').onclick = () => this.togglePlay();
       this._bar.querySelector('[data-sp-act="close"]').onclick = () => this.close();
       this._bar.querySelector('[data-sp-act="full"]').onclick = () => {
+        this._stopPlay(true);
         if (this.host && this.host.setYear) this.host.setYear(ds.to);
         this._renderUI();
       };
       this._bar.querySelector('[data-sp-act="mid"]').onclick = () => {
+        this._stopPlay(true);
         if (this.host && this.host.setYear) this.host.setYear(Math.round((ds.from + ds.to) / 2));
         this._renderUI();
       };
@@ -231,6 +291,11 @@
       if (!ds) return;
       const zh = this.lang === "zh";
       const curY = (this.host && this.host.state && this.host.state.year) || ds.to;
+      if (this._bar && !this._bar.hidden && curY !== this._lastYear) {
+        const stEl = this._bar.querySelector(".sp-stat");
+        if (stEl) stEl.textContent = this._statText(ds, curY);
+        this._lastYear = curY;
+      }
       const reduce = !!map.reduceMotion;
       const p = ts / 1000;
       const placed = [];

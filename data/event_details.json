@@ -747,6 +747,77 @@
       }
     ]
   },
+  "battle-of-red-cliffs": {
+    "title": {
+      "zh": "赤壁之战",
+      "en": "Battle of Red Cliffs"
+    },
+    "date": {
+      "iso": "0208",
+      "zh": "208年冬",
+      "en": "Winter 208 CE"
+    },
+    "place": {
+      "zh": "中国湖北 · 赤壁与乌林（长江中游）",
+      "en": "Red Cliffs & Wulin, Middle Yangtze, China",
+      "lat": 29.88,
+      "lon": 113.62
+    },
+    "actors": [
+      {
+        "zh": "孙权（江东）",
+        "en": "Sun Quan (Jiangdong)"
+      },
+      {
+        "zh": "刘备（荆州联军）",
+        "en": "Liu Bei (Allied force)"
+      },
+      {
+        "zh": "曹操（北方曹军）",
+        "en": "Cao Cao (Northern army)"
+      }
+    ],
+    "background": {
+      "zh": "公元208年，曹操统一北方后挥师南下吞并荆州，意欲顺长江一举消灭孙权并统一全国。面对兵力悬殊，刘备与孙权结成联盟，依托长江天险与水师优势在赤壁一带迎敌。",
+      "en": "In 208 CE, after consolidating northern China, Cao Cao marched south to seize Jingzhou and unite the empire across the Yangtze. Outnumbered, Sun Quan and Liu Bei forged an alliance relying on riverine naval strength near Red Cliffs."
+    },
+    "course": {
+      "zh": "曹军北方士卒不习水战且军中疫病蔓延，曹操遂将舰船首尾相连以求稳固。孙刘联军主帅周瑜采纳黄盖火攻之计，黄盖伪称投降，乘东南风率灌油蒙冲火船疾冲乌林北岸曹营，引燃连环船队并蔓延至岸上营垒，联军随即水陆夹击。",
+      "en": "Plagued by seasickness and disease, Cao Cao chained his warships together along the northern bank at Wulin. Zhou Yu adopted Huang Gai's fire-ship ruse: sailing under a false flag of surrender with a southeast wind, oil-laden boats ignited the linked hulls and shore camp before allied forces swept across the river."
+    },
+    "outcome": {
+      "zh": "曹军惨败北撤，经华容道退守江陵与北方，此后无力再发动同等规模的渡江南征。刘备借机据有荆州南部并西取益州，孙权巩固江东，魏蜀吴三国鼎立格局由此奠定。",
+      "en": "Cao Cao retreated north through the Huarong marshes and lost the chance to reunify China in one campaign. Liu Bei expanded into southern Jingzhou and Sichuan, Sun Quan secured Jiangdong, and the balance of power hardened into the Three Kingdoms."
+    },
+    "why": {
+      "zh": "赤壁之战以弱胜强，是中国古代江河水战与火攻战术的典范，直接塑造了汉末以降近四百年的南北分立与政治版图。",
+      "en": "A classic triumph of riverine naval tactics and fire-ships over numerical superiority, Red Cliffs reshaped Chinese political geography for centuries."
+    },
+    "chain": [
+      "fall-of-the-han"
+    ],
+    "theatre": null,
+    "trigger": {
+      "countries": [
+        "CN"
+      ],
+      "year": 208,
+      "priority": 90
+    },
+    "verification": "verified",
+    "sources": [
+      {
+        "label": "Britannica — Battle of Chibi",
+        "url": "https://www.britannica.com/event/Battle-of-Chibi",
+        "tier": "encyclopedic"
+      },
+      {
+        "label": "Wikipedia — Battle of Red Cliffs",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Red_Cliffs",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "battle-of-shanghai": {
     "title": {
       "zh": "淞沪会战",
@@ -3512,6 +3583,69 @@
       }
     ]
   },
+  "great-zimbabwe": {
+    "title": {
+      "zh": "大津巴布韦",
+      "en": "Great Zimbabwe"
+    },
+    "date": {
+      "zh": "约1250–1450年",
+      "en": "c. 1250–1450 CE"
+    },
+    "place": {
+      "zh": "津巴布韦马斯温戈省",
+      "en": "Masvingo Province, Zimbabwe",
+      "lat": -20.27,
+      "lon": 30.93
+    },
+    "actors": [
+      {
+        "zh": "绍纳人",
+        "en": "Shona people"
+      },
+      {
+        "zh": "斯瓦希里沿海城邦",
+        "en": "Swahili coastal city-states"
+      },
+      {
+        "zh": "印度洋贸易网",
+        "en": "Indian Ocean trade network"
+      }
+    ],
+    "summary": {
+      "zh": "南部非洲绍纳人修建不使用灰浆的花岗岩巨石城墙与锥形石塔，依托黄金、象牙与印度洋海贸成为中世纪非洲最具代表性的内陆王都之一。",
+      "en": "Shona builders raised massive mortarless granite walls and a distinctive conical tower at Great Zimbabwe. Anchored in gold, ivory and Indian Ocean trade, it became one of medieval Africa's preeminent inland capitals."
+    },
+    "background": {
+      "zh": "公元11世纪起，津巴布韦高原的畜牧农业与金矿开采日渐兴盛，经赞比西河与林波波河谷连接印度洋沿岸基尔瓦与索法拉等港口。",
+      "en": "From the eleventh century, cattle herding and gold mining expanded across the Zimbabwean plateau, linking inland chiefdoms to Swahili ports such as Kilwa and Sofala on the Indian Ocean."
+    },
+    "course": {
+      "zh": "13–15世纪鼎盛期，当地工匠将规整花岗岩石块干砌成高达11米的弧形大围墙与山顶卫城，遗址出土的中国青瓷、波斯釉陶与阿拉伯玻璃珠见证了远距离贸易。",
+      "en": "During its peak between the thirteenth and fifteenth centuries, masons fitted dressed granite blocks without mortar into curved walls up to 11 metres high and a solid conical tower. Excavated Chinese celadon, Persian glazed wares and glass beads confirm global maritime ties."
+    },
+    "outcome": {
+      "zh": "15世纪中叶后因贸易重心北移及区域资源变化逐渐衰落，权力转向穆塔帕与托尔瓦等新王国；近代其石构遗产成为津巴布韦国家象征。",
+      "en": "After the mid-fifteenth century shifting trade routes and local resource pressures led to its gradual decline in favour of states such as Mutapa and Torwa; the monument remains a powerful emblem of Zimbabwean heritage."
+    },
+    "why": {
+      "zh": "大津巴布韦以确凿考古证据驳斥了殖民时期对其起源的偏见，证明撒哈拉以南非洲同样孕育了高超的石构工程与跨洋商贸国家。",
+      "en": "Great Zimbabwe provides decisive archaeological proof refuting colonial myths about African origins, showcasing indigenous monumental masonry integrated into the medieval Indian Ocean economy."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Great Zimbabwe National Monument",
+        "url": "https://whc.unesco.org/en/list/364/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Great Zimbabwe",
+        "url": "https://www.britannica.com/place/Great-Zimbabwe",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "greek-war-of-independence": {
     "title": {
       "zh": "希腊独立战争",
@@ -3640,6 +3774,73 @@
       {
         "label": "Britannica — printing",
         "url": "https://www.britannica.com/technology/printing-publishing",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
+  "hagia-sophia": {
+    "title": {
+      "zh": "圣索菲亚大教堂",
+      "en": "Hagia Sophia"
+    },
+    "date": {
+      "zh": "537年",
+      "en": "537 CE"
+    },
+    "place": {
+      "zh": "土耳其伊斯坦布尔（君士坦丁堡）",
+      "en": "Istanbul (Constantinople), Türkiye",
+      "lat": 41.01,
+      "lon": 28.98
+    },
+    "actors": [
+      {
+        "zh": "拜占庭帝国",
+        "en": "Byzantine Empire"
+      },
+      {
+        "zh": "查士丁尼一世",
+        "en": "Justinian I"
+      },
+      {
+        "zh": "特拉勒斯的安提米乌斯",
+        "en": "Anthemius of Tralles"
+      },
+      {
+        "zh": "米利都的伊西多尔",
+        "en": "Isidore of Miletus"
+      }
+    ],
+    "summary": {
+      "zh": "查士丁尼一世在尼卡暴动烧毁旧堂后，延请学者与建筑师历时五年建成圣索菲亚大教堂；其帆拱巨型穹顶与金色马赛克定义了拜占庭建筑巅峰。",
+      "en": "Following the Nika riots, Justinian I commissioned scholars and engineers to complete Hagia Sophia in just five years. Its pendentive dome and luminous golden mosaics defined the summit of Byzantine architecture."
+    },
+    "background": {
+      "zh": "532年君士坦丁堡爆发尼卡暴动，皇家广场与旧圣索菲亚教堂被焚毁。平定暴动后，查士丁尼急需一座超越罗马旧都规模的教堂来重塑皇权合法性。",
+      "en": "The Nika riots of 532 destroyed the earlier basilica beside the imperial palace. After suppressing the uprising, Justinian sought an unprecedented monument to reassert imperial prestige and Christian orthodoxy."
+    },
+    "course": {
+      "zh": "安提米乌斯与伊西多尔用四个巨大帆拱将圆形主穹顶承托于方形基座之上，并在穹顶底部开设四十扇采光高窗，使石砌穹顶在视觉上仿佛悬浮于光带之中。537年12月教堂祝圣落成。",
+      "en": "Anthemius and Isidore set a massive brick dome onto four spherical pendentives above a vast nave, ringing its base with forty clerestory windows so the vault appeared suspended on light. The church was dedicated in December 537."
+    },
+    "outcome": {
+      "zh": "它作为东正教母堂屹立近千年，并深刻影响此后东欧教堂与奥斯曼清真寺设计；1453年后改为清真寺，近代曾设博物馆，现复为清真寺。",
+      "en": "For nearly a millennium it served as the cathedral of Eastern Orthodoxy, shaping both Orthodox churches and later Ottoman mosques; converted to a mosque after 1453, it became a museum in the twentieth century and was later reverted to a mosque."
+    },
+    "why": {
+      "zh": "圣索菲亚是几何学、砖石力学与帝国礼仪融合的工程奇迹，也是欧亚宗教与建筑传统交叠千年的活化石。",
+      "en": "Hagia Sophia unites geometry, masonry engineering and imperial ceremony, standing as a layered witness to overlapping Christian and Islamic architectural traditions across Eurasia."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Historic Areas of Istanbul",
+        "url": "https://whc.unesco.org/en/list/356/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Hagia Sophia",
+        "url": "https://www.britannica.com/topic/Hagia-Sophia",
         "tier": "encyclopedic"
       }
     ]
@@ -4051,6 +4252,69 @@
       }
     ]
   },
+  "inca-empire": {
+    "title": {
+      "zh": "印加帝国",
+      "en": "Inca Empire"
+    },
+    "date": {
+      "zh": "约1438年",
+      "en": "c. 1438 CE"
+    },
+    "place": {
+      "zh": "秘鲁库斯科与安第斯山脉",
+      "en": "Cusco and the Andes, Peru",
+      "lat": -13.52,
+      "lon": -71.97
+    },
+    "actors": [
+      {
+        "zh": "印加帝国",
+        "en": "Inca Empire"
+      },
+      {
+        "zh": "帕查库蒂",
+        "en": "Pachacuti"
+      },
+      {
+        "zh": "图帕克·印加·尤潘基",
+        "en": "Topa Inca Yupanqui"
+      }
+    ],
+    "summary": {
+      "zh": "1438年前后帕查库蒂击败昌卡人并改建库斯科，开启印加帝国高速扩张；凭梯田、驿道网与结绳记事，建立起前哥伦布时期美洲版图最大的帝国。",
+      "en": "Around 1438 Pachacuti defeated the Chanka and rebuilt Cusco, launching the rapid expansion of Tawantinsuyu. Through terraces, a vast road system and quipu records, the Inca built the largest empire in the pre-Columbian Americas."
+    },
+    "background": {
+      "zh": "安第斯高地此前已有查文、莫切、蒂亚瓦纳科与瓦里等文明积累了石构、梯田与垂直生态农业经验。15世纪初库斯科仍只是众多山地小国之一。",
+      "en": "Earlier Andean societies—from Chavín and Moche to Tiwanaku and Wari—had pioneered stone masonry, terracing and vertical ecological farming. In the early fifteenth century Cusco was still one regional polity among many."
+    },
+    "course": {
+      "zh": "帕查库蒂及其继任者通过军事征服与联姻整合海岸与高地部落，修筑贯通南北数千公里的印加古道与悬索桥，以马丘比丘等山地建筑展现精密干砌石艺，并用奇普结绳管理税收与仓储。",
+      "en": "Pachacuti and his successors integrated coastal and highland groups through conquest and alliance, building thousands of kilometres of stone roads and suspension bridges, precision dry-stone citadels such as Machu Picchu, and quipu accounting for labour tribute and granaries."
+    },
+    "outcome": {
+      "zh": "帝国鼎盛时涵盖今秘鲁、厄瓜多尔、玻利维亚及智利、阿根廷部分地区。1532年内战与天花削弱国力后，西班牙征服者皮萨罗迅速瓦解中央政权。",
+      "en": "At its height the empire stretched across modern Peru, Ecuador and Bolivia into Chile and Argentina. Weakened by civil war and Old World epidemics, its central leadership fell rapidly to Francisco Pizarro in 1532–1533."
+    },
+    "why": {
+      "zh": "印加帝国证明在没有文字与轮式车辆的高山环境下，仍可依托劳役税制、驿道网与梯田生态实现跨气候带治理。",
+      "en": "The Inca state proves that complex trans-Andean administration could operate without alphabetic writing or wheeled transport through labour tribute, road logistics and high-altitude ecological engineering."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Historic Sanctuary of Machu Picchu",
+        "url": "https://whc.unesco.org/en/list/274/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Inca",
+        "url": "https://www.britannica.com/topic/Inca",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "india-pakistan-nuclear-tests": {
     "title": {
       "zh": "印巴核试验",
@@ -4249,6 +4513,69 @@
       {
         "label": "Wikipedia — Proclamation of Indonesian Independence",
         "url": "https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
+  "indus-civilization": {
+    "title": {
+      "zh": "印度河文明兴起",
+      "en": "Indus Civilization"
+    },
+    "date": {
+      "zh": "约前3000–前1900年",
+      "en": "c. 3000–1900 BCE"
+    },
+    "place": {
+      "zh": "今巴基斯坦与印度西北部",
+      "en": "Modern Pakistan and northwest India",
+      "lat": 27.32,
+      "lon": 68.14
+    },
+    "actors": [
+      {
+        "zh": "哈拉帕文化",
+        "en": "Harappan Civilization"
+      },
+      {
+        "zh": "摩亨佐-达罗",
+        "en": "Mohenjo-daro"
+      },
+      {
+        "zh": "哈拉帕城址",
+        "en": "Harappa"
+      }
+    ],
+    "summary": {
+      "zh": "印度河流域兴起与古埃及、美索不达米亚并列的青铜时代早期城市文明，以标准烧砖、网格街道、地下排水网及大浴池闻名，却至今未见宏大王陵。",
+      "en": "The Indus Valley (Harappan) Civilization emerged alongside Egypt and Mesopotamia as a major Bronze Age urban culture distinguished by standardized baked bricks, grid streets, covered drainage and the Great Bath."
+    },
+    "background": {
+      "zh": "自公元前7000年前后梅赫尔格尔农耕村落起，南亚西北部居民逐渐驯化麦类与瘤牛，并依托印度河冲积平原与两河流域、波斯湾展开贸易。",
+      "en": "From Neolithic farming villages such as Mehrgarh around 7000 BCE, communities domesticated grains and zebu cattle across the Indus floodplain and built exchange links toward the Persian Gulf and Mesopotamia."
+    },
+    "course": {
+      "zh": "成熟期（约前2600–前1900年）形成摩亨佐-达罗、哈拉帕与洛塔尔等规划城市，统一砝码与印章制度，修建防潮下水道和公共浴池，并通过海陆商路输出棉织品、珠饰与铜器。",
+      "en": "During the Mature Harappan phase (c. 2600–1900 BCE), planned centres like Mohenjo-daro, Harappa and Lothal used uniform weights, carved seals, covered brick drains and public bathing complexes while trading cotton textiles, beads and copper by land and sea."
+    },
+    "outcome": {
+      "zh": "公元前1900年后河道变迁、季风减弱与贸易萎缩促使大型城市陆续去城市化，人口东迁；其未破译的印章文字仍是考古学重大谜题。",
+      "en": "After 1900 BCE shifting river courses, drier monsoons and contracting trade drove gradual de-urbanization and eastward migration; the Indus script remains undeciphered."
+    },
+    "why": {
+      "zh": "印度河文明挑战了“早期城市必以神王巨墓为核心”的单一叙事，展现了高度均质化的公共卫生与市政规划传统。",
+      "en": "The Indus Civilization challenges the assumption that early urbanism always centred on monumental royal tombs, highlighting collective sanitation and standardized civic planning."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Indus Civilization",
+        "url": "https://www.britannica.com/topic/Indus-civilization",
         "tier": "encyclopedic"
       }
     ]
@@ -4648,6 +4975,73 @@
       {
         "label": "Wikipedia — Surrender of Japan",
         "url": "https://en.wikipedia.org/wiki/Surrender_of_Japan",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
+  "khmer-empire": {
+    "title": {
+      "zh": "吴哥王朝",
+      "en": "Khmer Empire"
+    },
+    "date": {
+      "zh": "802年",
+      "en": "802 CE"
+    },
+    "place": {
+      "zh": "柬埔寨暹粒吴哥",
+      "en": "Angkor, Siem Reap, Cambodia",
+      "lat": 13.41,
+      "lon": 103.87
+    },
+    "actors": [
+      {
+        "zh": "高棉帝国",
+        "en": "Khmer Empire"
+      },
+      {
+        "zh": "阇耶跋摩二世",
+        "en": "Jayavarman II"
+      },
+      {
+        "zh": "苏利耶跋摩二世",
+        "en": "Suryavarman II"
+      },
+      {
+        "zh": "阇耶跋摩七世",
+        "en": "Jayavarman VII"
+      }
+    ],
+    "summary": {
+      "zh": "802年阇耶跋摩二世在荔枝山加冕称王，建立以吴哥为核心的高棉帝国；随后数百年间修建庞大水利系统与吴哥窟等石构神庙，成为中南半岛最具影响力的古文明之一。",
+      "en": "In 802 CE Jayavarman II consecrated himself monarch on Phnom Kulen, founding the Angkor-centred Khmer Empire. Over subsequent centuries its hydraulic network and monumental stone temples such as Angkor Wat shaped mainland Southeast Asia."
+    },
+    "background": {
+      "zh": "此前扶南与真腊诸部围绕湄公河与洞里萨湖平原各自兴衰，印度传入的婆罗门教、佛教礼仪与梵文王权观念已与本土水利农业深度融合。",
+      "en": "Earlier polities such as Funan and Chenla rose and fractured across the Mekong and Tonle Sap plains, blending Indic Brahmanical and Buddhist kingship traditions with local wet-rice agriculture."
+    },
+    "course": {
+      "zh": "阇耶跋摩二世宣布摆脱爪哇影响并确立神王仪式。此后历代国王在吴哥兴建巨大蓄水池（巴莱）、护城河与寺庙山，12世纪建成吴哥窟，13世纪营建吴哥通城与巴戎寺。",
+      "en": "Jayavarman II declared independence from Java and instituted the devaraja cult. Successive kings engineered vast baray reservoirs, moats and temple-mountains, culminating in Angkor Wat in the twelfth century and Angkor Thom under Jayavarman VII."
+    },
+    "outcome": {
+      "zh": "帝国在12–13世纪疆域横跨今柬埔寨、泰国、老挝与越南南部。15世纪后因战争、贸易中心转向沿海及气候波动导致水利失修，都城逐渐南迁。",
+      "en": "At its twelfth-to-thirteenth-century peak the empire spanned much of modern Cambodia, Thailand, Laos and southern Vietnam. From the fifteenth century, warfare, maritime trade shifts and climate stress weakened its hydraulic system and pushed the capital south."
+    },
+    "why": {
+      "zh": "吴哥王朝表明热带季风文明能够靠精密的水利工程与宗教动员维持超大规模都城，也警示生态与气候波动对复杂基础设施的冲击。",
+      "en": "Angkor demonstrates how a monsoon civilization sustained a vast metropolis through hydraulic engineering and ritual mobilization, while illustrating the vulnerability of complex infrastructure to climatic and political shocks."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Angkor",
+        "url": "https://whc.unesco.org/en/list/668/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Khmer Empire",
+        "url": "https://www.britannica.com/topic/Khmer-empire",
         "tier": "encyclopedic"
       }
     ]
@@ -5589,6 +5983,65 @@
       {
         "label": "Wikipedia — 1985 Mexico City earthquake",
         "url": "https://en.wikipedia.org/wiki/1985_Mexico_City_earthquake",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
+  "moai-of-rapa-nui": {
+    "title": {
+      "zh": "复活节岛石像",
+      "en": "Moai of Rapa Nui"
+    },
+    "date": {
+      "zh": "约1200–1500年",
+      "en": "c. 1200–1500 CE"
+    },
+    "place": {
+      "zh": "智利拉帕努伊（复活节岛）",
+      "en": "Rapa Nui (Easter Island), Chile",
+      "lat": -27.1,
+      "lon": -109.35
+    },
+    "actors": [
+      {
+        "zh": "拉帕努伊人",
+        "en": "Rapa Nui people"
+      },
+      {
+        "zh": "波利尼西亚航海者",
+        "en": "Polynesian voyagers"
+      }
+    ],
+    "summary": {
+      "zh": "波利尼西亚定居者在地球最孤立的火山岛之一拉帕努伊雕凿近千尊巨型火山凝灰岩石像（摩艾），沿海岸石台竖立以奉祀祖先并凝聚氏族认同。",
+      "en": "On one of the most isolated inhabited islands on Earth, Polynesian settlers carved nearly a thousand monumental volcanic-tuff moai statues and raised them on coastal basalt ahu platforms to honour ancestors and anchor clan identity."
+    },
+    "background": {
+      "zh": "波利尼西亚航海者约在1200年前后抵达拉帕努伊并带来薯类、鸡与香蕉等作物。岛屿面积有限且缺乏金属工具，全部石像均以玄武岩凿子手工雕凿。",
+      "en": "Polynesian navigators settled Rapa Nui around 1200 CE, bringing crops and livestock. With no metal tools and limited landmass, islanders quarried and shaped colossal monoliths using basalt adzes."
+    },
+    "course": {
+      "zh": "大部分摩艾采自拉诺拉拉库火山口，完成后经坡道与绳索等协作方式搬运至全岛各地的沿海石台，部分石像顶部还加置红渣石发髻（普卡奥），面向村落以守护后人。",
+      "en": "Most moai were carved in the Rano Raraku quarry and moved across the island by coordinated human effort using ropes and earthen tracks before being erected on coastal ahu platforms, some crowned with red scoria pukao topknots facing inland villages."
+    },
+    "outcome": {
+      "zh": "约17世纪起石像建造逐渐让位于鸟人崇拜。19世纪欧洲接触、疾病与奴隶掠夺令岛民人口骤减，近代拉帕努伊文化得以延续，遗址列为世界遗产。",
+      "en": "By the seventeenth century statue-building gave way to the Birdman ceremonial order. Nineteenth-century contact, epidemics and slave raids devastated the population, though Rapa Nui heritage endures today within a UNESCO World Heritage park."
+    },
+    "why": {
+      "zh": "现代考古已修正过去单一的“自我毁灭”叙事，转而强调拉帕努伊人在极端孤立环境下惊人的工程协作与生态适应力，以及外来冲击的决定性作用。",
+      "en": "Modern archaeology revises simplistic 'ecocide' myths, emphasizing remarkable communal engineering and resource stewardship under extreme isolation alongside the severe impact of nineteenth-century external contact."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Rapa Nui National Park",
+        "url": "https://whc.unesco.org/en/list/715/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Easter Island",
+        "url": "https://www.britannica.com/place/Easter-Island",
         "tier": "encyclopedic"
       }
     ]
@@ -7147,6 +7600,69 @@
       }
     ]
   },
+  "roman-empire": {
+    "title": {
+      "zh": "罗马帝国建立",
+      "en": "Roman Empire"
+    },
+    "date": {
+      "zh": "公元前27年",
+      "en": "27 BCE"
+    },
+    "place": {
+      "zh": "意大利罗马",
+      "en": "Rome, Italy",
+      "lat": 41.9,
+      "lon": 12.5
+    },
+    "actors": [
+      {
+        "zh": "屋大维（奥古斯都）",
+        "en": "Octavian (Augustus)"
+      },
+      {
+        "zh": "罗马元老院",
+        "en": "Roman Senate"
+      },
+      {
+        "zh": "罗马军团",
+        "en": "Roman Legions"
+      }
+    ],
+    "summary": {
+      "zh": "公元前27年元老院授予屋大维“奥古斯都”尊号，罗马由共和制转入元首制帝国时代，开启长达约两个世纪的“罗马和平”。",
+      "en": "In 27 BCE the Roman Senate granted Octavian the title Augustus, marking the transition from Republic to Principate and inaugurating roughly two centuries of relative stability known as the Pax Romana."
+    },
+    "background": {
+      "zh": "公元前1世纪连续内战、军阀拥兵与行省腐败彻底动摇了罗马共和国体制。凯撒遇刺后，屋大维在亚克兴海战击败安东尼与克利奥帕特拉，掌握全部地中海兵权。",
+      "en": "First-century BCE civil wars, rival generals and provincial strains broke republican governance. Following Julius Caesar's assassination, Octavian defeated Mark Antony and Cleopatra at Actium to gain unchallenged control over the Mediterranean."
+    },
+    "course": {
+      "zh": "奥古斯都在表面保留元老院与共和官职的同时，集中掌握行省军权与护民官特权，改革常备军军饷、税制、驿传与城防，并在帝国境内铺设道路、引水渠与纪念性公共建筑。",
+      "en": "While formally preserving republican offices and the Senate, Augustus consolidated command of frontier armies and tribunician powers, reforming standing legions, taxation, the postal network and monumental civic infrastructure across Rome and the provinces."
+    },
+    "outcome": {
+      "zh": "帝国鼎盛时环抱整个地中海，统一法制、货币与城市网络深刻塑造了欧洲、西亚与北非的历史；其法律、建筑与拉丁语传统延续至今。",
+      "en": "At its zenith the empire encircled the entire Mediterranean, unifying law, coinage and urban networks across Europe, West Asia and North Africa and leaving enduring legacies in law, engineering and language."
+    },
+    "why": {
+      "zh": "罗马帝国建立展示了一套共和制度在领土急剧扩张后如何通过制度伪装完成集权转型，并在和平红利与专制代价之间形成长期张力。",
+      "en": "The founding of the Roman Empire reveals how an overstretched republic transformed into a centralized monarchy beneath republican forms, balancing imperial peace against lost political liberty."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Historic Centre of Rome",
+        "url": "https://whc.unesco.org/en/list/91/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Roman Empire",
+        "url": "https://www.britannica.com/place/Roman-Empire",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "russian-revolution": {
     "title": {
       "zh": "俄国革命",
@@ -7765,6 +8281,78 @@
       }
     ]
   },
+  "siege-of-xiangyang": {
+    "title": {
+      "zh": "襄阳保卫战",
+      "en": "Siege of Xiangyang"
+    },
+    "date": {
+      "iso": "1267",
+      "zh": "1267–1273年",
+      "en": "1267–1273"
+    },
+    "place": {
+      "zh": "中国湖北 · 襄阳与樊城（汉水两岸）",
+      "en": "Xiangyang & Fancheng, Han River, China",
+      "lat": 32.01,
+      "lon": 112.14
+    },
+    "actors": [
+      {
+        "zh": "南宋襄樊守军（吕文焕）",
+        "en": "Song garrison (Lü Wenhuan)"
+      },
+      {
+        "zh": "蒙古/元军（阿术、伯颜）",
+        "en": "Mongol/Yuan army (Aju, Bayan)"
+      },
+      {
+        "zh": "伊儿汗国炮匠（亦思马因、阿老瓦丁）",
+        "en": "Ilkhanate engineers (Ismail, Ala al-Din)"
+      }
+    ],
+    "background": {
+      "zh": "襄阳与北岸樊城扼守汉水与南下长江咽喉，是南宋抵御蒙古大军的核心要塞。两城筑有宽阔护城壕、砖石城墙、突出马面及瓮城，配合江面水师形成纵深防线。",
+      "en": "Straddling the Han River gateway to the Yangtze, the twin fortresses of Xiangyang and Fancheng formed the Song dynasty's linchpin against Mongol expansion, reinforced by wide moats, projecting mamian bastions, barbican gates, and river fleets."
+    },
+    "course": {
+      "zh": "1267年起，元军筑堡围困双城，并在汉水架设铁索浮桥封锁南宋水师粮道。守将吕文焕率军民苦守六年。1273年初，忽必烈调来波斯伊儿汗国工匠督造重型配重投石机“回回炮”，发射百余斤巨石击毁樊城城楼与城墙，元军攻陷樊城后转轰襄阳谯楼，守军弹尽援绝开城投降。",
+      "en": "Starting in 1267, Yuan forces encircled both cities with forts and chained pontoons to choke off river resupply while Lü Wenhuan's garrison held out for six years. In 1273, Ilkhanate engineers constructed heavy counterweight trebuchets (Huihui Pao) that battered down Fancheng's defenses and struck Xiangyang's tower, compelling surrender."
+    },
+    "outcome": {
+      "zh": "襄樊失守彻底打开元军顺汉水南下长江中下游的门户。此后伯颜率大军长驱直入，1276年攻克临安，1279年崖山海战后南宋灭亡，元朝完成全国统一。",
+      "en": "With Xiangyang fallen, the Yuan army poured down the Han River into the Yangtze heartland. Lin'an fell in 1276 and the Song ended at Yamen in 1279, clearing the path for Yuan reunification of China."
+    },
+    "why": {
+      "zh": "这场六年攻坚战集中展示了中国冷兵器城防工程（马面瓮城）的巅峰，以及跨欧亚军事技术传播（配重投石机东传）如何改写战局。",
+      "en": "This six-year siege epitomizes both the peak of Chinese bastion fortification and how trans-Eurasian siege technology — the counterweight trebuchet — broke strategic stalemates."
+    },
+    "chain": [
+      "yuan-dynasty",
+      "battle-of-yamen"
+    ],
+    "theatre": null,
+    "trigger": {
+      "countries": [
+        "CN"
+      ],
+      "year": 1267,
+      "priority": 90
+    },
+    "verification": "verified",
+    "sources": [
+      {
+        "label": "Britannica — Yuan dynasty (Xiangyang siege)",
+        "url": "https://www.britannica.com/topic/Yuan-dynasty",
+        "tier": "encyclopedic"
+      },
+      {
+        "label": "Wikipedia — Battle of Xiangyang",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Xiangyang",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "song-dynasty": {
     "title": {
       "zh": "宋朝建立",
@@ -8106,6 +8694,74 @@
         "label": "UNESCO World Heritage Centre — Taj Mahal",
         "url": "https://whc.unesco.org/en/list/252/",
         "tier": "institutional"
+      }
+    ]
+  },
+  "tang-dynasty": {
+    "title": {
+      "zh": "唐朝建立",
+      "en": "Tang Dynasty"
+    },
+    "date": {
+      "zh": "618年",
+      "en": "618 CE"
+    },
+    "place": {
+      "zh": "中国长安（今西安）",
+      "en": "Chang'an (modern Xi'an), China",
+      "lat": 34.27,
+      "lon": 108.95
+    },
+    "actors": [
+      {
+        "zh": "李渊（唐高祖）",
+        "en": "Li Yuan (Emperor Gaozu)"
+      },
+      {
+        "zh": "李世民（唐太宗）",
+        "en": "Li Shimin (Emperor Taizong)"
+      },
+      {
+        "zh": "唐帝国",
+        "en": "Tang Empire"
+      }
+    ],
+    "summary": {
+      "zh": "618年李渊在长安称帝建立唐朝，承接隋制并发展科举、律令与均田体系；其都城长安汇聚丝路商旅与东亚使节，开创中国古代开放繁盛的新高峰。",
+      "en": "In 618 CE Li Yuan founded the Tang dynasty at Chang'an, consolidating Sui administrative reforms across law, taxation and civil examinations. Cosmopolitan Chang'an anchored Silk Road commerce and East Asian diplomacy at an unprecedented scale."
+    },
+    "background": {
+      "zh": "隋末大规模役作与高句丽战事引发各地民变，隋帝国迅速瓦解。太原留守李渊父子起兵入关中，于617年控制长安。",
+      "en": "Overextended labour projects and failed campaigns against Goguryeo triggered widespread rebellions that collapsed the Sui dynasty. Marching from Taiyuan, Li Yuan and his sons secured the Guanzhong heartland and entered Chang'an in 617."
+    },
+    "course": {
+      "zh": "618年李渊建唐后逐步平定全国；唐太宗时期推行“贞观之治”，完善三省六部、科举与《唐律疏议》基础，同时经略西域使陆上丝路再度畅通。长安坊市井然，胡商、僧侣与日本遣唐使往来不绝。",
+      "en": "After proclaiming the dynasty in 618, Li Yuan reunified China; Emperor Taizong strengthened the Three Departments, civil examinations and legal codification while expanding into the Western Regions to reopen Silk Road corridors. Chang'an welcomed merchants, pilgrims and diplomatic missions from across Asia."
+    },
+    "outcome": {
+      "zh": "唐朝延续至907年，其制度、汉字文化、佛教交流与诗歌艺术深刻塑造东亚文明圈；755年安史之乱后中央集权削弱，但经济重心加速南移。",
+      "en": "Enduring until 907, the Tang shaped East Asian governance, Buddhist transmission, literary arts and urban planning. Following the An Lushan Rebellion (755), imperial control weakened while economic vitality shifted steadily southward."
+    },
+    "why": {
+      "zh": "唐朝展示了制度吸纳、法治规范与对外开放如何共同支撑起中世纪世界最具活力的国际都会与文化生态。",
+      "en": "The Tang dynasty illustrates how institutional synthesis, codified law and cultural openness sustained one of the medieval world's most dynamic metropolitan civilizations."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Silk Roads: Chang'an-Tianshan Corridor",
+        "url": "https://whc.unesco.org/en/list/1442/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Metropolitan Museum of Art — Tang Dynasty",
+        "url": "https://www.metmuseum.org/toah/hd/tang/hd_tang.htm",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Tang Dynasty",
+        "url": "https://www.britannica.com/topic/Tang-dynasty",
+        "tier": "encyclopedic"
       }
     ]
   },
@@ -9033,6 +9689,69 @@
       }
     ]
   },
+  "timurid-empire": {
+    "title": {
+      "zh": "帖木儿帝国",
+      "en": "Timurid Empire"
+    },
+    "date": {
+      "zh": "1370年",
+      "en": "1370 CE"
+    },
+    "place": {
+      "zh": "乌兹别克斯坦撒马尔罕",
+      "en": "Samarkand, Uzbekistan",
+      "lat": 39.65,
+      "lon": 66.96
+    },
+    "actors": [
+      {
+        "zh": "帖木儿",
+        "en": "Timur (Tamerlane)"
+      },
+      {
+        "zh": "沙哈鲁",
+        "en": "Shah Rukh"
+      },
+      {
+        "zh": "兀鲁伯",
+        "en": "Ulugh Beg"
+      }
+    ],
+    "summary": {
+      "zh": "1370年帖木儿定都撒马尔罕建立帝国，其征伐横跨波斯、北印度与西亚；同一王朝在15世纪亦催生了以琉璃穹顶与天文学著称的帖木儿文艺复兴。",
+      "en": "In 1370 Timur established his capital at Samarkand, carving out an empire from Persia to northern India and West Asia. Under his successors the dynasty also fostered the Timurid Renaissance in architecture, arts and astronomy."
+    },
+    "background": {
+      "zh": "14世纪中叶察合台汗国分裂，河中地区绿洲商业网络与突厥-蒙古游牧军事传统并存，为强人整合提供土壤。",
+      "en": "As the Chagatai Khanate fragmented in the mid-fourteenth century, Central Asia's rich oasis trade hubs and Turko-Mongol cavalry traditions created fertile ground for military consolidation."
+    },
+    "course": {
+      "zh": "帖木儿通过数十年远征攻陷德里、大马士革与巴格达，同时将各地工匠与学者迁至撒马尔罕营建青蓝琉璃清真寺与宏伟拱门。15世纪兀鲁伯更在当地兴建天文台并编纂星表。",
+      "en": "Over decades of campaigns Timur sacked Delhi, Damascus and Baghdad, relocating artisans and scholars to adorn Samarkand with cobalt-and-turquoise tiled domes and monumental pishtaq portals. In the fifteenth century his grandson Ulugh Beg built a landmark observatory and compiled precise star tables."
+    },
+    "outcome": {
+      "zh": "15世纪末帝国被乌兹别克诸部瓦解，但帖木儿后裔巴布尔南下印度开创莫卧儿王朝，撒马尔罕的建筑与学术风格深刻影响了伊斯兰世界。",
+      "en": "The empire splintered under Uzbek advances around 1500, yet Timur's descendant Babur founded the Mughal Empire in India, carrying Timurid architectural and courtly aesthetics into South Asia."
+    },
+    "why": {
+      "zh": "帖木儿帝国集中展现了欧亚历史上残酷征服与高度文化赞助并存的悖论，其天文与建筑遗产连接了丝路东西。",
+      "en": "The Timurid Empire embodies the stark paradox of brutal conquest paired with lavish cultural patronage, bridging Persian, Central Asian and South Asian traditions along the Silk Roads."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "UNESCO World Heritage Centre — Samarkand – Crossroad of Cultures",
+        "url": "https://whc.unesco.org/en/list/603/",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — Timurid Dynasty",
+        "url": "https://www.britannica.com/topic/Timurid-dynasty",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
   "tonga-eruption": {
     "title": {
       "zh": "汤加火山爆发",
@@ -9422,6 +10141,69 @@
       {
         "label": "Wikipedia — Ho Chi Minh",
         "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh",
+        "tier": "encyclopedic"
+      }
+    ]
+  },
+  "watts-steam-engine": {
+    "title": {
+      "zh": "瓦特改良蒸汽机",
+      "en": "Watt's Steam Engine"
+    },
+    "date": {
+      "zh": "1769年",
+      "en": "1769 CE"
+    },
+    "place": {
+      "zh": "英国格拉斯哥与伯明翰",
+      "en": "Glasgow and Birmingham, Britain",
+      "lat": 52.48,
+      "lon": -1.9
+    },
+    "actors": [
+      {
+        "zh": "詹姆斯·瓦特",
+        "en": "James Watt"
+      },
+      {
+        "zh": "马修·博尔顿",
+        "en": "Matthew Boulton"
+      },
+      {
+        "zh": "格拉斯哥大学",
+        "en": "University of Glasgow"
+      }
+    ],
+    "summary": {
+      "zh": "詹姆斯·瓦特发明独立冷凝器并于1769年获专利，大幅降低蒸汽机煤耗；随后与博尔顿合作将其推进为旋转动力源，点燃工业革命。",
+      "en": "James Watt patented the separate condenser in 1769, dramatically cutting coal consumption in steam engines. Partnering with Matthew Boulton, he converted steam into reliable rotary power, accelerating the Industrial Revolution."
+    },
+    "background": {
+      "zh": "18世纪初纽科门蒸汽机虽可用于煤矿抽水，但需在主气缸内反复冷却加热，热效率极低、燃料昂贵，难以远离煤矿推广。",
+      "en": "Thomas Newcomen's early atmospheric engine pumped water from mines, yet repeatedly cooling and reheating the main cylinder wasted fuel and restricted its use largely to coalfields."
+    },
+    "course": {
+      "zh": "1763–1765年瓦特在格拉斯哥大学修理纽科门教学模型时构想出独立冷凝器，1769年取得专利。1775年起他与伯明翰企业家博尔顿合作，逐步增设双作用气缸、行星齿轮与离心调速器，使机器能够驱动纺织厂与磨坊。",
+      "en": "While repairing a university teaching model of a Newcomen engine in 1763–1765, Watt conceived the separate condenser and patented it in 1769. In partnership with Birmingham industrialist Matthew Boulton from 1775, he added double-acting cylinders, rotary gearing and the centrifugal governor for factory power."
+    },
+    "outcome": {
+      "zh": "工厂得以摆脱对河流落差的依赖并向城市聚集，煤铁开采、纺织业、铁路与轮船迎来指数级扩张，也开启了大规模化石能源时代。",
+      "en": "Manufacturing broke free from river waterwheels and clustered in urban centres, powering rapid growth in coal, iron, textiles, railways and steamships while inaugurating the modern fossil-fuel economy."
+    },
+    "why": {
+      "zh": "瓦特蒸汽机体现了科学仪器训练、专利制度与风险资本结合如何把局部技术改进放大为改变人类能源结构的转折点。",
+      "en": "Watt's engine illustrates how precision instrument-making, patent protection and entrepreneurial capital turned a targeted efficiency gain into a global energy transition."
+    },
+    "verification": "partial",
+    "sources": [
+      {
+        "label": "University of Glasgow — James Watt",
+        "url": "https://www.gla.ac.uk/myglasgow/history/biography/index.cfm?id=WH0260",
+        "tier": "institutional"
+      },
+      {
+        "label": "Britannica — James Watt",
+        "url": "https://www.britannica.com/biography/James-Watt",
         "tier": "encyclopedic"
       }
     ]
@@ -9905,645 +10687,6 @@
       {
         "label": "Wikipedia — Zheng He",
         "url": "https://en.wikipedia.org/wiki/Zheng_He",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "khmer-empire": {
-    "title": {
-      "zh": "吴哥王朝",
-      "en": "Khmer Empire"
-    },
-    "date": {
-      "zh": "802年",
-      "en": "802 CE"
-    },
-    "place": {
-      "zh": "柬埔寨暹粒吴哥",
-      "en": "Angkor, Siem Reap, Cambodia",
-      "lat": 13.41,
-      "lon": 103.87
-    },
-    "actors": [
-      {
-        "zh": "高棉帝国",
-        "en": "Khmer Empire"
-      },
-      {
-        "zh": "阇耶跋摩二世",
-        "en": "Jayavarman II"
-      },
-      {
-        "zh": "苏利耶跋摩二世",
-        "en": "Suryavarman II"
-      },
-      {
-        "zh": "阇耶跋摩七世",
-        "en": "Jayavarman VII"
-      }
-    ],
-    "summary": {
-      "zh": "802年阇耶跋摩二世在荔枝山加冕称王，建立以吴哥为核心的高棉帝国；随后数百年间修建庞大水利系统与吴哥窟等石构神庙，成为中南半岛最具影响力的古文明之一。",
-      "en": "In 802 CE Jayavarman II consecrated himself monarch on Phnom Kulen, founding the Angkor-centred Khmer Empire. Over subsequent centuries its hydraulic network and monumental stone temples such as Angkor Wat shaped mainland Southeast Asia."
-    },
-    "background": {
-      "zh": "此前扶南与真腊诸部围绕湄公河与洞里萨湖平原各自兴衰，印度传入的婆罗门教、佛教礼仪与梵文王权观念已与本土水利农业深度融合。",
-      "en": "Earlier polities such as Funan and Chenla rose and fractured across the Mekong and Tonle Sap plains, blending Indic Brahmanical and Buddhist kingship traditions with local wet-rice agriculture."
-    },
-    "course": {
-      "zh": "阇耶跋摩二世宣布摆脱爪哇影响并确立神王仪式。此后历代国王在吴哥兴建巨大蓄水池（巴莱）、护城河与寺庙山，12世纪建成吴哥窟，13世纪营建吴哥通城与巴戎寺。",
-      "en": "Jayavarman II declared independence from Java and instituted the devaraja cult. Successive kings engineered vast baray reservoirs, moats and temple-mountains, culminating in Angkor Wat in the twelfth century and Angkor Thom under Jayavarman VII."
-    },
-    "outcome": {
-      "zh": "帝国在12–13世纪疆域横跨今柬埔寨、泰国、老挝与越南南部。15世纪后因战争、贸易中心转向沿海及气候波动导致水利失修，都城逐渐南迁。",
-      "en": "At its twelfth-to-thirteenth-century peak the empire spanned much of modern Cambodia, Thailand, Laos and southern Vietnam. From the fifteenth century, warfare, maritime trade shifts and climate stress weakened its hydraulic system and pushed the capital south."
-    },
-    "why": {
-      "zh": "吴哥王朝表明热带季风文明能够靠精密的水利工程与宗教动员维持超大规模都城，也警示生态与气候波动对复杂基础设施的冲击。",
-      "en": "Angkor demonstrates how a monsoon civilization sustained a vast metropolis through hydraulic engineering and ritual mobilization, while illustrating the vulnerability of complex infrastructure to climatic and political shocks."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Angkor",
-        "url": "https://whc.unesco.org/en/list/668/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Khmer Empire",
-        "url": "https://www.britannica.com/topic/Khmer-empire",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "hagia-sophia": {
-    "title": {
-      "zh": "圣索菲亚大教堂",
-      "en": "Hagia Sophia"
-    },
-    "date": {
-      "zh": "537年",
-      "en": "537 CE"
-    },
-    "place": {
-      "zh": "土耳其伊斯坦布尔（君士坦丁堡）",
-      "en": "Istanbul (Constantinople), Türkiye",
-      "lat": 41.01,
-      "lon": 28.98
-    },
-    "actors": [
-      {
-        "zh": "拜占庭帝国",
-        "en": "Byzantine Empire"
-      },
-      {
-        "zh": "查士丁尼一世",
-        "en": "Justinian I"
-      },
-      {
-        "zh": "特拉勒斯的安提米乌斯",
-        "en": "Anthemius of Tralles"
-      },
-      {
-        "zh": "米利都的伊西多尔",
-        "en": "Isidore of Miletus"
-      }
-    ],
-    "summary": {
-      "zh": "查士丁尼一世在尼卡暴动烧毁旧堂后，延请学者与建筑师历时五年建成圣索菲亚大教堂；其帆拱巨型穹顶与金色马赛克定义了拜占庭建筑巅峰。",
-      "en": "Following the Nika riots, Justinian I commissioned scholars and engineers to complete Hagia Sophia in just five years. Its pendentive dome and luminous golden mosaics defined the summit of Byzantine architecture."
-    },
-    "background": {
-      "zh": "532年君士坦丁堡爆发尼卡暴动，皇家广场与旧圣索菲亚教堂被焚毁。平定暴动后，查士丁尼急需一座超越罗马旧都规模的教堂来重塑皇权合法性。",
-      "en": "The Nika riots of 532 destroyed the earlier basilica beside the imperial palace. After suppressing the uprising, Justinian sought an unprecedented monument to reassert imperial prestige and Christian orthodoxy."
-    },
-    "course": {
-      "zh": "安提米乌斯与伊西多尔用四个巨大帆拱将圆形主穹顶承托于方形基座之上，并在穹顶底部开设四十扇采光高窗，使石砌穹顶在视觉上仿佛悬浮于光带之中。537年12月教堂祝圣落成。",
-      "en": "Anthemius and Isidore set a massive brick dome onto four spherical pendentives above a vast nave, ringing its base with forty clerestory windows so the vault appeared suspended on light. The church was dedicated in December 537."
-    },
-    "outcome": {
-      "zh": "它作为东正教母堂屹立近千年，并深刻影响此后东欧教堂与奥斯曼清真寺设计；1453年后改为清真寺，近代曾设博物馆，现复为清真寺。",
-      "en": "For nearly a millennium it served as the cathedral of Eastern Orthodoxy, shaping both Orthodox churches and later Ottoman mosques; converted to a mosque after 1453, it became a museum in the twentieth century and was later reverted to a mosque."
-    },
-    "why": {
-      "zh": "圣索菲亚是几何学、砖石力学与帝国礼仪融合的工程奇迹，也是欧亚宗教与建筑传统交叠千年的活化石。",
-      "en": "Hagia Sophia unites geometry, masonry engineering and imperial ceremony, standing as a layered witness to overlapping Christian and Islamic architectural traditions across Eurasia."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Historic Areas of Istanbul",
-        "url": "https://whc.unesco.org/en/list/356/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Hagia Sophia",
-        "url": "https://www.britannica.com/topic/Hagia-Sophia",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "inca-empire": {
-    "title": {
-      "zh": "印加帝国",
-      "en": "Inca Empire"
-    },
-    "date": {
-      "zh": "约1438年",
-      "en": "c. 1438 CE"
-    },
-    "place": {
-      "zh": "秘鲁库斯科与安第斯山脉",
-      "en": "Cusco and the Andes, Peru",
-      "lat": -13.52,
-      "lon": -71.97
-    },
-    "actors": [
-      {
-        "zh": "印加帝国",
-        "en": "Inca Empire"
-      },
-      {
-        "zh": "帕查库蒂",
-        "en": "Pachacuti"
-      },
-      {
-        "zh": "图帕克·印加·尤潘基",
-        "en": "Topa Inca Yupanqui"
-      }
-    ],
-    "summary": {
-      "zh": "1438年前后帕查库蒂击败昌卡人并改建库斯科，开启印加帝国高速扩张；凭梯田、驿道网与结绳记事，建立起前哥伦布时期美洲版图最大的帝国。",
-      "en": "Around 1438 Pachacuti defeated the Chanka and rebuilt Cusco, launching the rapid expansion of Tawantinsuyu. Through terraces, a vast road system and quipu records, the Inca built the largest empire in the pre-Columbian Americas."
-    },
-    "background": {
-      "zh": "安第斯高地此前已有查文、莫切、蒂亚瓦纳科与瓦里等文明积累了石构、梯田与垂直生态农业经验。15世纪初库斯科仍只是众多山地小国之一。",
-      "en": "Earlier Andean societies—from Chavín and Moche to Tiwanaku and Wari—had pioneered stone masonry, terracing and vertical ecological farming. In the early fifteenth century Cusco was still one regional polity among many."
-    },
-    "course": {
-      "zh": "帕查库蒂及其继任者通过军事征服与联姻整合海岸与高地部落，修筑贯通南北数千公里的印加古道与悬索桥，以马丘比丘等山地建筑展现精密干砌石艺，并用奇普结绳管理税收与仓储。",
-      "en": "Pachacuti and his successors integrated coastal and highland groups through conquest and alliance, building thousands of kilometres of stone roads and suspension bridges, precision dry-stone citadels such as Machu Picchu, and quipu accounting for labour tribute and granaries."
-    },
-    "outcome": {
-      "zh": "帝国鼎盛时涵盖今秘鲁、厄瓜多尔、玻利维亚及智利、阿根廷部分地区。1532年内战与天花削弱国力后，西班牙征服者皮萨罗迅速瓦解中央政权。",
-      "en": "At its height the empire stretched across modern Peru, Ecuador and Bolivia into Chile and Argentina. Weakened by civil war and Old World epidemics, its central leadership fell rapidly to Francisco Pizarro in 1532–1533."
-    },
-    "why": {
-      "zh": "印加帝国证明在没有文字与轮式车辆的高山环境下，仍可依托劳役税制、驿道网与梯田生态实现跨气候带治理。",
-      "en": "The Inca state proves that complex trans-Andean administration could operate without alphabetic writing or wheeled transport through labour tribute, road logistics and high-altitude ecological engineering."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Historic Sanctuary of Machu Picchu",
-        "url": "https://whc.unesco.org/en/list/274/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Inca",
-        "url": "https://www.britannica.com/topic/Inca",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "watts-steam-engine": {
-    "title": {
-      "zh": "瓦特改良蒸汽机",
-      "en": "Watt's Steam Engine"
-    },
-    "date": {
-      "zh": "1769年",
-      "en": "1769 CE"
-    },
-    "place": {
-      "zh": "英国格拉斯哥与伯明翰",
-      "en": "Glasgow and Birmingham, Britain",
-      "lat": 52.48,
-      "lon": -1.9
-    },
-    "actors": [
-      {
-        "zh": "詹姆斯·瓦特",
-        "en": "James Watt"
-      },
-      {
-        "zh": "马修·博尔顿",
-        "en": "Matthew Boulton"
-      },
-      {
-        "zh": "格拉斯哥大学",
-        "en": "University of Glasgow"
-      }
-    ],
-    "summary": {
-      "zh": "詹姆斯·瓦特发明独立冷凝器并于1769年获专利，大幅降低蒸汽机煤耗；随后与博尔顿合作将其推进为旋转动力源，点燃工业革命。",
-      "en": "James Watt patented the separate condenser in 1769, dramatically cutting coal consumption in steam engines. Partnering with Matthew Boulton, he converted steam into reliable rotary power, accelerating the Industrial Revolution."
-    },
-    "background": {
-      "zh": "18世纪初纽科门蒸汽机虽可用于煤矿抽水，但需在主气缸内反复冷却加热，热效率极低、燃料昂贵，难以远离煤矿推广。",
-      "en": "Thomas Newcomen's early atmospheric engine pumped water from mines, yet repeatedly cooling and reheating the main cylinder wasted fuel and restricted its use largely to coalfields."
-    },
-    "course": {
-      "zh": "1763–1765年瓦特在格拉斯哥大学修理纽科门教学模型时构想出独立冷凝器，1769年取得专利。1775年起他与伯明翰企业家博尔顿合作，逐步增设双作用气缸、行星齿轮与离心调速器，使机器能够驱动纺织厂与磨坊。",
-      "en": "While repairing a university teaching model of a Newcomen engine in 1763–1765, Watt conceived the separate condenser and patented it in 1769. In partnership with Birmingham industrialist Matthew Boulton from 1775, he added double-acting cylinders, rotary gearing and the centrifugal governor for factory power."
-    },
-    "outcome": {
-      "zh": "工厂得以摆脱对河流落差的依赖并向城市聚集，煤铁开采、纺织业、铁路与轮船迎来指数级扩张，也开启了大规模化石能源时代。",
-      "en": "Manufacturing broke free from river waterwheels and clustered in urban centres, powering rapid growth in coal, iron, textiles, railways and steamships while inaugurating the modern fossil-fuel economy."
-    },
-    "why": {
-      "zh": "瓦特蒸汽机体现了科学仪器训练、专利制度与风险资本结合如何把局部技术改进放大为改变人类能源结构的转折点。",
-      "en": "Watt's engine illustrates how precision instrument-making, patent protection and entrepreneurial capital turned a targeted efficiency gain into a global energy transition."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "University of Glasgow — James Watt",
-        "url": "https://www.gla.ac.uk/myglasgow/history/biography/index.cfm?id=WH0260",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — James Watt",
-        "url": "https://www.britannica.com/biography/James-Watt",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "roman-empire": {
-    "title": {
-      "zh": "罗马帝国建立",
-      "en": "Roman Empire"
-    },
-    "date": {
-      "zh": "公元前27年",
-      "en": "27 BCE"
-    },
-    "place": {
-      "zh": "意大利罗马",
-      "en": "Rome, Italy",
-      "lat": 41.9,
-      "lon": 12.5
-    },
-    "actors": [
-      {
-        "zh": "屋大维（奥古斯都）",
-        "en": "Octavian (Augustus)"
-      },
-      {
-        "zh": "罗马元老院",
-        "en": "Roman Senate"
-      },
-      {
-        "zh": "罗马军团",
-        "en": "Roman Legions"
-      }
-    ],
-    "summary": {
-      "zh": "公元前27年元老院授予屋大维“奥古斯都”尊号，罗马由共和制转入元首制帝国时代，开启长达约两个世纪的“罗马和平”。",
-      "en": "In 27 BCE the Roman Senate granted Octavian the title Augustus, marking the transition from Republic to Principate and inaugurating roughly two centuries of relative stability known as the Pax Romana."
-    },
-    "background": {
-      "zh": "公元前1世纪连续内战、军阀拥兵与行省腐败彻底动摇了罗马共和国体制。凯撒遇刺后，屋大维在亚克兴海战击败安东尼与克利奥帕特拉，掌握全部地中海兵权。",
-      "en": "First-century BCE civil wars, rival generals and provincial strains broke republican governance. Following Julius Caesar's assassination, Octavian defeated Mark Antony and Cleopatra at Actium to gain unchallenged control over the Mediterranean."
-    },
-    "course": {
-      "zh": "奥古斯都在表面保留元老院与共和官职的同时，集中掌握行省军权与护民官特权，改革常备军军饷、税制、驿传与城防，并在帝国境内铺设道路、引水渠与纪念性公共建筑。",
-      "en": "While formally preserving republican offices and the Senate, Augustus consolidated command of frontier armies and tribunician powers, reforming standing legions, taxation, the postal network and monumental civic infrastructure across Rome and the provinces."
-    },
-    "outcome": {
-      "zh": "帝国鼎盛时环抱整个地中海，统一法制、货币与城市网络深刻塑造了欧洲、西亚与北非的历史；其法律、建筑与拉丁语传统延续至今。",
-      "en": "At its zenith the empire encircled the entire Mediterranean, unifying law, coinage and urban networks across Europe, West Asia and North Africa and leaving enduring legacies in law, engineering and language."
-    },
-    "why": {
-      "zh": "罗马帝国建立展示了一套共和制度在领土急剧扩张后如何通过制度伪装完成集权转型，并在和平红利与专制代价之间形成长期张力。",
-      "en": "The founding of the Roman Empire reveals how an overstretched republic transformed into a centralized monarchy beneath republican forms, balancing imperial peace against lost political liberty."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Historic Centre of Rome",
-        "url": "https://whc.unesco.org/en/list/91/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Roman Empire",
-        "url": "https://www.britannica.com/place/Roman-Empire",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "indus-civilization": {
-    "title": {
-      "zh": "印度河文明兴起",
-      "en": "Indus Civilization"
-    },
-    "date": {
-      "zh": "约前3000–前1900年",
-      "en": "c. 3000–1900 BCE"
-    },
-    "place": {
-      "zh": "今巴基斯坦与印度西北部",
-      "en": "Modern Pakistan and northwest India",
-      "lat": 27.32,
-      "lon": 68.14
-    },
-    "actors": [
-      {
-        "zh": "哈拉帕文化",
-        "en": "Harappan Civilization"
-      },
-      {
-        "zh": "摩亨佐-达罗",
-        "en": "Mohenjo-daro"
-      },
-      {
-        "zh": "哈拉帕城址",
-        "en": "Harappa"
-      }
-    ],
-    "summary": {
-      "zh": "印度河流域兴起与古埃及、美索不达米亚并列的青铜时代早期城市文明，以标准烧砖、网格街道、地下排水网及大浴池闻名，却至今未见宏大王陵。",
-      "en": "The Indus Valley (Harappan) Civilization emerged alongside Egypt and Mesopotamia as a major Bronze Age urban culture distinguished by standardized baked bricks, grid streets, covered drainage and the Great Bath."
-    },
-    "background": {
-      "zh": "自公元前7000年前后梅赫尔格尔农耕村落起，南亚西北部居民逐渐驯化麦类与瘤牛，并依托印度河冲积平原与两河流域、波斯湾展开贸易。",
-      "en": "From Neolithic farming villages such as Mehrgarh around 7000 BCE, communities domesticated grains and zebu cattle across the Indus floodplain and built exchange links toward the Persian Gulf and Mesopotamia."
-    },
-    "course": {
-      "zh": "成熟期（约前2600–前1900年）形成摩亨佐-达罗、哈拉帕与洛塔尔等规划城市，统一砝码与印章制度，修建防潮下水道和公共浴池，并通过海陆商路输出棉织品、珠饰与铜器。",
-      "en": "During the Mature Harappan phase (c. 2600–1900 BCE), planned centres like Mohenjo-daro, Harappa and Lothal used uniform weights, carved seals, covered brick drains and public bathing complexes while trading cotton textiles, beads and copper by land and sea."
-    },
-    "outcome": {
-      "zh": "公元前1900年后河道变迁、季风减弱与贸易萎缩促使大型城市陆续去城市化，人口东迁；其未破译的印章文字仍是考古学重大谜题。",
-      "en": "After 1900 BCE shifting river courses, drier monsoons and contracting trade drove gradual de-urbanization and eastward migration; the Indus script remains undeciphered."
-    },
-    "why": {
-      "zh": "印度河文明挑战了“早期城市必以神王巨墓为核心”的单一叙事，展现了高度均质化的公共卫生与市政规划传统。",
-      "en": "The Indus Civilization challenges the assumption that early urbanism always centred on monumental royal tombs, highlighting collective sanitation and standardized civic planning."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Archaeological Ruins at Moenjodaro",
-        "url": "https://whc.unesco.org/en/list/138/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Indus Civilization",
-        "url": "https://www.britannica.com/topic/Indus-civilization",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "timurid-empire": {
-    "title": {
-      "zh": "帖木儿帝国",
-      "en": "Timurid Empire"
-    },
-    "date": {
-      "zh": "1370年",
-      "en": "1370 CE"
-    },
-    "place": {
-      "zh": "乌兹别克斯坦撒马尔罕",
-      "en": "Samarkand, Uzbekistan",
-      "lat": 39.65,
-      "lon": 66.96
-    },
-    "actors": [
-      {
-        "zh": "帖木儿",
-        "en": "Timur (Tamerlane)"
-      },
-      {
-        "zh": "沙哈鲁",
-        "en": "Shah Rukh"
-      },
-      {
-        "zh": "兀鲁伯",
-        "en": "Ulugh Beg"
-      }
-    ],
-    "summary": {
-      "zh": "1370年帖木儿定都撒马尔罕建立帝国，其征伐横跨波斯、北印度与西亚；同一王朝在15世纪亦催生了以琉璃穹顶与天文学著称的帖木儿文艺复兴。",
-      "en": "In 1370 Timur established his capital at Samarkand, carving out an empire from Persia to northern India and West Asia. Under his successors the dynasty also fostered the Timurid Renaissance in architecture, arts and astronomy."
-    },
-    "background": {
-      "zh": "14世纪中叶察合台汗国分裂，河中地区绿洲商业网络与突厥-蒙古游牧军事传统并存，为强人整合提供土壤。",
-      "en": "As the Chagatai Khanate fragmented in the mid-fourteenth century, Central Asia's rich oasis trade hubs and Turko-Mongol cavalry traditions created fertile ground for military consolidation."
-    },
-    "course": {
-      "zh": "帖木儿通过数十年远征攻陷德里、大马士革与巴格达，同时将各地工匠与学者迁至撒马尔罕营建青蓝琉璃清真寺与宏伟拱门。15世纪兀鲁伯更在当地兴建天文台并编纂星表。",
-      "en": "Over decades of campaigns Timur sacked Delhi, Damascus and Baghdad, relocating artisans and scholars to adorn Samarkand with cobalt-and-turquoise tiled domes and monumental pishtaq portals. In the fifteenth century his grandson Ulugh Beg built a landmark observatory and compiled precise star tables."
-    },
-    "outcome": {
-      "zh": "15世纪末帝国被乌兹别克诸部瓦解，但帖木儿后裔巴布尔南下印度开创莫卧儿王朝，撒马尔罕的建筑与学术风格深刻影响了伊斯兰世界。",
-      "en": "The empire splintered under Uzbek advances around 1500, yet Timur's descendant Babur founded the Mughal Empire in India, carrying Timurid architectural and courtly aesthetics into South Asia."
-    },
-    "why": {
-      "zh": "帖木儿帝国集中展现了欧亚历史上残酷征服与高度文化赞助并存的悖论，其天文与建筑遗产连接了丝路东西。",
-      "en": "The Timurid Empire embodies the stark paradox of brutal conquest paired with lavish cultural patronage, bridging Persian, Central Asian and South Asian traditions along the Silk Roads."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Samarkand – Crossroad of Cultures",
-        "url": "https://whc.unesco.org/en/list/603/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Timurid Dynasty",
-        "url": "https://www.britannica.com/topic/Timurid-dynasty",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "moai-of-rapa-nui": {
-    "title": {
-      "zh": "复活节岛石像",
-      "en": "Moai of Rapa Nui"
-    },
-    "date": {
-      "zh": "约1200–1500年",
-      "en": "c. 1200–1500 CE"
-    },
-    "place": {
-      "zh": "智利拉帕努伊（复活节岛）",
-      "en": "Rapa Nui (Easter Island), Chile",
-      "lat": -27.1,
-      "lon": -109.35
-    },
-    "actors": [
-      {
-        "zh": "拉帕努伊人",
-        "en": "Rapa Nui people"
-      },
-      {
-        "zh": "波利尼西亚航海者",
-        "en": "Polynesian voyagers"
-      }
-    ],
-    "summary": {
-      "zh": "波利尼西亚定居者在地球最孤立的火山岛之一拉帕努伊雕凿近千尊巨型火山凝灰岩石像（摩艾），沿海岸石台竖立以奉祀祖先并凝聚氏族认同。",
-      "en": "On one of the most isolated inhabited islands on Earth, Polynesian settlers carved nearly a thousand monumental volcanic-tuff moai statues and raised them on coastal basalt ahu platforms to honour ancestors and anchor clan identity."
-    },
-    "background": {
-      "zh": "波利尼西亚航海者约在1200年前后抵达拉帕努伊并带来薯类、鸡与香蕉等作物。岛屿面积有限且缺乏金属工具，全部石像均以玄武岩凿子手工雕凿。",
-      "en": "Polynesian navigators settled Rapa Nui around 1200 CE, bringing crops and livestock. With no metal tools and limited landmass, islanders quarried and shaped colossal monoliths using basalt adzes."
-    },
-    "course": {
-      "zh": "大部分摩艾采自拉诺拉拉库火山口，完成后经坡道与绳索等协作方式搬运至全岛各地的沿海石台，部分石像顶部还加置红渣石发髻（普卡奥），面向村落以守护后人。",
-      "en": "Most moai were carved in the Rano Raraku quarry and moved across the island by coordinated human effort using ropes and earthen tracks before being erected on coastal ahu platforms, some crowned with red scoria pukao topknots facing inland villages."
-    },
-    "outcome": {
-      "zh": "约17世纪起石像建造逐渐让位于鸟人崇拜。19世纪欧洲接触、疾病与奴隶掠夺令岛民人口骤减，近代拉帕努伊文化得以延续，遗址列为世界遗产。",
-      "en": "By the seventeenth century statue-building gave way to the Birdman ceremonial order. Nineteenth-century contact, epidemics and slave raids devastated the population, though Rapa Nui heritage endures today within a UNESCO World Heritage park."
-    },
-    "why": {
-      "zh": "现代考古已修正过去单一的“自我毁灭”叙事，转而强调拉帕努伊人在极端孤立环境下惊人的工程协作与生态适应力，以及外来冲击的决定性作用。",
-      "en": "Modern archaeology revises simplistic 'ecocide' myths, emphasizing remarkable communal engineering and resource stewardship under extreme isolation alongside the severe impact of nineteenth-century external contact."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Rapa Nui National Park",
-        "url": "https://whc.unesco.org/en/list/715/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Easter Island",
-        "url": "https://www.britannica.com/place/Easter-Island",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "great-zimbabwe": {
-    "title": {
-      "zh": "大津巴布韦",
-      "en": "Great Zimbabwe"
-    },
-    "date": {
-      "zh": "约1250–1450年",
-      "en": "c. 1250–1450 CE"
-    },
-    "place": {
-      "zh": "津巴布韦马斯温戈省",
-      "en": "Masvingo Province, Zimbabwe",
-      "lat": -20.27,
-      "lon": 30.93
-    },
-    "actors": [
-      {
-        "zh": "绍纳人",
-        "en": "Shona people"
-      },
-      {
-        "zh": "斯瓦希里沿海城邦",
-        "en": "Swahili coastal city-states"
-      },
-      {
-        "zh": "印度洋贸易网",
-        "en": "Indian Ocean trade network"
-      }
-    ],
-    "summary": {
-      "zh": "南部非洲绍纳人修建不使用灰浆的花岗岩巨石城墙与锥形石塔，依托黄金、象牙与印度洋海贸成为中世纪非洲最具代表性的内陆王都之一。",
-      "en": "Shona builders raised massive mortarless granite walls and a distinctive conical tower at Great Zimbabwe. Anchored in gold, ivory and Indian Ocean trade, it became one of medieval Africa's preeminent inland capitals."
-    },
-    "background": {
-      "zh": "公元11世纪起，津巴布韦高原的畜牧农业与金矿开采日渐兴盛，经赞比西河与林波波河谷连接印度洋沿岸基尔瓦与索法拉等港口。",
-      "en": "From the eleventh century, cattle herding and gold mining expanded across the Zimbabwean plateau, linking inland chiefdoms to Swahili ports such as Kilwa and Sofala on the Indian Ocean."
-    },
-    "course": {
-      "zh": "13–15世纪鼎盛期，当地工匠将规整花岗岩石块干砌成高达11米的弧形大围墙与山顶卫城，遗址出土的中国青瓷、波斯釉陶与阿拉伯玻璃珠见证了远距离贸易。",
-      "en": "During its peak between the thirteenth and fifteenth centuries, masons fitted dressed granite blocks without mortar into curved walls up to 11 metres high and a solid conical tower. Excavated Chinese celadon, Persian glazed wares and glass beads confirm global maritime ties."
-    },
-    "outcome": {
-      "zh": "15世纪中叶后因贸易重心北移及区域资源变化逐渐衰落，权力转向穆塔帕与托尔瓦等新王国；近代其石构遗产成为津巴布韦国家象征。",
-      "en": "After the mid-fifteenth century shifting trade routes and local resource pressures led to its gradual decline in favour of states such as Mutapa and Torwa; the monument remains a powerful emblem of Zimbabwean heritage."
-    },
-    "why": {
-      "zh": "大津巴布韦以确凿考古证据驳斥了殖民时期对其起源的偏见，证明撒哈拉以南非洲同样孕育了高超的石构工程与跨洋商贸国家。",
-      "en": "Great Zimbabwe provides decisive archaeological proof refuting colonial myths about African origins, showcasing indigenous monumental masonry integrated into the medieval Indian Ocean economy."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Great Zimbabwe National Monument",
-        "url": "https://whc.unesco.org/en/list/364/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Great Zimbabwe",
-        "url": "https://www.britannica.com/place/Great-Zimbabwe",
-        "tier": "encyclopedic"
-      }
-    ]
-  },
-  "tang-dynasty": {
-    "title": {
-      "zh": "唐朝建立",
-      "en": "Tang Dynasty"
-    },
-    "date": {
-      "zh": "618年",
-      "en": "618 CE"
-    },
-    "place": {
-      "zh": "中国长安（今西安）",
-      "en": "Chang'an (modern Xi'an), China",
-      "lat": 34.27,
-      "lon": 108.95
-    },
-    "actors": [
-      {
-        "zh": "李渊（唐高祖）",
-        "en": "Li Yuan (Emperor Gaozu)"
-      },
-      {
-        "zh": "李世民（唐太宗）",
-        "en": "Li Shimin (Emperor Taizong)"
-      },
-      {
-        "zh": "唐帝国",
-        "en": "Tang Empire"
-      }
-    ],
-    "summary": {
-      "zh": "618年李渊在长安称帝建立唐朝，承接隋制并发展科举、律令与均田体系；其都城长安汇聚丝路商旅与东亚使节，开创中国古代开放繁盛的新高峰。",
-      "en": "In 618 CE Li Yuan founded the Tang dynasty at Chang'an, consolidating Sui administrative reforms across law, taxation and civil examinations. Cosmopolitan Chang'an anchored Silk Road commerce and East Asian diplomacy at an unprecedented scale."
-    },
-    "background": {
-      "zh": "隋末大规模役作与高句丽战事引发各地民变，隋帝国迅速瓦解。太原留守李渊父子起兵入关中，于617年控制长安。",
-      "en": "Overextended labour projects and failed campaigns against Goguryeo triggered widespread rebellions that collapsed the Sui dynasty. Marching from Taiyuan, Li Yuan and his sons secured the Guanzhong heartland and entered Chang'an in 617."
-    },
-    "course": {
-      "zh": "618年李渊建唐后逐步平定全国；唐太宗时期推行“贞观之治”，完善三省六部、科举与《唐律疏议》基础，同时经略西域使陆上丝路再度畅通。长安坊市井然，胡商、僧侣与日本遣唐使往来不绝。",
-      "en": "After proclaiming the dynasty in 618, Li Yuan reunified China; Emperor Taizong strengthened the Three Departments, civil examinations and legal codification while expanding into the Western Regions to reopen Silk Road corridors. Chang'an welcomed merchants, pilgrims and diplomatic missions from across Asia."
-    },
-    "outcome": {
-      "zh": "唐朝延续至907年，其制度、汉字文化、佛教交流与诗歌艺术深刻塑造东亚文明圈；755年安史之乱后中央集权削弱，但经济重心加速南移。",
-      "en": "Enduring until 907, the Tang shaped East Asian governance, Buddhist transmission, literary arts and urban planning. Following the An Lushan Rebellion (755), imperial control weakened while economic vitality shifted steadily southward."
-    },
-    "why": {
-      "zh": "唐朝展示了制度吸纳、法治规范与对外开放如何共同支撑起中世纪世界最具活力的国际都会与文化生态。",
-      "en": "The Tang dynasty illustrates how institutional synthesis, codified law and cultural openness sustained one of the medieval world's most dynamic metropolitan civilizations."
-    },
-    "verification": "partial",
-    "sources": [
-      {
-        "label": "UNESCO World Heritage Centre — Silk Roads: Chang'an-Tianshan Corridor",
-        "url": "https://whc.unesco.org/en/list/1442/",
-        "tier": "institutional"
-      },
-      {
-        "label": "Metropolitan Museum of Art — Tang Dynasty",
-        "url": "https://www.metmuseum.org/toah/hd/tang/hd_tang.htm",
-        "tier": "institutional"
-      },
-      {
-        "label": "Britannica — Tang Dynasty",
-        "url": "https://www.britannica.com/topic/Tang-dynasty",
         "tier": "encyclopedic"
       }
     ]
